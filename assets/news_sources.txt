@@ -1,0 +1,28 @@
+# 新闻与传播数据源（2026-12-03 验证）
+
+## 音频（真实广播）
+央广《新闻和报纸摘要》列表页：
+https://china.cnr.cn/news/yphf/
+→ 文章页（GBK）→ <div class="HiRadioPlayer" data-url="...m3u8?auth=...">
+→ ffmpeg -t 900 -i "<m3u8>" -ac 1 -ar 12000 out.wav
+
+## 文本（RSS）
+中新网 即时：https://www.chinanews.com.cn/rss/scroll-news.xml
+中新网 时政：https://www.chinanews.com.cn/rss/china.xml
+中新网 国际：https://www.chinanews.com.cn/rss/world.xml
+中新网 财经：https://www.chinanews.com.cn/rss/finance.xml
+中新网 体育：https://www.chinanews.com.cn/rss/sports.xml
+中新网 健康：https://www.chinanews.com.cn/rss/health.xml
+IT之家：https://www.ithome.com/rss/
+
+## 天气
+wttr.in：https://wttr.in/Beijing?format=j1
+
+## 传播/太阳
+hamqsl XML：https://www.hamqsl.com/solarxml.php
+hamqsl 页面：https://www.hamqsl.com/solar.html
+
+## 不可用（截至 2026-12-03）
+中新网 科技/娱乐 RSS：404
+BBC 中文 RSS：超时
+36氪/联合早报：200 但无 RSS item（需另解析）

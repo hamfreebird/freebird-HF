@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "voicestudio": {
+      "command": "python",
+      "args": [
+        "-m",
+        "backend.mcp_shim"
+      ],
+      "cwd": "/path/to/VoiceStudio",
+      "env": {
+        "OMNIVOICE_URL": "http://127.0.0.1:3900",
+        "OMNIVOICE_CLIENT_ID": "<your-client-id>"
+      }
+    }
+  }
+}

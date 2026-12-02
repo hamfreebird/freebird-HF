@@ -1,0 +1,26 @@
+# VoiceStudio MCP · 可用配置模板（由 assets/mcp.txt 解析而来）
+#
+# 关键点：
+# 1) 必须用 VoiceStudio 项目 .venv 的 Python：自带 runtime\.python 没有 httpx。
+# 2) cwd 必须是 runtime\project，否则 `python -m backend.mcp_shim` 找不到 backend 包。
+# 3) OMNIVOICE_URL 指后端（默认 3900）；OMNIVOICE_CLIENT_ID 任意，用作每客户端音色绑定。
+# 4) MCP 代理内部 httpx 超时为 300 s；首次加载模型/长句可能超时，先预热模型再调用。
+# 5) JSON 不会展开 %APPDATA%，请替换成你机器上的实际路径。
+#
+# 典型安装位置（Windows）：
+#   %APPDATA%\VoiceStudio\runtime\project\.venv\Scripts\python.exe
+#   cwd = %APPDATA%\VoiceStudio\runtime\project
+
+{
+  "mcpServers": {
+    "voicestudio": {
+      "command": "%APPDATA%\\VoiceStudio\\runtime\\project\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "backend.mcp_shim"],
+      "cwd": "%APPDATA%\\VoiceStudio\\runtime\\project",
+      "env": {
+        "OMNIVOICE_URL": "http://127.0.0.1:3900",
+        "OMNIVOICE_CLIENT_ID": "freebird-hf-game"
+      }
+    }
+  }
+}

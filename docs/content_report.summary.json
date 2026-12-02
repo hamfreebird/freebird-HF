@@ -1,0 +1,108 @@
+{
+ "generated_at": "2026-12-03T02:13:29+08:00",
+ "note": "Publishable summary only. Full per-file inventory stays local (docs/content_report.json is gitignored).",
+ "music": {
+  "count": 325,
+  "decodable": 325,
+  "total_seconds": 80942.3,
+  "total_hours": 22.48,
+  "total_bytes": 3170882217,
+  "codecs": [
+   "mp3",
+   "vorbis"
+  ],
+  "sample_rates": [
+   44100,
+   48000
+  ],
+  "channels": [
+   2
+  ]
+ },
+ "news_sources": [
+  {
+   "name": "cnr_yphf_list",
+   "ok": true,
+   "items": 0,
+   "url": "https://china.cnr.cn/news/yphf/"
+  },
+  {
+   "name": "chinanews_scroll",
+   "ok": true,
+   "items": 30,
+   "url": "https://www.chinanews.com.cn/rss/scroll-news.xml"
+  },
+  {
+   "name": "chinanews_china",
+   "ok": true,
+   "items": 30,
+   "url": "https://www.chinanews.com.cn/rss/china.xml"
+  },
+  {
+   "name": "chinanews_world",
+   "ok": true,
+   "items": 30,
+   "url": "https://www.chinanews.com.cn/rss/world.xml"
+  },
+  {
+   "name": "chinanews_finance",
+   "ok": true,
+   "items": 30,
+   "url": "https://www.chinanews.com.cn/rss/finance.xml"
+  },
+  {
+   "name": "chinanews_sports",
+   "ok": true,
+   "items": 30,
+   "url": "https://www.chinanews.com.cn/rss/sports.xml"
+  },
+  {
+   "name": "chinanews_tech",
+   "ok": false,
+   "items": 0,
+   "url": "https://www.chinanews.com.cn/rss/tech.xml"
+  },
+  {
+   "name": "chinanews_ent",
+   "ok": false,
+   "items": 0,
+   "url": "https://www.chinanews.com.cn/rss/entertainment.xml"
+  },
+  {
+   "name": "chinanews_health",
+   "ok": true,
+   "items": 26,
+   "url": "https://www.chinanews.com.cn/rss/health.xml"
+  },
+  {
+   "name": "ithome",
+   "ok": true,
+   "items": 60,
+   "url": "https://www.ithome.com/rss/"
+  },
+  {
+   "name": "36kr",
+   "ok": true,
+   "items": 0,
+   "url": "https://36kr.com/feed"
+  },
+  {
+   "name": "bbc_zhongwen",
+   "ok": false,
+   "items": 0,
+   "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"
+  },
+  {
+   "name": "zaobao",
+   "ok": true,
+   "items": 0,
+   "url": "https://www.zaobao.com.sg/rss.xml"
+  },
+  {
+   "name": "wttr_beijing",
+   "ok": true,
+   "items": 0,
+   "url": "https://wttr.in/Beijing?format=j1"
+  }
+ ]
+}

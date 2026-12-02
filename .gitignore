@@ -1,0 +1,15 @@
+/target
+# ---- local-only / copyrighted media (never commit) ----
+/assets/musics/
+/assets/audio/
+/assets/raw/
+/assets/test_tts/
+/assets/test_news/
+/assets/_probe_news.html
+/local_assets/
+/docs/content_report.json
+/docs/verification/*.wav
+/docs/verification/*.mp3
+
+__pycache__/
+*.pyc

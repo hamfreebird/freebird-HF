@@ -1,0 +1,22 @@
+[package]
+name = "freebird-hf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "Freebird HF — a realtime shortwave SDR listening simulator"
+repository = "https://github.com/hamfreebird/freebird-HF"
+publish = false
+# license = "MIT OR Apache-2.0"  # TODO: confirm before the first public release (DESIGN §11.2)
+
+[dependencies]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

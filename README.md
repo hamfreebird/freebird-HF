@@ -1,0 +1,108 @@
+# Freebird HF · 短波 SDR 监听模拟游戏
+
+> 深夜，一间小屋，一台短波电台。在噪声与衰落之间，你听见了世界。
+
+**Freebird HF** 是一款实时模拟短波收听（SWL）的游戏：真实 IQ 信号合成、真实传播/底噪/衰落/干扰、AM/SSB/CW/数字台，以及一间会随昼夜与天气变化的 2D 小屋。
+
+当前阶段：**M0.5（设计定稿 + CI 就绪）**，尚未开始游戏代码。
+技术栈：**Bevy 0.20.1 / Rust 1.99.1 / egui / cpal / rustfft**。
+
+---
+
+## 文档索引
+
+| 文档 | 内容 | 适合谁 |
+|---|---|---|
+| [`docs/DESIGN.md`](docs/DESIGN.md) | 完整设计基线：玩法、世界、2D 场景、DSP、内容、UI、架构、风险 | 所有人，先读这篇 |
+| [`docs/SIGNAL_MODEL.md`](docs/SIGNAL_MODEL.md) | 信号/传播/噪声/解调的数学与参数标定 | 实现 DSP 的人 |
+| [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md) | 音乐、新闻、TTS、QSO、CW 的生产流程与版权边界 | 做内容的人 |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | M0–M8 里程碑、任务、验收、预估 | 排期与执行 |
+| [`docs/CI.md`](docs/CI.md) | GitHub Actions 流水线、分支保护、发布流程 | 提交/发布的人 |
+| [`docs/TOOLS.md`](docs/TOOLS.md) | 本机工具链验证报告（含证据与缺口） | 想知道"能不能开工"的人 |
+| [`docs/STATUS.md`](docs/STATUS.md) | 当前状态、决策、未决问题、下一轮计划 | 每轮开始时看 |
+| [`docs/content_report.summary.json`](docs/content_report.summary.json) | 素材与新闻源的可公开摘要 | 内容/素材核查 |
+
+**推荐顺序**：DESIGN → ROADMAP → CI → TOOLS → SIGNAL_MODEL → CONTENT_PIPELINE。
+
+---
+
+## 一句话玩法
+
+在 1.8–30 MHz 的短波频段上，用一台模拟 SDR 接收机：
+
+1. **找**：看频谱/瀑布，在噪声里发现信号。
+2. **调**：选模式（AM/USB/LSB/CW/FM）、带宽、AGC、拍频，把声音调清楚。
+3. **认**：判断这是广播、通联、CW、数字台还是干扰。
+4. **抄**：记下呼号、QTH、新闻头条、数字组。
+5. **升**：积分 → 解锁新波段、新模式、新设备。
+
+窗外昼夜与天气同步，桌上的 QSL 卡墙记录你的收听成果；不开场景也能玩（简约模式）。
+
+---
+
+## 核心设计决策
+
+| 决策 | 选择 | 理由 |
+|---|---|---|
+| 名称 | **Freebird HF**（仓库/二进制 `freebird-hf`） | 已确认 |
+| 真实感来源 | 实时 IQ 合成 + 物理链路，而非预录节目 | 每个操作都改变声音，才有"在调电台"的感觉 |
+| 传播 | 真实 hamqsl 太阳数据 + 昼夜/灰线 | 每天开机听到的世界不同，形成回访 |
+| 场景 | 2D 房间 + 窗外昼夜/天气 | 氛围与状态提示，不做 3D 走动 |
+| 内容 | 325 首本地音乐 + 央广真实新闻 + 自建音色 TTS | 真实、可听、可持续生产 |
+| 音色 | 4 个自建主力 + 6 个动漫音色仅彩蛋 | 公开版不含克隆音频 |
+| 难度 | 默认"标准"（有提示，按系数计分） | 新手能玩，高手可关提示拿满倍率 |
+| UI | egui（bevy_egui） | 迭代快，频谱/瀑布用纹理即可 |
+| 音频 | cpal 直出 48 kHz + 自研 DSP | 完全控制滤波/AGC/解调 |
+| 发行 | 公开；仓库/发行包不含任何版权素材 | 本地素材仅测试，三层隔离 |
+
+---
+
+## 已验证（本机）
+
+- Rust 1.99.1 + Bevy 0.20.1 + bevy_egui + cpal + rustfft：编译、运行、出声、中文渲染、动态纹理、GPU（DX12）全部通过。
+- 325 首音乐全部可解码（22.5 小时，2.95 GiB）。
+- 央广《新闻和报纸摘要》当日音频可拉流（m3u8 → ffmpeg）。
+- 中新网 6 个 RSS 频道、IT之家、wttr.in、hamqsl 均可访问。
+- VoiceStudio MCP 9 个工具、6 个中文音色；TTS 实测约 3–6× 实时（CPU）。
+
+详见 [`docs/TOOLS.md`](docs/TOOLS.md) 与 [`docs/verification/`](docs/verification/)。
+
+---
+
+## 开发
+
+```powershell
+# 环境要求：Rust 1.99.1（rust-toolchain.toml）、ffmpeg、Python 3.12+
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+cargo build --release --locked
+
+# 仓库守卫（CI 同款）
+python tools/check_repo_assets.py --strict
+python tools/check_docs_links.py
+```
+
+**提交纪律**：每次提交后立即 `git push origin main`，并确认 CI 绿。详见 [`docs/CI.md`](docs/CI.md)。
+
+---
+
+## 素材与版权
+
+- `assets/musics/`、`local_assets/` 为本地层，**gitignored，永不入库/进发行包**；仅用于本地测试。
+- 央广新闻音频、RSS 文本、克隆音色同理；公开版不含。
+- 发行版提供"无版权素材模式"：程序合成音乐/噪声/语音 + 文字节目，开箱可玩。
+- CI 的 `check_repo_assets.py` 会阻止媒体文件、超大文件和本机路径进入仓库。
+- 代码/美术许可待定（见 DESIGN §11.2）；确定前不发布正式 release。
+
+---
+
+## 目录
+
+```
+assets/        公开数据（RON/美术/音效）；本地素材已被 .gitignore 排除
+docs/          设计、CI、验证文档
+src/           游戏源码（M1 起）
+tools/         内容管线、仓库守卫、验证脚本
+.github/       CI 工作流与 Dependabot
+```
