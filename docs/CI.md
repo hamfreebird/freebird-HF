@@ -171,3 +171,24 @@ Release 工作流会：
 3. **提交后立即推送**；推送后看 Actions，若红则立刻修，不叠加新提交。
 4. 不 force push `main`；不提交生成物（`target/`、`local_assets/`）。
 5. 每次里程碑更新 `docs/STATUS.md`。
+
+## 11. SHA-256 仓库注意事项（重要）
+
+本仓库的 GitHub 远程是 **SHA-256 对象格式**（`git ls-remote` 会显示 `object-format=sha256`，提交哈希为 64 位十六进制）。这是 2026 年 GitHub 新仓库的可选/默认格式。
+
+踩坑与结论：
+
+- 本地仓库必须用 `git init --object-format=sha256` 初始化；SHA-1 本地仓库推送会报 `the receiving end does not support this repository's hash algorithm`。
+- `actions/checkout@v4` **不支持** SHA-256：会报 `couldn't find remote ref <64位sha>`，导致所有 job 在 checkout 阶段失败。
+- **必须使用 `actions/checkout@v6`**（v6.0.3 起修复 SHA-256 初始化/拉取）。本仓库所有工作流已固定 v6。
+- 其余 action（rust-cache、upload-artifact、setup-python、gh-release）只处理文件/API，不受影响。
+- 新增 action 时，先确认它不直接操作 git 对象；如需要，优先用 `run: git ...` 并检查 runner 的 git 版本（hosted runner 已支持 SHA-256）。
+- 复现验证：
+
+```bash
+git ls-remote origin | head          # 看 object-format
+git rev-parse --show-object-format   # 本地必须是 sha256
+```
+
+> 如果未来 GitHub 改变默认格式，新克隆的仓库仍以远程为准；不要在 SHA-1/SHA-256 之间混用。
+

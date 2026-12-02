@@ -65,7 +65,9 @@
    - [x] [`docs/CI.md`](CI.md)：流水线说明、分支保护、本地复现。
 3. **首次提交与推送**
    - [x] 清除文档中的版权音频；`.gitignore` 覆盖本地素材。
-   - [x] 提交并推送 `origin/main`，CI 首次运行转绿。
+   - [x] 提交并推送 `origin/main`（`da65b57` / `42ba240` / `caf22e3`）。
+   - [x] CI 全绿：[run 46941343996](https://github.com/hamfreebird/freebird-HF/actions/runs/46941343996)。
+   - [x] 记录 SHA-256 仓库限制与 `actions/checkout@v6` 修复（CI.md §11）。
 
 **验收**
 
