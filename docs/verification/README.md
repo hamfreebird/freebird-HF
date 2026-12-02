@@ -5,6 +5,7 @@
 | 文件 | 说明 |
 |---|---|
 | `m1_receiver.png` | M1 实机截图：96 kHz 噪声频谱/瀑布、调试载波、S 表、VFO、中文控制面板（Intel Arc A750 / DX12） |
+| `m1_soak.png` | M1 30 分钟 soak 结束截图：欠载 0、363,549 个 DSP 块、音频电平正常 |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 
@@ -17,3 +18,4 @@ ffmpeg -t 15 -i "<cnr-m3u8>" ...   # 央广采样到 assets/test_news/（gitigno
 ```
 
 > 时间：2026-12-03。音频版权归原权利人，仅本地验证使用。
+

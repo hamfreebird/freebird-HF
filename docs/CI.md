@@ -195,3 +195,23 @@ git rev-parse --show-object-format   # 本地必须是 sha256
 > 如果未来 GitHub 改变默认格式，新克隆的仓库仍以远程为准；不要在 SHA-1/SHA-256 之间混用。
 
 
+
+## 12. 首次 M1 构建耗时（2026-12-03）
+
+首次带 Bevy 的 CI 运行（run 46954920177，Windows runner，冷缓存）：
+
+| 作业 | 耗时 |
+|---|---|
+| fmt | 13 s |
+| audit | 25 s |
+| repo-guard | 13 s |
+| clippy | 7 min 56 s |
+| test | 21 min 12 s |
+| build (release) | 20 min 35 s |
+| ci-success | 3 s |
+| **总计** | **约 42 分钟** |
+
+- 主要成本是 610 个依赖在 2 核 Windows runner 上的编译；release 构建单独占 20 分钟。
+- `Swatinem/rust-cache` 会缓存依赖与 target：Cargo.lock 不变时后续运行明显加快，但首次/换 lock 仍慢。
+- 若后续觉得太慢，可考虑：把 clippy/test/build 合并到一个 Windows job（减少重复依赖编译）、或仅在 tag 上跑 release 构建。目前保持"每次 push 全量构建"，确保发布物始终可生成。
+- 私有仓库 Actions 分钟数：约 42 分钟/次 push，2000 分钟/月约可支持 47 次全量运行。
