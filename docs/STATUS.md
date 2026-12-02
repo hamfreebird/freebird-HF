@@ -9,11 +9,12 @@
 - [x] CI 流水线：[`CI.md`](CI.md)、`.github/workflows/ci.yml`、`release.yml`、Dependabot、`deny.toml`、`rust-toolchain.toml`。
 - [x] 仓库守卫：`tools/check_repo_assets.py`、`tools/check_docs_links.py`。
 - [x] 公开仓库清理：移除文档中的版权音频；完整音乐清单改为本地；路径脱敏。
-- [x] 首次提交并推送 `origin/main`：
+- [x] 提交并推送 `origin/main`：
   - `da65b57` docs: 设计/素材边界
   - `42ba240` ci: 流水线/守卫/工具链
   - `caf22e3` ci: checkout v6（SHA-256 仓库修复）
-- [x] CI 全绿：[run 46941343996](https://github.com/hamfreebird/freebird-HF/actions/runs/46941343996)（fmt/clippy/test/build/audit/repo-guard 全部通过）。
+  - `cac9c06` docs: CI 运行记录与 SHA-256 说明
+- [x] CI 全绿：run 46941343996（首次）、46942099822（最新，cac9c06）；fmt/clippy/test/build/audit/repo-guard 全部通过。
 
 ## 已确认决策
 

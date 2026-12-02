@@ -166,6 +166,8 @@ Release 工作流会：
 
 ## 10. 提交/推送纪律
 
+> 并发提示：`ci.yml` 使用 `concurrency: ci-${{ github.ref }}`，同一分支的新运行会取消旧运行。不要在工作流排队时手动 `gh workflow run`，否则会把 push 触发的运行取消掉。
+
 1. 小步提交：一个提交一件事，信息用 `type: summary`（`feat:`/`fix:`/`docs:`/`ci:`/`chore:`）。
 2. 提交前本地跑 fmt + clippy + test（至少 fmt/clippy）。
 3. **提交后立即推送**；推送后看 Actions，若红则立刻修，不叠加新提交。
