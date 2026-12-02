@@ -367,7 +367,7 @@ python tools/validate_assets.py
 | RSS 新闻文本 | 中新网/IT之家 | 仅本地改写使用 | ❌ | ❌ |
 | 自建 TTS 音频 | 本项目生成 | 本项目所有（待许可确认） | ❌（音频）/ ✅（文本脚本） | ⚠️ 见 §7.4 |
 | 动漫克隆音色 | 本地 VoiceStudio | 音色权利不明 | ❌ | ❌（仅本地彩蛋） |
-| 2D 场景/UI 美术 | 本项目/CC0 | 原创或 CC0 | ✅ | ✅ |
+| 2D 场景/UI 美术 | 本项目/CC0 | 原创 Apache-2.0 或 CC0 | ✅ | ✅ |
 | 字体 | Noto Sans SC（OFL）等 | OFL | ✅（附许可） | ✅ |
 | 程序合成（CW/数字/噪声） | 本项目 | 自有 | ✅ | ✅ |
 
@@ -405,5 +405,6 @@ python tools/gen_voice.py --script assets/data/qso_scripts.ron --jobs 1 --retry 
 # 校验
 python tools/validate_assets.py --strict
 ```
+
 
 

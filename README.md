@@ -54,6 +54,10 @@
 | UI | egui（bevy_egui） | 迭代快，频谱/瀑布用纹理即可 |
 | 音频 | cpal 直出 48 kHz + 自研 DSP | 完全控制滤波/AGC/解调 |
 | 发行 | 公开；仓库/发行包不含任何版权素材 | 本地素材仅测试，三层隔离 |
+| 许可 | **Apache-2.0**（代码 + 原创美术） | 见 `LICENSE` |
+| 仓库 | GitHub 保持 **Private** | 游戏通过自建下载页发行 |
+| 价格/语言 | **免费**，首发中文 | 英文后续 |
+| 美术 | 手绘扁平插画 | 2D 场景与 UI 统一风格 |
 
 ---
 
@@ -89,11 +93,12 @@ python tools/check_docs_links.py
 
 ## 素材与版权
 
+- 代码与原创美术：**Apache-2.0**，见 [`LICENSE`](LICENSE)。
 - `assets/musics/`、`local_assets/` 为本地层，**gitignored，永不入库/进发行包**；仅用于本地测试。
 - 央广新闻音频、RSS 文本、克隆音色同理；公开版不含。
 - 发行版提供"无版权素材模式"：程序合成音乐/噪声/语音 + 文字节目，开箱可玩。
 - CI 的 `check_repo_assets.py` 会阻止媒体文件、超大文件和本机路径进入仓库。
-- 代码/美术许可待定（见 DESIGN §11.2）；确定前不发布正式 release。
+- 第三方素材必须兼容 Apache-2.0，并在 `assets/ATTRIBUTION.md` 登记（M3.5 建立）。
 
 ---
 

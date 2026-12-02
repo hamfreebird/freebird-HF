@@ -124,7 +124,7 @@ Release 工作流会：
 
 **发布前检查清单**
 
-- [ ] `LICENSE` 已确定，`Cargo.toml` 的 `license` 已填（当前留空，见 DESIGN §11.2）。
+- [x] `LICENSE` 已确定（Apache-2.0），`Cargo.toml` 的 `license` 已填。
 - [ ] `python tools/check_repo_assets.py --strict` 通过。
 - [ ] `docs/STATUS.md`、`CHANGELOG.md` 更新。
 - [ ] 发行包解压抽查：无 `musics/`、`audio/`、`local_assets/`。
@@ -147,7 +147,7 @@ Release 工作流会：
 - `Cargo.lock` 入库；CI 使用 `--locked`，依赖变更必须走 PR。
 - `cargo-deny` 只允许白名单许可证（MIT/Apache-2.0/BSD/ISC/Zlib/MPL-2.0/CC0/Unicode-3.0 等）。
 - 新增依赖若许可证不在白名单：先在 `deny.toml` 评估，不允许"先合并再说"。
-- 本项目 `publish = false`；许可证确定前，`licenses.private.ignore = true` 跳过本 crate。
+- 本项目 **Apache-2.0**（`Cargo.toml` + `LICENSE`）；`cargo-deny` 同样检查本 crate。
 - 第三方素材（美术/字体/音效）必须登记到 `assets/ATTRIBUTION.md`（M3.5 建立）。
 
 ## 9. 常见失败与处理
@@ -193,4 +193,5 @@ git rev-parse --show-object-format   # 本地必须是 sha256
 ```
 
 > 如果未来 GitHub 改变默认格式，新克隆的仓库仍以远程为准；不要在 SHA-1/SHA-256 之间混用。
+
 
