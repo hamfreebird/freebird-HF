@@ -1,9 +1,8 @@
 # cargo-deny configuration — Freebird HF
 # Docs: https://embarkstudios.github.io/cargo-deny/
 #
-# The project crate is `publish = false`, so `licenses.private.ignore`
-# skips it until a project LICENSE is chosen (see docs/DESIGN.md §11.2).
-# Every third-party crate must match the allow list below.
+# The project crate is Apache-2.0 (see LICENSE / Cargo.toml). Every third-party
+# crate must match the allow list below; font assets may use OFL.
 
 [graph]
 targets = [
@@ -25,15 +24,18 @@ allow = [
   "BSD-3-Clause",
   "BSL-1.0",
   "CC0-1.0",
+  "CC-BY-4.0",
   "CDLA-Permissive-2.0",
   "ISC",
   "MIT",
+  "MIT-0",
   "MPL-2.0",
+  "OFL-1.1",
+  "Ubuntu-font-1.0",
   "Unicode-3.0",
   "Unlicense",
   "Zlib",
 ]
-private = { ignore = true }
 
 [bans]
 multiple-versions = "warn"
@@ -47,4 +49,3 @@ unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = []
-
