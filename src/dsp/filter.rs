@@ -1,0 +1,215 @@
+//! Small DSP building blocks: windowed-sinc FIR, biquad low-pass, AGC.
+
+use std::f32::consts::PI;
+
+use num_complex::Complex32;
+
+/// Complex low-pass FIR with decimation.
+///
+/// The passband is centred on 0 Hz; `cutoff_hz` is the half-bandwidth.
+pub struct Fir {
+    taps: Vec<f32>,
+    history: Vec<Complex32>,
+    pos: usize,
+    decim: usize,
+    count: usize,
+}
+
+impl Fir {
+    pub fn lowpass(cutoff_hz: f32, sample_rate: f32, taps: usize, decim: usize) -> Self {
+        assert!(taps > 1 && taps % 2 == 1, "FIR taps must be odd and > 1");
+        let taps_count = taps;
+        let m = (taps_count - 1) as f32;
+        let fc = (cutoff_hz / sample_rate).clamp(0.001, 0.49);
+        let mut taps = Vec::with_capacity(taps_count);
+        let mut sum = 0.0f32;
+        for i in 0..taps_count {
+            let n = i as f32 - m / 2.0;
+            let sinc = if n.abs() < 1e-6 {
+                1.0
+            } else {
+                let x = 2.0 * PI * fc * n;
+                x.sin() / x
+            };
+            let ideal = 2.0 * fc * sinc;
+            let window = blackman_harris(i, taps_count);
+            let value = ideal * window;
+            sum += value;
+            taps.push(value);
+        }
+        // Normalise DC gain to 1.
+        if sum.abs() > 1e-9 {
+            for tap in &mut taps {
+                *tap /= sum;
+            }
+        }
+        Self {
+            taps,
+            history: vec![Complex32::ZERO; taps_count],
+            pos: 0,
+            decim: decim.max(1),
+            count: 0,
+        }
+    }
+
+    pub fn process(&mut self, input: &[Complex32], output: &mut Vec<Complex32>) {
+        output.clear();
+        for &sample in input {
+            self.pos = (self.pos + 1) % self.history.len();
+            self.history[self.pos] = sample;
+            self.count += 1;
+            if !self.count.is_multiple_of(self.decim) {
+                continue;
+            }
+            let mut acc = Complex32::ZERO;
+            let taps = self.taps.len();
+            for (k, &tap) in self.taps.iter().enumerate() {
+                let idx = (self.pos + taps - k) % taps;
+                acc += self.history[idx] * tap;
+            }
+            output.push(acc);
+        }
+    }
+}
+
+pub(crate) fn blackman_harris(index: usize, len: usize) -> f32 {
+    if len <= 1 {
+        return 1.0;
+    }
+    let x = index as f32 / (len - 1) as f32;
+    let a0 = 0.35875;
+    let a1 = 0.48829;
+    let a2 = 0.14128;
+    let a3 = 0.01168;
+    a0 - a1 * (2.0 * PI * x).cos() + a2 * (4.0 * PI * x).cos() - a3 * (6.0 * PI * x).cos()
+}
+
+/// RBJ biquad low-pass, transposed direct form II.
+#[derive(Clone, Copy)]
+pub struct Biquad {
+    b0: f32,
+    b1: f32,
+    b2: f32,
+    a1: f32,
+    a2: f32,
+    z1: f32,
+    z2: f32,
+}
+
+impl Biquad {
+    pub fn lowpass(sample_rate: f32, cutoff_hz: f32, q: f32) -> Self {
+        let cutoff = cutoff_hz.clamp(10.0, sample_rate * 0.49);
+        let w0 = 2.0 * PI * cutoff / sample_rate;
+        let cos_w0 = w0.cos();
+        let alpha = w0.sin() / (2.0 * q.max(0.01));
+        let a0 = 1.0 + alpha;
+        Self {
+            b0: (1.0 - cos_w0) * 0.5 / a0,
+            b1: (1.0 - cos_w0) / a0,
+            b2: (1.0 - cos_w0) * 0.5 / a0,
+            a1: (-2.0 * cos_w0) / a0,
+            a2: (1.0 - alpha) / a0,
+            z1: 0.0,
+            z2: 0.0,
+        }
+    }
+
+    pub fn process(&mut self, x: f32) -> f32 {
+        let y = self.b0 * x + self.z1;
+        self.z1 = self.b1 * x - self.a1 * y + self.z2;
+        self.z2 = self.b2 * x - self.a2 * y;
+        y
+    }
+}
+
+/// 4th-order low-pass built from two biquads.
+#[derive(Clone, Copy)]
+pub struct LowPass4 {
+    a: Biquad,
+    b: Biquad,
+}
+
+impl LowPass4 {
+    pub fn new(sample_rate: f32, cutoff_hz: f32) -> Self {
+        Self {
+            a: Biquad::lowpass(sample_rate, cutoff_hz, 0.5412),
+            b: Biquad::lowpass(sample_rate, cutoff_hz, 1.3066),
+        }
+    }
+
+    pub fn process(&mut self, x: f32) -> f32 {
+        self.b.process(self.a.process(x))
+    }
+}
+
+/// Simple peak AGC with independent attack/release.
+pub struct Agc {
+    env: f32,
+    gain: f32,
+    attack: f32,
+    release: f32,
+    target: f32,
+}
+
+impl Agc {
+    pub fn new(sample_rate: f32, fast: bool) -> Self {
+        let attack_ms = if fast { 3.0 } else { 10.0 };
+        let release_ms = if fast { 300.0 } else { 1500.0 };
+        Self {
+            env: 0.0,
+            gain: 1.0,
+            attack: 1.0 - (-1.0 / (sample_rate * attack_ms / 1000.0)).exp(),
+            release: 1.0 - (-1.0 / (sample_rate * release_ms / 1000.0)).exp(),
+            target: 0.12,
+        }
+    }
+
+    pub fn process(&mut self, x: f32) -> f32 {
+        let level = x.abs();
+        let coeff = if level * self.gain > self.target {
+            self.attack
+        } else {
+            self.release
+        };
+        self.env += coeff * (level - self.env);
+        let desired = (self.target / self.env.max(1e-6)).clamp(0.0, 40.0);
+        let gain_coeff = if desired < self.gain {
+            self.attack
+        } else {
+            self.release
+        };
+        self.gain += gain_coeff * (desired - self.gain);
+        x * self.gain
+    }
+
+    pub fn gain(&self) -> f32 {
+        self.gain
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fir_dc_gain_is_unity() {
+        let mut fir = Fir::lowpass(3000.0, 96_000.0, 129, 8);
+        let input = vec![Complex32::new(1.0, 0.0); 1024];
+        let mut out = Vec::new();
+        fir.process(&input, &mut out);
+        let last = out.last().copied().unwrap();
+        assert!((last.re - 1.0).abs() < 1e-3, "dc gain {}", last.re);
+        assert!(last.im.abs() < 1e-6);
+    }
+
+    #[test]
+    fn biquad_is_stable() {
+        let mut lp = LowPass4::new(12_000.0, 4500.0);
+        let mut acc = 0.0;
+        for i in 0..10_000 {
+            let x = if i % 100 == 0 { 1.0 } else { 0.0 };
+            acc = lp.process(x);
+        }
+        assert!(acc.is_finite());
+    }
+}
