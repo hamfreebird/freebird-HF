@@ -9,6 +9,9 @@
 | `m2_music_station.png` | M2 AM 音乐台截图：6.030 MHz 台站、曲目、程序化占位房间、频谱/瀑布 |
 | `m2b_ssb.png` | M2b LSB 语音台：7.060 MHz、BG1ABC 测试通联、SSB 边带与 S 表 |
 | `m2b_cw.png` | M2b CW 信标：7.030 MHz、CQ DE BG1ABC K、500 Hz 窄带 |
+| `m3_panel.png` | M3 面板：自动量程频谱、S 表、瀑布时间刻度、记忆频道（1600×900） |
+| `m3_settings.png` | M3 设置面板：瀑布速度/对比度、UI 缩放、高对比 |
+| `m3_1280.png` | M3 在 1280×720 下的布局验证 |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 

@@ -13,13 +13,16 @@ use crate::radio::{IQ_SAMPLE_RATE, RadioState, SPECTRUM_BINS};
 const DB_MIN: f32 = -120.0;
 const DB_MAX: f32 = -60.0;
 const WATERFALL_H: usize = 512;
-const ROW_INTERVAL: Duration = Duration::from_millis(33);
 
 pub struct Panadapter {
     texture: Option<TextureHandle>,
     cursor: usize,
     last_row: Instant,
     drag_anchor: Option<(f32, u64)>,
+    pub auto_range: bool,
+    pub contrast: f32,
+    pub row_interval: Duration,
+    pub paused: bool,
 }
 
 impl Default for Panadapter {
@@ -29,6 +32,10 @@ impl Default for Panadapter {
             cursor: 0,
             last_row: Instant::now(),
             drag_anchor: None,
+            auto_range: true,
+            contrast: 1.0,
+            row_interval: Duration::from_millis(33),
+            paused: false,
         }
     }
 }
@@ -53,14 +60,22 @@ impl Panadapter {
         let painter = ui.painter_at(rect);
         painter.rect_filled(rect, 2.0, Color32::from_rgb(6, 10, 16));
 
+        let floor = snap.noise_floor_db;
+        let (db_min, db_max) = if self.auto_range {
+            (floor - 30.0, floor + 45.0)
+        } else {
+            (DB_MIN, DB_MAX)
+        };
         let db_to_y = |db: f32| {
-            let t = ((db - DB_MIN) / (DB_MAX - DB_MIN)).clamp(0.0, 1.0);
+            let t = ((db - db_min) / (db_max - db_min)).clamp(0.0, 1.0);
             rect.bottom() - t * rect.height()
         };
 
-        // Horizontal dB grid.
-        for db in (-120..=-60).step_by(20) {
-            let y = db_to_y(db as f32);
+        // Horizontal dB grid, spacing follows the visible range.
+        let grid_step = if db_max - db_min > 90.0 { 20.0 } else { 10.0 };
+        let mut grid_db = (db_min / grid_step).ceil() * grid_step;
+        while grid_db <= db_max {
+            let y = db_to_y(grid_db);
             painter.line_segment(
                 [pos2(rect.left(), y), pos2(rect.right(), y)],
                 Stroke::new(1.0, Color32::from_rgb(22, 30, 40)),
@@ -68,10 +83,11 @@ impl Panadapter {
             painter.text(
                 pos2(rect.left() + 4.0, y),
                 Align2::LEFT_BOTTOM,
-                format!("{db}"),
+                format!("{grid_db:.0}"),
                 FontId::monospace(9.0),
                 Color32::from_rgb(90, 100, 110),
             );
+            grid_db += grid_step;
         }
 
         // Noise floor fill (vertical lines are cheap and robust).
@@ -80,7 +96,7 @@ impl Panadapter {
             for (i, &db) in bins.iter().enumerate() {
                 let x = rect.left() + (i as f32 + 0.5) / bins.len() as f32 * rect.width();
                 let y = db_to_y(db);
-                let t = ((db - DB_MIN) / (DB_MAX - DB_MIN)).clamp(0.0, 1.0);
+                let t = ((db - db_min) / (db_max - db_min)).clamp(0.0, 1.0);
                 let color = Color32::from_rgba_unmultiplied(
                     30,
                     (80.0 + 130.0 * t) as u8,
@@ -110,6 +126,22 @@ impl Panadapter {
 
         // Passband tint + centre marker on top of the trace.
         let span = IQ_SAMPLE_RATE as f32;
+        if let Some((index, &peak)) = bins.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1))
+            && peak > floor + 8.0
+        {
+            let x = rect.left() + (index as f32 + 0.5) / bins.len() as f32 * rect.width();
+            let y = db_to_y(peak);
+            let freq = radio.freq_hz() as f32 - span * 0.5
+                + (index as f32 + 0.5) / bins.len() as f32 * span;
+            painter.circle_filled(pos2(x, y), 3.0, Color32::from_rgb(255, 245, 190));
+            painter.text(
+                pos2(x + 6.0, (y + 8.0).max(rect.top() + 16.0)),
+                Align2::LEFT_TOP,
+                format!("{:.1} kHz / {peak:.0} dB", freq / 1000.0),
+                FontId::monospace(9.0),
+                Color32::from_rgb(255, 235, 170),
+            );
+        }
         let half =
             (radio.bandwidth_hz() * 0.5 / span * rect.width()).clamp(2.0, rect.width() * 0.5);
         let center = rect.center().x;
@@ -142,7 +174,7 @@ impl Panadapter {
                 Stroke::new(1.5, color),
             );
             painter.text(
-                pos2(x + 4.0, rect.top() + 14.0),
+                pos2(x + 4.0, rect.top() + 4.0),
                 Align2::LEFT_TOP,
                 format!("{} · {}", station.name, station.mode.label()),
                 FontId::monospace(9.0),
@@ -150,26 +182,27 @@ impl Panadapter {
             );
         }
 
-        // Frequency labels.
-        for (frac, label) in [
-            (-1.0, "-48k"),
-            (-0.5, "-24k"),
-            (0.0, "0"),
-            (0.5, "+24k"),
-            (1.0, "+48k"),
+        let span_hz = IQ_SAMPLE_RATE as f64;
+        // Absolute frequency labels across the 96 kHz span.
+        for (frac, align) in [
+            (-1.0, Align2::LEFT_BOTTOM),
+            (-0.5, Align2::CENTER_BOTTOM),
+            (0.0, Align2::CENTER_BOTTOM),
+            (0.5, Align2::CENTER_BOTTOM),
+            (1.0, Align2::RIGHT_BOTTOM),
         ] {
-            let x = center + frac as f32 * rect.width() * 0.5;
+            let x = center + frac * rect.width() * 0.5;
+            let freq = radio.freq_hz() as f64 + frac as f64 * span_hz * 0.5;
             painter.text(
                 pos2(x, rect.bottom() - 2.0),
-                Align2::CENTER_BOTTOM,
-                label,
+                align,
+                format!("{:.1}", freq / 1000.0),
                 FontId::monospace(9.0),
                 Color32::from_rgb(120, 130, 140),
             );
         }
 
         // Tuning interaction.
-        let span_hz = IQ_SAMPLE_RATE as f64;
         let apply = |x: f32, base: u64, width: f32| {
             let frac = ((x - (rect.center().x - width * 0.5)) / width).clamp(0.0, 1.0) as f64;
             let freq = base as f64 - span_hz * 0.5 + frac * span_hz;
@@ -223,6 +256,7 @@ impl Panadapter {
         let painter = ui.painter_at(rect);
         painter.rect_filled(rect, 2.0, Color32::BLACK);
 
+        let contrast = self.contrast;
         let texture = self.texture.get_or_insert_with(|| {
             // Pre-fill with a plausible noise history so the first seconds are not black.
             let floor = snap.noise_floor_db;
@@ -234,7 +268,7 @@ impl Panadapter {
                     seed ^= seed >> 17;
                     seed ^= seed << 5;
                     let jitter = (seed & 0xff) as f32 / 255.0 * 4.0 - 2.0;
-                    pixels.push(color_for(db + jitter, floor));
+                    pixels.push(color_for(db + jitter, floor, contrast));
                 }
             }
             let image = egui::ColorImage::new([SPECTRUM_BINS, WATERFALL_H], pixels);
@@ -242,19 +276,24 @@ impl Panadapter {
                 .load_texture("waterfall", image, TextureOptions::NEAREST)
         });
 
-        let mut rows = 0;
-        while self.last_row.elapsed() >= ROW_INTERVAL && rows < 3 {
-            let row = self.cursor % WATERFALL_H;
-            let pixels: Vec<Color32> = snap
-                .spectrum_db
-                .iter()
-                .map(|&db| color_for(db, snap.noise_floor_db))
-                .collect();
-            let image = egui::ColorImage::new([SPECTRUM_BINS, 1], pixels);
-            texture.set_partial([0, row], image, TextureOptions::NEAREST);
-            self.cursor = (row + 1) % WATERFALL_H;
-            self.last_row += ROW_INTERVAL;
-            rows += 1;
+        let interval = self.row_interval;
+        if self.paused {
+            self.last_row = Instant::now();
+        } else {
+            let mut rows = 0;
+            while self.last_row.elapsed() >= interval && rows < 4 {
+                let row = self.cursor % WATERFALL_H;
+                let pixels: Vec<Color32> = snap
+                    .spectrum_db
+                    .iter()
+                    .map(|&db| color_for(db, snap.noise_floor_db, contrast))
+                    .collect();
+                let image = egui::ColorImage::new([SPECTRUM_BINS, 1], pixels);
+                texture.set_partial([0, row], image, TextureOptions::NEAREST);
+                self.cursor = (row + 1) % WATERFALL_H;
+                self.last_row += interval;
+                rows += 1;
+            }
         }
 
         // Newest row on top, history scrolling downward (classic SDR waterfall).
@@ -272,18 +311,57 @@ impl Panadapter {
             pos2(rect.left() + 6.0, rect.top() + 4.0),
             Align2::LEFT_TOP,
             format!(
-                "{} · {:.1} kHz",
+                "{} · {:.1} kHz · {:.0} 行/秒",
                 radio.mode().label(),
-                radio.bandwidth_hz() / 1000.0
+                radio.bandwidth_hz() / 1000.0,
+                1000.0 / interval.as_millis().max(1) as f32
             ),
             FontId::monospace(10.0),
             Color32::from_rgb(200, 210, 200),
         );
+
+        // Waterfall time scale: newest at top.
+        let time_strip = Rect::from_min_max(pos2(rect.right() - 56.0, rect.top()), rect.max);
+        painter.rect_filled(
+            time_strip,
+            0.0,
+            Color32::from_rgba_unmultiplied(0, 0, 0, 120),
+        );
+        let total_seconds = WATERFALL_H as f32 * interval.as_secs_f32();
+        for (i, frac) in [0.0, 0.25, 0.5, 0.75, 1.0].iter().enumerate() {
+            let y = rect.top() + frac * rect.height();
+            painter.text(
+                pos2(rect.right() - 6.0, y + 2.0),
+                Align2::RIGHT_TOP,
+                if i == 0 {
+                    "现在".to_string()
+                } else {
+                    format!("-{:.0}s", total_seconds * frac)
+                },
+                FontId::monospace(9.0),
+                Color32::from_rgb(235, 240, 230),
+            );
+        }
+
+        if self.paused {
+            painter.rect_filled(
+                Rect::from_center_size(rect.center(), vec2(150.0, 30.0)),
+                4.0,
+                Color32::from_rgba_unmultiplied(0, 0, 0, 190),
+            );
+            painter.text(
+                rect.center(),
+                Align2::CENTER_CENTER,
+                "已暂停 · P 继续",
+                FontId::monospace(12.0),
+                Color32::from_rgb(255, 220, 140),
+            );
+        }
     }
 }
 
-fn color_for(db: f32, floor: f32) -> Color32 {
-    let t = ((db - (floor - 22.0)) / 50.0).clamp(0.0, 1.0);
+fn color_for(db: f32, floor: f32, contrast: f32) -> Color32 {
+    let t = ((db - (floor - 22.0)) * contrast / 50.0).clamp(0.0, 1.0);
     const STOPS: [(f32, (u8, u8, u8)); 5] = [
         (0.0, (8, 10, 30)),
         (0.25, (20, 50, 120)),

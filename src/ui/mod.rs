@@ -23,6 +23,57 @@ const AMBER: Color32 = Color32::from_rgb(255, 190, 90);
 const GREEN: Color32 = Color32::from_rgb(120, 230, 150);
 const DIM: Color32 = Color32::from_rgb(120, 130, 140);
 
+struct PeakHold {
+    units: f32,
+    at: Instant,
+}
+
+struct Memory {
+    name: &'static str,
+    freq_hz: u64,
+    mode: Mode,
+    bandwidth_hz: f32,
+}
+
+const MEMORIES: [Memory; 6] = [
+    Memory {
+        name: "AM 6030",
+        freq_hz: 6_030_000,
+        mode: Mode::Am,
+        bandwidth_hz: 6_000.0,
+    },
+    Memory {
+        name: "LSB 7060",
+        freq_hz: 7_060_000,
+        mode: Mode::Lsb,
+        bandwidth_hz: 2_400.0,
+    },
+    Memory {
+        name: "CW 7030",
+        freq_hz: 7_030_000,
+        mode: Mode::Cw,
+        bandwidth_hz: 500.0,
+    },
+    Memory {
+        name: "USB 14270",
+        freq_hz: 14_270_000,
+        mode: Mode::Usb,
+        bandwidth_hz: 2_400.0,
+    },
+    Memory {
+        name: "AM 9650",
+        freq_hz: 9_650_000,
+        mode: Mode::Am,
+        bandwidth_hz: 6_000.0,
+    },
+    Memory {
+        name: "USB 28500",
+        freq_hz: 28_500_000,
+        mode: Mode::Usb,
+        bandwidth_hz: 2_400.0,
+    },
+];
+
 #[derive(Resource)]
 pub struct UiState {
     pub radio: Arc<RadioState>,
@@ -31,8 +82,17 @@ pub struct UiState {
     panadapter: Panadapter,
     cjk_loaded: bool,
     styled: bool,
+    style_contrast: bool,
     pub show_perf: bool,
     pub show_room: bool,
+    pub show_settings: bool,
+    pub auto_range: bool,
+    pub waterfall_ms: u32,
+    pub contrast: f32,
+    pub ui_scale: f32,
+    pub high_contrast: bool,
+    applied_scale: f32,
+    s_peak: PeakHold,
     started: Instant,
 }
 
@@ -45,8 +105,20 @@ impl UiState {
             panadapter: Panadapter::default(),
             cjk_loaded: false,
             styled: false,
+            style_contrast: false,
             show_perf: false,
             show_room: true,
+            show_settings: false,
+            auto_range: true,
+            waterfall_ms: 33,
+            contrast: 1.0,
+            ui_scale: 1.0,
+            high_contrast: false,
+            applied_scale: 1.0,
+            s_peak: PeakHold {
+                units: 0.0,
+                at: Instant::now(),
+            },
             started: Instant::now(),
         }
     }
@@ -56,7 +128,7 @@ pub fn setup(mut commands: Commands) {
     commands.spawn(Camera2d);
 }
 
-pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
+pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: Res<Time>) {
     let Ok(ctx) = contexts.ctx_mut() else {
         return;
     };
@@ -65,9 +137,14 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
         fonts::install(ctx);
         state.cjk_loaded = true;
     }
-    if !state.styled {
-        apply_style(ctx);
+    if !state.styled || state.style_contrast != state.high_contrast {
+        apply_style(ctx, state.high_contrast);
         state.styled = true;
+        state.style_contrast = state.high_contrast;
+    }
+    if (state.applied_scale - state.ui_scale).abs() > 0.001 {
+        ctx.set_zoom_factor(state.ui_scale);
+        state.applied_scale = state.ui_scale;
     }
 
     let radio = state.radio.clone();
@@ -78,11 +155,30 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
     let audio_channels = state.audio.channels;
     let underruns = state.audio.stats.underruns.load(Ordering::Relaxed);
     let peak = state.audio.stats.take_peak();
+    let fps = 1.0 / time.delta_secs().max(1e-6);
 
     handle_keys(ctx, &radio, &mut state.show_perf);
     if ctx.input(|i| i.key_pressed(egui::Key::V)) {
         state.show_room = !state.show_room;
     }
+    if ctx.input(|i| i.key_pressed(egui::Key::G)) {
+        state.show_settings = !state.show_settings;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::P)) {
+        state.panadapter.paused = !state.panadapter.paused;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::R)) {
+        state.auto_range = !state.auto_range;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+        state.show_settings = false;
+        state.show_perf = false;
+    }
+
+    state.panadapter.auto_range = state.auto_range;
+    state.panadapter.contrast = state.contrast;
+    state.panadapter.row_interval =
+        std::time::Duration::from_millis(state.waterfall_ms.max(10) as u64);
 
     let mut viewport_ui = egui::Ui::new(
         ctx.clone(),
@@ -95,6 +191,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
     egui::Panel::top("top")
         .exact_size(34.0)
         .show(&mut viewport_ui, |ui| {
+            ui.add_space(2.0);
             ui.horizontal(|ui| {
                 ui.label(
                     RichText::new("FREEBIRD HF")
@@ -129,6 +226,10 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
                     };
                     ui.label(RichText::new("●").color(dot));
                     ui.label(RichText::new(text).color(DIM));
+                    ui.separator();
+                    if ui.button("设置 G").clicked() {
+                        state.show_settings = true;
+                    }
                 });
             });
         });
@@ -236,6 +337,35 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
                 });
 
             ui.add_space(6.0);
+            ui.label(RichText::new("记忆频道").color(DIM));
+            egui::Grid::new("memories")
+                .num_columns(3)
+                .spacing([4.0, 4.0])
+                .show(ui, |ui| {
+                    for (index, memory) in MEMORIES.iter().enumerate() {
+                        let selected =
+                            radio.freq_hz() == memory.freq_hz && radio.mode() == memory.mode;
+                        if ui
+                            .selectable_label(selected, memory.name)
+                            .on_hover_text(format!(
+                                "{:.1} kHz · {} · {:.1} kHz",
+                                memory.freq_hz as f32 / 1000.0,
+                                memory.mode.label(),
+                                memory.bandwidth_hz / 1000.0
+                            ))
+                            .clicked()
+                        {
+                            radio.set_freq_hz(memory.freq_hz);
+                            radio.set_mode(memory.mode);
+                            radio.set_bandwidth_hz(memory.bandwidth_hz);
+                        }
+                        if (index + 1) % 3 == 0 {
+                            ui.end_row();
+                        }
+                    }
+                });
+
+            ui.add_space(6.0);
             ui.label(RichText::new("模式").color(DIM));
             ui.horizontal_wrapped(|ui| {
                 for mode in Mode::ALL {
@@ -292,7 +422,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
             }
 
             ui.add_space(8.0);
-            s_meter(ui, &snap);
+            s_meter(ui, &snap, &mut state.s_peak);
 
             ui.add_space(4.0);
             let rms_db = 20.0 * snap.audio_rms.max(1e-6).log10();
@@ -309,15 +439,15 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
         .show(&mut viewport_ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 换波段 · M 换模式 · F 调带宽 · A 调 AGC · V 房间 · F12 性能")
+                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 波段 · M 模式 · F 带宽 · A AGC · G 设置 · P 暂停 · V 房间")
                         .size(11.0)
                         .color(DIM),
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label(
                         RichText::new(format!(
-                            "块 {:.0}µs · FFT {:.0}µs · 帧 {} · 欠载 {} · 峰值 {:.2}",
-                            snap.block_us, snap.fft_us, snap.frames, underruns, peak
+                            "FPS {fps:>2.0} · 块 {:.0}µs · 欠载 {} · 峰值 {:.2}",
+                            snap.block_us, underruns, peak
                         ))
                         .monospace()
                         .size(10.0)
@@ -342,12 +472,75 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
         panadapter.show(ui, &snap, &radio, spectrum_h, waterfall_h);
     });
 
+    if state.show_settings {
+        let mut open = state.show_settings;
+        egui::Window::new("设置")
+            .open(&mut open)
+            .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
+            .default_width(360.0)
+            .resizable(false)
+            .show(ctx, |ui| {
+                ui.heading("显示");
+                ui.checkbox(&mut state.show_room, "2D 房间");
+                ui.checkbox(&mut state.auto_range, "频谱自动量程");
+                ui.checkbox(&mut state.high_contrast, "高对比主题");
+                ui.horizontal(|ui| {
+                    ui.label("瀑布速度");
+                    for rows in [10u32, 20, 30, 60] {
+                        let ms = 1000 / rows;
+                        if ui
+                            .selectable_label(state.waterfall_ms == ms, format!("{rows}/s"))
+                            .clicked()
+                        {
+                            state.waterfall_ms = ms;
+                        }
+                    }
+                });
+                ui.add(
+                    egui::Slider::new(&mut state.contrast, 0.5..=2.0)
+                        .text("瀑布对比度")
+                        .fixed_decimals(1),
+                );
+                ui.horizontal(|ui| {
+                    ui.label("界面缩放");
+                    for scale in [0.8f32, 1.0, 1.25, 1.5] {
+                        if ui
+                            .selectable_label(
+                                (state.ui_scale - scale).abs() < 0.01,
+                                format!("{:.0}%", scale * 100.0),
+                            )
+                            .clicked()
+                        {
+                            state.ui_scale = scale;
+                        }
+                    }
+                });
+                let mut paused = state.panadapter.paused;
+                if ui.checkbox(&mut paused, "暂停瀑布").changed() {
+                    state.panadapter.paused = paused;
+                }
+                ui.separator();
+                ui.heading("音频");
+                ui.monospace(format!(
+                    "{audio_device} · {audio_rate} Hz · {audio_channels}ch"
+                ));
+                ui.monospace(format!("欠载 {underruns} · 峰值 {peak:.2}"));
+                ui.separator();
+                ui.heading("快捷键");
+                ui.monospace("B 波段  M 模式  F 带宽  A AGC");
+                ui.monospace("G 设置  P 暂停  R 自动量程  V 房间");
+                ui.monospace("←/→ 步进  ↑/↓ 快速步进  F12 性能");
+            });
+        state.show_settings = open;
+    }
+
     if state.show_perf {
         let mut open = true;
         egui::Window::new("性能 / 调试")
             .open(&mut open)
             .default_size([340.0, 260.0])
             .show(ctx, |ui| {
+                ui.monospace(format!("FPS       {fps:.0}"));
                 ui.monospace(format!("IQ        {} Hz", snap.iq_rate));
                 ui.monospace(format!("输出      {} Hz", snap.out_rate));
                 ui.monospace(format!("块耗时    {:.0} µs", snap.block_us));
@@ -454,33 +647,76 @@ fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
     }
 }
 
-fn s_meter(ui: &mut egui::Ui, snap: &Snapshot) {
-    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
+fn s_meter(ui: &mut egui::Ui, snap: &Snapshot, peak: &mut PeakHold) {
+    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::hover());
     let painter = ui.painter_at(rect);
     painter.rect_filled(rect, 3.0, Color32::from_rgb(8, 12, 16));
 
     let units = snap.s_units.clamp(0.0, 19.0);
-    let frac = units / 19.0;
-    let bar = egui::Rect::from_min_size(
-        rect.min + vec2(2.0, 2.0),
-        vec2((rect.width() - 4.0) * frac, rect.height() - 4.0),
-    );
-    let color = if frac > 0.82 {
-        Color32::from_rgb(240, 100, 80)
-    } else if frac > 0.6 {
+    if units >= peak.units {
+        peak.units = units;
+        peak.at = Instant::now();
+    } else if peak.at.elapsed().as_secs_f32() > 1.5 {
+        peak.units = (peak.units - 0.02).max(units);
+    }
+
+    let bar_top = rect.top() + 16.0;
+    let bar_bottom = bar_top + 13.0;
+    let bar_width = rect.width() - 8.0;
+    let fill = (units / 19.0).clamp(0.0, 1.0);
+    let color = if units > 15.0 {
+        Color32::from_rgb(240, 90, 70)
+    } else if units > 9.0 {
         Color32::from_rgb(240, 200, 80)
     } else {
         Color32::from_rgb(80, 210, 150)
     };
-    painter.rect_filled(bar, 2.0, color);
+    painter.rect_filled(
+        egui::Rect::from_min_max(
+            pos2(rect.left() + 4.0, bar_top),
+            pos2(rect.left() + 4.0 + bar_width, bar_bottom),
+        ),
+        1.0,
+        Color32::from_rgb(18, 26, 30),
+    );
+    painter.rect_filled(
+        egui::Rect::from_min_max(
+            pos2(rect.left() + 4.0, bar_top),
+            pos2(rect.left() + 4.0 + bar_width * fill, bar_bottom),
+        ),
+        1.0,
+        color,
+    );
 
-    for i in 0..=9 {
-        let x = rect.left() + 2.0 + (rect.width() - 4.0) * (i as f32 / 19.0);
+    for (unit, label) in [
+        (1.0, "S1"),
+        (3.0, "S3"),
+        (5.0, "S5"),
+        (7.0, "S7"),
+        (9.0, "S9"),
+        (12.333, "+20"),
+        (15.667, "+40"),
+        (19.0, "+60"),
+    ] {
+        let x = rect.left() + 4.0 + bar_width * unit / 19.0;
         painter.line_segment(
-            [pos2(x, rect.top() + 2.0), pos2(x, rect.top() + 9.0)],
-            Stroke::new(1.0, Color32::from_rgb(20, 30, 30)),
+            [pos2(x, bar_top), pos2(x, bar_bottom)],
+            Stroke::new(1.0, Color32::from_rgb(8, 14, 16)),
+        );
+        painter.text(
+            pos2(x, bar_bottom + 2.0),
+            Align2::CENTER_TOP,
+            label,
+            FontId::monospace(8.0),
+            Color32::from_rgb(110, 125, 120),
         );
     }
+
+    let peak_x = rect.left() + 4.0 + bar_width * (peak.units / 19.0).clamp(0.0, 1.0);
+    painter.line_segment(
+        [pos2(peak_x, bar_top - 2.0), pos2(peak_x, bar_bottom + 1.0)],
+        Stroke::new(1.0, Color32::from_rgb(255, 235, 170)),
+    );
 
     let label = if units <= 9.0 {
         format!("S{units:.0}")
@@ -488,21 +724,35 @@ fn s_meter(ui: &mut egui::Ui, snap: &Snapshot) {
         format!("S9+{:.0}dB", (units - 9.0) * 6.0)
     };
     painter.text(
-        pos2(rect.left() + 6.0, rect.center().y),
-        Align2::LEFT_CENTER,
-        format!("{label}  {:.0} dBm", snap.s_dbm),
-        FontId::monospace(11.0),
-        Color32::from_rgb(10, 16, 14),
+        pos2(rect.left() + 4.0, rect.top() + 1.0),
+        Align2::LEFT_TOP,
+        format!("{label}   {:.0} dBm", snap.s_dbm),
+        FontId::monospace(10.0),
+        Color32::from_rgb(220, 230, 215),
+    );
+    painter.text(
+        pos2(rect.right() - 4.0, rect.top() + 1.0),
+        Align2::RIGHT_TOP,
+        format!("峰值 {:.0}", peak.units),
+        FontId::monospace(8.0),
+        Color32::from_rgb(140, 150, 135),
     );
 }
 
-fn apply_style(ctx: &egui::Context) {
+fn apply_style(ctx: &egui::Context, high_contrast: bool) {
     let mut visuals = egui::Visuals::dark();
-    visuals.panel_fill = Color32::from_rgb(9, 13, 19);
-    visuals.window_fill = Color32::from_rgb(14, 19, 26);
-    visuals.extreme_bg_color = Color32::from_rgb(6, 10, 16);
-    visuals.selection.bg_fill = Color32::from_rgb(120, 80, 20);
-    visuals.override_text_color = Some(Color32::from_rgb(214, 220, 210));
+    if high_contrast {
+        visuals.panel_fill = Color32::from_rgb(0, 0, 0);
+        visuals.window_fill = Color32::from_rgb(4, 6, 8);
+        visuals.extreme_bg_color = Color32::from_rgb(0, 0, 0);
+        visuals.override_text_color = Some(Color32::from_rgb(255, 255, 245));
+    } else {
+        visuals.panel_fill = Color32::from_rgb(9, 13, 19);
+        visuals.window_fill = Color32::from_rgb(14, 19, 26);
+        visuals.extreme_bg_color = Color32::from_rgb(6, 10, 16);
+        visuals.override_text_color = Some(Color32::from_rgb(214, 220, 210));
+    }
+    visuals.selection.bg_fill = Color32::from_rgb(150, 100, 20);
     ctx.set_visuals(visuals);
     ctx.all_styles_mut(|style| {
         style.spacing.item_spacing = vec2(6.0, 4.0);
