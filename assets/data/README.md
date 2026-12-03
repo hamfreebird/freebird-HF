@@ -1,6 +1,6 @@
 # M4 world data
 
-`world_stations.tsv` 是 M4 的可玩世界台站表，共 23 条，覆盖 49/41/31/25/19/16/13m。
+`world_stations.tsv` 是 M4 的可玩世界台站表，共 25 条，覆盖 49/41/31/25/19/16/13m。
 
 ## 来源
 
@@ -37,5 +37,7 @@ id|name|country|city|lat|lon|mode|start|end|freq_khz|power_kw|language|program[|
 
 - `fmstream.org` 可用于查台名/语言/类型，但它是网络流目录，不是 HF 频率/传播表；
   公开版不直接转播任何网络流。M5 若使用，仅作命名与类型参考，并继续使用自建/原创音频。
+
+
 
 

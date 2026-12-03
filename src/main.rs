@@ -108,4 +108,3 @@ fn render_plugin() -> RenderPlugin {
         ..default()
     }
 }
-
