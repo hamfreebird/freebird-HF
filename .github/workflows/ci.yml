@@ -75,7 +75,7 @@ jobs:
           $exe = "target/release/freebird-hf.exe"
           if (-not (Test-Path $exe)) { throw "missing $exe" }
           Get-Item $exe | Select-Object FullName, Length
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: freebird-hf-windows-x64
           path: target/release/freebird-hf.exe
