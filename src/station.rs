@@ -45,6 +45,16 @@ pub struct StationView {
     pub offset_hz: f32,
     pub active: bool,
     pub local_audio: bool,
+    pub on_air: bool,
+    pub snr_db: f32,
+    pub power_kw: f32,
+    pub distance_km: f32,
+    pub language: String,
+    pub country: String,
+    pub city: String,
+    pub schedule: String,
+    pub program_kind: String,
+    pub jammed: bool,
 }
 
 pub(crate) struct Program {
@@ -152,6 +162,16 @@ fn view_for(info: &StationInfo, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
         offset_hz: offset,
         active: offset.abs() <= bandwidth_hz * 0.5,
         local_audio: info.local_audio,
+        on_air: true,
+        snr_db: 0.0,
+        power_kw: 0.0,
+        distance_km: 0.0,
+        language: String::new(),
+        country: String::new(),
+        city: String::new(),
+        schedule: "持续播出".into(),
+        program_kind: "测试音".into(),
+        jammed: false,
     }
 }
 

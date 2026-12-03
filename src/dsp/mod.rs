@@ -20,6 +20,7 @@ use rand::{Rng, SeedableRng};
 use crate::audio;
 use crate::radio::{CHANNEL_SAMPLE_RATE, IQ_SAMPLE_RATE, RadioState, SPECTRUM_BINS};
 use crate::station::{StationView, StationWorld};
+use crate::world::{World, WorldStatus};
 
 use receiver::Receiver;
 use spectrum::SpectrumAnalyzer;
@@ -42,6 +43,7 @@ pub struct Snapshot {
     pub iq_rate: u32,
     pub out_rate: u32,
     pub stations: Vec<StationView>,
+    pub world: WorldStatus,
 }
 
 impl Default for Snapshot {
@@ -60,6 +62,7 @@ impl Default for Snapshot {
             iq_rate: IQ_SAMPLE_RATE,
             out_rate: 48_000,
             stations: Vec::new(),
+            world: WorldStatus::default(),
         }
     }
 }
@@ -69,11 +72,12 @@ pub fn spawn(
     snapshot: Arc<Mutex<Snapshot>>,
     producer: audio::Producer,
     out_rate: u32,
-    world: StationWorld,
+    stations: StationWorld,
+    world: World,
 ) -> JoinHandle<()> {
     thread::Builder::new()
         .name("freebird-dsp".into())
-        .spawn(move || run(state, snapshot, producer, out_rate, world))
+        .spawn(move || run(state, snapshot, producer, out_rate, stations, world))
         .expect("spawn dsp thread")
 }
 
@@ -82,7 +86,8 @@ fn run(
     snapshot: Arc<Mutex<Snapshot>>,
     mut producer: audio::Producer,
     out_rate: u32,
-    mut world: StationWorld,
+    mut stations: StationWorld,
+    mut world: World,
 ) {
     let mut receiver = Receiver::new();
     let mut spectrum = SpectrumAnalyzer::new();
@@ -120,13 +125,15 @@ fn run(
             let started = Instant::now();
             let settings = state.settings();
 
+            let noise_scale = world.noise_amplitude(settings.freq_hz);
             for sample in iq.iter_mut() {
                 // Box-Muller: two independent Gaussians form one circular complex sample.
                 let u1 = rng.random::<f32>().max(1e-7);
                 let u2 = rng.random::<f32>();
                 let radius = (-2.0 * u1.ln()).sqrt();
                 let theta = 2.0 * PI * u2;
-                let mut value = Complex32::new(radius * theta.cos(), radius * theta.sin());
+                let mut value =
+                    Complex32::new(radius * theta.cos(), radius * theta.sin()) * noise_scale;
 
                 if settings.debug_tone {
                     let offset = DEBUG_TONE_HZ - settings.freq_hz as f32;
@@ -144,6 +151,7 @@ fn run(
                 *sample = value;
             }
 
+            stations.render(settings.freq_hz, &mut iq);
             world.render(settings.freq_hz, &mut iq);
             let metrics = receiver.process(&settings, &iq, &mut audio12);
             resampler.push(&audio12, &mut audio_out);
@@ -175,7 +183,10 @@ fn run(
                 snap.frames = frames;
                 snap.iq_rate = IQ_SAMPLE_RATE;
                 snap.out_rate = out_rate;
-                snap.stations = world.views(settings.freq_hz, settings.bandwidth_hz);
+                let mut views = stations.views(settings.freq_hz, settings.bandwidth_hz);
+                views.extend(world.views(settings.freq_hz, settings.bandwidth_hz));
+                snap.stations = views;
+                snap.world = world.status(settings.freq_hz);
             }
 
             produced += 1;

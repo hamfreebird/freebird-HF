@@ -1,13 +1,14 @@
 //! Freebird HF — a realtime shortwave SDR listening simulator.
 //!
-//! M1 skeleton: window + CJK egui UI + cpal output + 96 kHz noise IQ +
-//! panadapter/waterfall + tuning. Stations and demodulation arrive in M2/M4.
+//! M4: window + CJK egui UI + cpal output + 96 kHz IQ + scheduled world +
+//! panadapter/waterfall + AM/SSB/CW demodulation.
 
 mod audio;
 mod dsp;
 mod radio;
 mod station;
 mod ui;
+mod world;
 
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -23,6 +24,7 @@ fn main() -> anyhow::Result<()> {
     let snapshot = Arc::new(Mutex::new(dsp::Snapshot::default()));
 
     let station = station::StationWorld::new();
+    let world = world::World::new();
     let (producer, consumer) = audio::ring();
     let output = audio::start_output(consumer);
     let out_rate = output.info.sample_rate;
@@ -32,6 +34,7 @@ fn main() -> anyhow::Result<()> {
         producer,
         out_rate,
         station,
+        world,
     );
     // Let the DSP prefetch ~100 ms before starting the stream, so startup is clean.
     std::thread::sleep(Duration::from_millis(150));
@@ -105,3 +108,4 @@ fn render_plugin() -> RenderPlugin {
         ..default()
     }
 }
+

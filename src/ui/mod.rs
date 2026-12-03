@@ -86,6 +86,7 @@ pub struct UiState {
     pub show_perf: bool,
     pub show_room: bool,
     pub show_settings: bool,
+    pub show_world: bool,
     pub auto_range: bool,
     pub waterfall_ms: u32,
     pub contrast: f32,
@@ -109,6 +110,7 @@ impl UiState {
             show_perf: false,
             show_room: true,
             show_settings: false,
+            show_world: false,
             auto_range: true,
             waterfall_ms: 33,
             contrast: 1.0,
@@ -160,6 +162,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     handle_keys(ctx, &radio, &mut state.show_perf);
     if ctx.input(|i| i.key_pressed(egui::Key::V)) {
         state.show_room = !state.show_room;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::W)) {
+        state.show_world = !state.show_world;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::G)) {
         state.show_settings = !state.show_settings;
@@ -227,6 +232,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                     ui.label(RichText::new("●").color(dot));
                     ui.label(RichText::new(text).color(DIM));
                     ui.separator();
+                    if ui.button("世界 W").clicked() {
+                        state.show_world = true;
+                    }
                     if ui.button("设置 G").clicked() {
                         state.show_settings = true;
                     }
@@ -273,6 +281,40 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                     .size(10.0)
                     .color(DIM),
                 );
+                if !station.language.is_empty() {
+                    ui.label(
+                        RichText::new(format!(
+                            "{} · {} · {:.0} kW · {:.0} km",
+                            station.language,
+                            station.country,
+                            station.power_kw,
+                            station.distance_km
+                        ))
+                        .size(10.0)
+                        .color(DIM),
+                    );
+                    ui.label(
+                        RichText::new(format!(
+                            "SNR {:.0} dB · {} · {}",
+                            station.snr_db,
+                            station.schedule,
+                            program_kind_label(&station.program_kind)
+                        ))
+                        .size(10.0)
+                        .color(if station.snr_db > 15.0 {
+                            GREEN
+                        } else {
+                            AMBER
+                        }),
+                    );
+                }
+                if station.jammed {
+                    ui.label(
+                        RichText::new("受干扰 · 无法正常接收".to_string())
+                            .size(10.0)
+                            .color(Color32::RED),
+                    );
+                }
                 if station.mode != radio.mode() {
                     ui.label(
                         RichText::new(format!("提示：模式应设为 {}", station.mode.label()))
@@ -439,7 +481,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         .show(&mut viewport_ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 波段 · M 模式 · F 带宽 · A AGC · G 设置 · P 暂停 · V 房间")
+                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 波段 · M 模式 · F 带宽 · W 世界 · G 设置 · P 暂停 · V 房间")
                         .size(11.0)
                         .color(DIM),
                 );
@@ -471,6 +513,106 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         let waterfall_h = (remaining - spectrum_h - 8.0).max(100.0);
         panadapter.show(ui, &snap, &radio, spectrum_h, waterfall_h);
     });
+
+    if state.show_world {
+        let mut open = state.show_world;
+        egui::Window::new("短波世界")
+            .open(&mut open)
+            .anchor(egui::Align2::RIGHT_TOP, [-16.0, 44.0])
+            .default_width(620.0)
+            .resizable(true)
+            .show(ctx, |ui| {
+                let world = &snap.world;
+                ui.horizontal(|ui| {
+                    ui.monospace(format!(
+                        "UTC {:02}:{:02}",
+                        world.utc_hhmm / 60,
+                        world.utc_hhmm % 60
+                    ));
+                    ui.separator();
+                    ui.monospace(format!("SFI {:.0}", world.sfi));
+                    ui.monospace(format!("Kp {:.1}", world.kp));
+                    ui.separator();
+                    ui.label(format!("活动 {} 台", world.active_count));
+                });
+                ui.label(
+                    RichText::new(format!(
+                        "接收地 {} · 底噪 {:.1} dBFS/Hz · 点击台站直接调谐",
+                        world.receiver, world.noise_dbfs
+                    ))
+                    .size(10.0)
+                    .color(DIM),
+                );
+                ui.separator();
+                let mut stations = snap.stations.clone();
+                stations.retain(|station| station.on_air);
+                stations.sort_by(|a, b| {
+                    b.snr_db
+                        .partial_cmp(&a.snr_db)
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                egui::ScrollArea::vertical()
+                    .max_height(430.0)
+                    .show(ui, |ui| {
+                        if stations.is_empty() {
+                            ui.label(RichText::new("当前没有在播台站").color(DIM));
+                        }
+                        for station in stations {
+                            let selected =
+                                (radio.freq_hz() as i64 - station.freq_hz as i64).abs() < 1;
+                            let label = format!(
+                                "{:>6.0} kHz   {:>3.0} dB   {}{}",
+                                station.freq_hz as f32 / 1000.0,
+                                station.snr_db,
+                                station.name,
+                                if station.jammed { " · 受扰" } else { "" }
+                            );
+                            let label = RichText::new(label).color(if station.jammed {
+                                Color32::from_rgb(255, 150, 90)
+                            } else {
+                                Color32::from_rgb(220, 228, 215)
+                            });
+                            if ui.selectable_label(selected, label).clicked() {
+                                let bandwidth = match station.mode {
+                                    Mode::Am => 6_000.0,
+                                    Mode::Usb | Mode::Lsb => 2_400.0,
+                                    Mode::Cw => 500.0,
+                                };
+                                radio.set_mode(station.mode);
+                                radio.set_bandwidth_hz(bandwidth);
+                                radio.set_freq_hz(station.freq_hz);
+                            }
+                            let meta = if station.jammed {
+                                format!("受干扰 · {}", station.name)
+                            } else if station.language.is_empty() {
+                                format!("本地测试台 · {}", station.program)
+                            } else {
+                                format!(
+                                    "{} · {} · {} · {:.0} kW · {:.0} km · {} · {}",
+                                    station.language,
+                                    station.country,
+                                    station.city,
+                                    station.power_kw,
+                                    station.distance_km,
+                                    station.schedule,
+                                    station.program
+                                )
+                            };
+                            ui.label(RichText::new(meta).size(9.0).color(DIM));
+                            ui.add_space(2.0);
+                        }
+                    });
+                ui.separator();
+                ui.label(
+                    RichText::new(
+                        "频率/时间参考 HFCC B26 与 freebird-sdr 实测；台名与节目为虚构测试内容。",
+                    )
+                    .size(9.0)
+                    .color(DIM),
+                );
+            });
+        state.show_world = open;
+    }
 
     if state.show_settings {
         let mut open = state.show_settings;
@@ -528,7 +670,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 ui.separator();
                 ui.heading("快捷键");
                 ui.monospace("B 波段  M 模式  F 带宽  A AGC");
-                ui.monospace("G 设置  P 暂停  R 自动量程  V 房间");
+                ui.monospace("W 世界  G 设置  P 暂停  R 自动量程  V 房间");
                 ui.monospace("←/→ 步进  ↑/↓ 快速步进  F12 性能");
             });
         state.show_settings = open;
@@ -576,6 +718,16 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 );
             });
         state.show_perf = open;
+    }
+}
+
+fn program_kind_label(kind: &str) -> &'static str {
+    match kind {
+        "music" => "音乐",
+        "news" => "新闻",
+        "talk" => "谈话",
+        "tones" => "间隔信号",
+        _ => "节目",
     }
 }
 

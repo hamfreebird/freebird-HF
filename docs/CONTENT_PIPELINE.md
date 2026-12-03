@@ -117,6 +117,14 @@ echo "艺术家 — 曲名" > "local_assets/audio/music/<slug>.title"
 
 ---
 
+## 2.3 世界台站数据（M4）
+
+- `assets/data/world_stations.tsv`：23 条，UTF-8、`|` 分隔。
+- 频率/时段/功率/发射地：HFCC B26 + freebird-sdr 实测；台名/节目虚构。
+- 受扰台：参考 bwsl.wang 实时干扰标记，抽象为可选 `jam` 列（不复制真实台名/政治内容）。
+- 噪声/衰落：见 `assets/data/README.md` 的校准说明。
+- fmstream.org：仅作台名/语言/类型参考；不转播其网络流。
+
 ## 3. 新闻管线
 
 ### 3.1 真实广播（央广）
@@ -410,6 +418,7 @@ python tools/gen_voice.py --script assets/data/qso_scripts.ron --jobs 1 --retry 
 # 校验
 python tools/validate_assets.py --strict
 ```
+
 
 
 

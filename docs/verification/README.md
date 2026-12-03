@@ -12,6 +12,8 @@
 | `m3_panel.png` | M3 面板：自动量程频谱、S 表、瀑布时间刻度、记忆频道（1600×900） |
 | `m3_settings.png` | M3 设置面板：瀑布速度/对比度、UI 缩放、高对比 |
 | `m3_1280.png` | M3 在 1280×720 下的布局验证 |
+| `m4_world.png` | M4 世界窗口：8 个在播台、UTC/SFI/Kp、SNR/功率/距离、实测底噪 |
+| `m4_jammed.png` | M4 受扰台：6125 kHz 橙色标记、SNR 下降、蜂鸣/差拍 |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 

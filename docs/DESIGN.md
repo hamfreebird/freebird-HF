@@ -160,7 +160,7 @@
 
 ### 3.2 台站数据模型
 
-一个台站（`Station`）是世界的静态描述；运行时它产生 0..N 个 `Emission`（发射实例）。
+一个台站（`Station`）是世界的静态描述；运行时它产生 0..N 个 `Emission`（发射实例）。M4 的可玩子集用 `assets/data/world_stations.tsv` 描述（UTF-8，`|` 分隔，UTC HHMM），频率/时段/功率参考 HFCC 与实测，台名/节目虚构。
 
 ```rust
 struct Station {
@@ -918,6 +918,7 @@ assets/art/ui/...
 | 改带宽 | 按钮 | `F` 循环 |
 | AGC | 按钮 | `A` 循环 |
 | 音量 | 拖拽 | `+` / `-` |
+| 世界窗口 | 世界按钮 | `W` |
 | 设置 | 设置按钮 | `G` |
 | 瀑布暂停 | 设置 | `P` |
 | 频谱自动量程 | 设置 | `R` |
@@ -1200,4 +1201,5 @@ freebird-hf-game/
 - bevy_egui 0.43：<https://github.com/vladbat00/bevy_egui>
 - cpal：<https://github.com/RustAudio/cpal>
 - rustfft：<https://github.com/ejmahler/RustFFT>
+
 

@@ -164,7 +164,9 @@ impl Panadapter {
                 continue;
             }
             let x = center + station.offset_hz / span * rect.width();
-            let color = if station.active {
+            let color = if station.jammed {
+                Color32::from_rgb(255, 150, 90)
+            } else if station.active {
                 Color32::from_rgb(120, 230, 150)
             } else {
                 Color32::from_rgb(90, 120, 100)
