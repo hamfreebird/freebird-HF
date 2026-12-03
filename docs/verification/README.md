@@ -14,6 +14,8 @@
 | `m3_1280.png` | M3 在 1280×720 下的布局验证 |
 | `m4_world.png` | M4 世界窗口：8 个在播台、UTC/SFI/Kp、SNR/功率/距离、实测底噪 |
 | `m4_jammed.png` | M4 受扰台：6125 kHz 橙色标记、SNR 下降、蜂鸣/差拍 |
+| `m5_content.png` | M5 内容：音乐台曲名、新闻公告、世界窗口节目 |
+| `m5_qso.png` | M5 SSB QSO：7060 kHz LSB、BG1ABC × BY4RSA |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 

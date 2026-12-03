@@ -13,8 +13,9 @@ use bevy::log::{info, warn};
 use num_complex::Complex32;
 use time::OffsetDateTime;
 
+use crate::content::ContentLibrary;
 use crate::radio::{IQ_SAMPLE_RATE, Mode};
-use crate::station::{StationView, load_pcm_dir};
+use crate::station::StationView;
 
 const PROGRAM_RATE: f32 = 12_000.0;
 const STEP: f32 = PROGRAM_RATE / IQ_SAMPLE_RATE as f32;
@@ -121,17 +122,23 @@ impl ProgramKind {
 
 struct WorldProgram {
     samples: Arc<Vec<f32>>,
+    title: String,
     pos: f32,
     used_local: bool,
 }
 
 impl WorldProgram {
-    fn new(kind: ProgramKind, seed: u32, local_music: Option<Arc<Vec<f32>>>) -> Self {
-        if kind == ProgramKind::Music
-            && let Some(samples) = local_music
-        {
+    fn new(kind: ProgramKind, seed: u32, content: &ContentLibrary) -> Self {
+        let kind_id = match kind {
+            ProgramKind::Music => "music",
+            ProgramKind::News => "news",
+            ProgramKind::Talk => "talk",
+            ProgramKind::Tones => "tones",
+        };
+        if let Some(track) = content.choose(kind_id, seed) {
             return Self {
-                samples,
+                samples: track.samples.clone(),
+                title: track.title.clone(),
                 pos: 0.0,
                 used_local: true,
             };
@@ -144,6 +151,7 @@ impl WorldProgram {
         };
         Self {
             samples: Arc::new(samples),
+            title: format!("合成{}", kind.label()),
             pos: 0.0,
             used_local: false,
         }
@@ -205,7 +213,7 @@ impl WorldStation {
         schedule: Schedule,
         program_kind: ProgramKind,
         seed: u32,
-        local_music: Option<Arc<Vec<f32>>>,
+        content: &ContentLibrary,
         jammed: bool,
     ) -> Self {
         let distance_km = haversine(RECEIVER_LAT, RECEIVER_LON, lat, lon);
@@ -225,7 +233,7 @@ impl WorldStation {
             schedule,
             program_kind,
             jammed,
-            program: WorldProgram::new(program_kind, seed, local_music),
+            program: WorldProgram::new(program_kind, seed, content),
             phase,
             jam_phase: phase * 1.7,
             fade_phase,
@@ -310,7 +318,7 @@ impl WorldStation {
             name: self.name.clone(),
             freq_hz: self.frequency_hz,
             mode: Mode::Am,
-            program: self.program_kind.label().to_string(),
+            program: self.program.title.clone(),
             offset_hz: offset,
             active: offset.abs() <= bandwidth_hz * 0.5,
             local_audio: self.program.used_local,
@@ -336,14 +344,14 @@ pub struct World {
 
 impl World {
     pub fn new() -> Self {
-        let music = load_music();
+        let content = ContentLibrary::new();
         let mut stations = Vec::new();
         match fs::read_to_string(Path::new(DATA_PATH)) {
-            Ok(text) => stations = parse_world(&text, music.clone()),
+            Ok(text) => stations = parse_world(&text, &content),
             Err(error) => warn!("world data unavailable: {error}"),
         }
         if stations.is_empty() {
-            stations = parse_world(BUILTIN, music);
+            stations = parse_world(BUILTIN, &content);
         }
         info!("world: {} stations", stations.len());
         let now = OffsetDateTime::now_utc();
@@ -403,9 +411,8 @@ fn hhmm_to_minutes(value: u16) -> u16 {
     (value / 100) * 60 + value % 100
 }
 
-fn parse_world(text: &str, music: Option<Arc<Vec<f32>>>) -> Vec<WorldStation> {
+fn parse_world(text: &str, content: &ContentLibrary) -> Vec<WorldStation> {
     let mut stations = Vec::new();
-    let mut music = music;
     for (index, line) in text.lines().enumerate() {
         let line = line.trim();
         if line.is_empty() || line.starts_with('#') {
@@ -433,11 +440,6 @@ fn parse_world(text: &str, music: Option<Arc<Vec<f32>>>) -> Vec<WorldStation> {
             continue;
         }
         let program_kind = ProgramKind::parse(fields[12]);
-        let local_music = if program_kind == ProgramKind::Music {
-            music.take()
-        } else {
-            None
-        };
         let jammed = fields
             .get(13)
             .is_some_and(|value| matches!(*value, "jam" | "jammed"));
@@ -460,19 +462,12 @@ fn parse_world(text: &str, music: Option<Arc<Vec<f32>>>) -> Vec<WorldStation> {
             },
             program_kind,
             (index as u32 + 1).wrapping_mul(2_654_435_761),
-            local_music,
+            content,
             jammed,
         );
         stations.push(station);
     }
     stations
-}
-
-fn load_music() -> Option<Arc<Vec<f32>>> {
-    let (mut samples, title) = load_pcm_dir("local_assets/audio/music")?;
-    normalize(&mut samples, 0.12);
-    info!("world music: {title}");
-    Some(Arc::new(samples))
 }
 
 fn normalize(samples: &mut [f32], target_rms: f32) {

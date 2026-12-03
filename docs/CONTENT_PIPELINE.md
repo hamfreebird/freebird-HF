@@ -119,12 +119,31 @@ echo "艺术家 — 曲名" > "local_assets/audio/music/<slug>.title"
 
 ## 2.3 世界台站数据（M4）
 
-- `assets/data/world_stations.tsv`：23 条，UTF-8、`|` 分隔。
+- `assets/data/world_stations.tsv`：25 条，UTF-8、`|` 分隔。
 - 频率/时段/功率/发射地：HFCC B26 + freebird-sdr 实测；台名/节目虚构。
 - 受扰台：参考 bwsl.wang 实时干扰标记，抽象为可选 `jam` 列（不复制真实台名/政治内容）。
 - 噪声/衰落：见 `assets/data/README.md` 的校准说明。
 - fmstream.org：仅作台名/语言/类型参考；不转播其网络流。
 
+## 2.4 M5 本地内容工具
+
+| 工具 | 用途 | 输出 |
+|---|---|---|
+| `tools/build_music.py` | 325 首本地音乐批量转 12 kHz PCM、响度归一、断点跳过 | `local_assets/audio/music/library/` |
+| `tools/build_news.py` | 原创测试稿 → TTS → 12 kHz 公告 | `local_assets/audio/news/` |
+| `tools/build_qso.py` | 双人 QSO 逐句 TTS、变调、拼接 | `local_assets/audio/ssb/` |
+| `tools/validate_content.py` | manifest/时长/RMS/峰值校验 | 终端报告 |
+
+本次本地演示：4 首音乐（126–356 s）、1 条新闻（39.1 s）、1 段 QSO（44.3 s），6 条 manifest，0 问题。运行时 `src/content.rs` 按台站选择内容；无本地 PCM 时回退合成音乐/语音。
+
+```powershell
+python tools/build_music.py --limit 4 --jobs 2
+python tools/build_news.py
+python tools/build_qso.py
+python tools/validate_content.py
+```
+
+注意：TTS 输出、真实曲名和 PCM 均在 gitignored `local_assets/`；仓库与发行包不含。正式 4 个主力音色仍需 `design_voice`，动漫音色只用于彩蛋。
 ## 3. 新闻管线
 
 ### 3.1 真实广播（央广）
@@ -418,6 +437,7 @@ python tools/gen_voice.py --script assets/data/qso_scripts.ron --jobs 1 --retry 
 # 校验
 python tools/validate_assets.py --strict
 ```
+
 
 
 

@@ -4,6 +4,7 @@
 //! panadapter/waterfall + AM/SSB/CW demodulation.
 
 mod audio;
+mod content;
 mod dsp;
 mod radio;
 mod station;
