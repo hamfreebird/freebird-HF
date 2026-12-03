@@ -4,12 +4,12 @@
 
 **Freebird HF** 是一款实时模拟短波收听（SWL）的游戏：真实 IQ 信号合成、真实传播/底噪/衰落/干扰、AM/SSB/CW/数字台，以及一间会随昼夜与天气变化的 2D 小屋。
 
-当前阶段：**M2（AM 音乐台）**——96 kHz IQ、首台 AM 音乐广播、频谱/瀑布、调谐、cpal 输出与中文 UI；SSB/CW 在后续迭代。
+当前阶段：**M2b（AM + SSB + CW）**——96 kHz IQ、三台测试发射机、频谱/瀑布、调谐、cpal 输出与中文 UI；首个任务/计分系统在 M6。
 技术栈：**Bevy 0.20.1 / Rust 1.99.1 / egui / cpal / rustfft**。
 
 ![M2 音乐台界面](docs/verification/m2_music_station.png)
 
-*M2 实机截图：6.030 MHz AM 音乐台、程序化占位房间、频谱/瀑布、S 表与中文控制面板。*
+*M2 实机截图：6.030 MHz AM 音乐台、程序化占位房间、频谱/瀑布、S 表与中文控制面板。SSB/CW 见下方链接。*
 
 ---
 
@@ -68,7 +68,8 @@
 ## 已验证（本机）
 
 - **M1 空接收机**：DX12 启动、96 kHz 噪声 IQ、4096 点 FFT/瀑布、调谐、cpal 48 kHz 输出；30 分钟 soak 欠载 0（363,549 块）。
-- **M2 AM 音乐台**：6.030 MHz 单台 AM、音乐 PCM 循环、原创合成回退、台站标记/曲目显示；9/9 测试通过。
+- **M2 AM 音乐台**：6.030 MHz 单台 AM、音乐 PCM 循环、原创合成回退、台站标记/曲目显示。
+- **M2b SSB/CW**：7.060 MHz LSB 语音台、7.030 MHz CW 信标、复带通 SSB 滤波、CW 键控包络；16/16 测试通过。
 - Rust 1.99.1 + Bevy 0.20.1 + bevy_egui + cpal + rustfft：编译、运行、出声、中文渲染、动态纹理、GPU（DX12）全部通过。
 - 325 首音乐全部可解码（22.5 小时，2.95 GiB）。
 - 央广《新闻和报纸摘要》当日音频可拉流（m3u8 → ffmpeg）。
@@ -101,11 +102,17 @@ python tools/check_docs_links.py
 # 正常启动（6.030 MHz AM 音乐台；无本地 PCM 时用合成测试环）
 cargo run
 
-# 额外叠加调试载波（6.0315 MHz，AM 1 kHz 调制；用于验证调谐/解调）
+# SSB 语音台（7.060 MHz LSB）
+cargo run -- --freq 7060000 --mode lsb
+
+# CW 信标（7.030 MHz CW）
+cargo run -- --freq 7030000 --mode cw
+
+# 额外叠加调试载波（6.0315 MHz，AM 1 kHz 调制）
 cargo run -- --debug-tone
 ```
 
-操作：滚轮/点击频谱调谐，`B` 换波段，`M` 换模式，`F` 调带宽，`A` 调 AGC，`F12` 性能面板。
+操作：滚轮/点击频谱调谐，`B` 换波段，`M` 换模式，`F` 调带宽，`A` 调 AGC，`V` 房间，`F12` 性能面板。
 
 ---
 
@@ -129,6 +136,7 @@ src/           游戏源码（M1 起）
 tools/         内容管线、仓库守卫、验证脚本
 .github/       CI 工作流与 Dependabot
 ```
+
 
 
 

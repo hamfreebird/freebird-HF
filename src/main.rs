@@ -19,12 +19,10 @@ use bevy_egui::{EguiPlugin, EguiPrimaryContextPass};
 
 fn main() -> anyhow::Result<()> {
     let radio_state = radio::RadioState::new_shared();
-    if std::env::args().any(|arg| arg == "--debug-tone") {
-        radio_state.set_debug_tone(true);
-    }
+    apply_cli(&radio_state);
     let snapshot = Arc::new(Mutex::new(dsp::Snapshot::default()));
 
-    let station = station::Station::new();
+    let station = station::StationWorld::new();
     let (producer, consumer) = audio::ring();
     let output = audio::start_output(consumer);
     let out_rate = output.info.sample_rate;
@@ -61,6 +59,38 @@ fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
+fn apply_cli(state: &radio::RadioState) {
+    let args: Vec<String> = std::env::args().collect();
+    let mut index = 1;
+    while index < args.len() {
+        match args[index].as_str() {
+            "--debug-tone" => state.set_debug_tone(true),
+            "--freq" => {
+                if let Some(value) = args.get(index + 1).and_then(|v| v.parse::<u64>().ok()) {
+                    state.set_freq_hz(value);
+                    index += 1;
+                }
+            }
+            "--mode" => {
+                if let Some(value) = args.get(index + 1) {
+                    let mode = match value.to_ascii_lowercase().as_str() {
+                        "am" => Some(radio::Mode::Am),
+                        "usb" => Some(radio::Mode::Usb),
+                        "lsb" => Some(radio::Mode::Lsb),
+                        "cw" => Some(radio::Mode::Cw),
+                        _ => None,
+                    };
+                    if let Some(mode) = mode {
+                        state.set_mode(mode);
+                        index += 1;
+                    }
+                }
+            }
+            _ => {}
+        }
+        index += 1;
+    }
+}
 fn render_plugin() -> RenderPlugin {
     #[cfg(target_os = "windows")]
     let settings = WgpuSettings {

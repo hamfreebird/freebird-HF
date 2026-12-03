@@ -7,6 +7,8 @@
 | `m1_receiver.png` | M1 实机截图：96 kHz 噪声频谱/瀑布、调试载波、S 表、VFO、中文控制面板（Intel Arc A750 / DX12） |
 | `m1_soak.png` | M1 30 分钟 soak 结束截图：欠载 0、363,549 个 DSP 块、音频电平正常 |
 | `m2_music_station.png` | M2 AM 音乐台截图：6.030 MHz 台站、曲目、程序化占位房间、频谱/瀑布 |
+| `m2b_ssb.png` | M2b LSB 语音台：7.060 MHz、BG1ABC 测试通联、SSB 边带与 S 表 |
+| `m2b_cw.png` | M2b CW 信标：7.030 MHz、CQ DE BG1ABC K、500 Hz 窄带 |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 

@@ -44,12 +44,7 @@ impl Receiver {
         let mode = Mode::Am;
         let bw = 6000.0;
         Self {
-            filter: Fir::lowpass(
-                bw * 0.5,
-                crate::radio::IQ_SAMPLE_RATE as f32,
-                FILTER_TAPS,
-                DECIM,
-            ),
+            filter: build_filter(mode, bw),
             filter_bw: bw,
             filter_mode: mode,
             filtered: Vec::with_capacity(64),
@@ -72,12 +67,7 @@ impl Receiver {
     ) -> Metrics {
         if (settings.bandwidth_hz - self.filter_bw).abs() > 1.0 || settings.mode != self.filter_mode
         {
-            self.filter = Fir::lowpass(
-                (settings.bandwidth_hz * 0.5).max(100.0),
-                crate::radio::IQ_SAMPLE_RATE as f32,
-                FILTER_TAPS,
-                DECIM,
-            );
+            self.filter = build_filter(settings.mode, settings.bandwidth_hz);
             self.filter_bw = settings.bandwidth_hz;
             self.filter_mode = settings.mode;
         }
@@ -137,7 +127,7 @@ impl Receiver {
         self.audio_rms = (sum_sq / out.len().max(1) as f32).sqrt();
         // Calibrate: 2.4 kHz noise bandwidth with unity noise -> about -110 dBm.
         let rf_db = (settings.rf_gain - 0.7) * 30.0;
-        let s_dbm = -100.0 + 10.0 * (channel_power.max(1e-12)).log10() + rf_db;
+        let s_dbm = -97.0 + 10.0 * (channel_power.max(1e-12)).log10() + rf_db;
         let s_units = (9.0 + (s_dbm + 73.0) / 6.0).clamp(0.0, 19.0);
 
         self.metrics = Metrics {
@@ -151,6 +141,15 @@ impl Receiver {
     }
 }
 
+fn build_filter(mode: Mode, bandwidth_hz: f32) -> Fir {
+    let fs = crate::radio::IQ_SAMPLE_RATE as f32;
+    let bw = bandwidth_hz.max(100.0);
+    match mode {
+        Mode::Am | Mode::Cw => Fir::lowpass(bw * 0.5, fs, FILTER_TAPS, DECIM),
+        Mode::Usb => Fir::bandpass(0.0, bw, fs, FILTER_TAPS, DECIM),
+        Mode::Lsb => Fir::bandpass(-bw, 0.0, fs, FILTER_TAPS, DECIM),
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -208,5 +207,52 @@ mod tests {
             max - min > 0.002,
             "station audio is not modulated: {min}..{max}"
         );
+    }
+
+    #[test]
+    fn ssb_voice_reaches_audio() {
+        use crate::station::SsbStation;
+
+        let state = RadioState::default();
+        state.set_freq_hz(crate::station::SSB_FREQ_HZ);
+        state.set_mode(Mode::Lsb);
+        let settings = state.settings();
+        let mut station = SsbStation::new();
+        let mut receiver = Receiver::new();
+        let mut iq = vec![Complex32::ZERO; 480];
+        let mut out = Vec::new();
+        let mut max = 0.0f32;
+        for _ in 0..300 {
+            iq.fill(Complex32::ZERO);
+            station.render(settings.freq_hz, &mut iq);
+            let metrics = receiver.process(&settings, &iq, &mut out);
+            max = max.max(metrics.audio_rms);
+        }
+        assert!(max > 0.005, "SSB audio too quiet: {max}");
+    }
+
+    #[test]
+    fn cw_beacon_is_keyed() {
+        use crate::station::CwStation;
+
+        let state = RadioState::default();
+        state.set_freq_hz(crate::station::CW_FREQ_HZ);
+        state.set_mode(Mode::Cw);
+        let settings = state.settings();
+        let mut station = CwStation::new();
+        let mut receiver = Receiver::new();
+        let mut iq = vec![Complex32::ZERO; 480];
+        let mut out = Vec::new();
+        let mut levels = Vec::new();
+        for _ in 0..400 {
+            iq.fill(Complex32::ZERO);
+            station.render(settings.freq_hz, &mut iq);
+            let metrics = receiver.process(&settings, &iq, &mut out);
+            levels.push(metrics.audio_rms);
+        }
+        let max = levels.iter().copied().fold(0.0f32, f32::max);
+        let min = levels.iter().copied().fold(f32::MAX, f32::min);
+        assert!(max > 0.005, "CW audio too quiet: {max}");
+        assert!(max - min > 0.002, "CW is not keyed: {min}..{max}");
     }
 }

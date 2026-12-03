@@ -1,95 +1,68 @@
-//! M2 station: a single AM music transmitter at 6.030 MHz.
+//! M2 stations: AM music, SSB voice and CW beacons.
 //!
-//! The program source is 12 kHz mono PCM from `local_assets/audio/music/*.pcm`
-//! when present; otherwise an original synthesized test loop is used, so the
-//! public build / CI never needs copyrighted audio.
+//! Programs come from local 12 kHz mono PCM when available; otherwise original
+//! synthesized test material is used so the public build never needs
+//! copyrighted audio.
+
+mod cw;
+mod ssb;
+
+pub use cw::CwStation;
+pub use ssb::SsbStation;
 
 use std::f32::consts::TAU;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use bevy::log::{info, warn};
+use bevy::log::info;
 use num_complex::Complex32;
 
-const PROGRAM_RATE: f32 = 12_000.0;
-const IQ_RATE: f32 = 96_000.0;
-const STEP: f32 = PROGRAM_RATE / IQ_RATE;
-const LOCAL_DIR: &str = "local_assets/audio/music";
+use crate::radio::Mode;
 
-pub const STATION_FREQ_HZ: u64 = 6_030_000;
-pub const STATION_NAME: &str = "Freebird 音乐台";
+pub(crate) const PROGRAM_RATE: f32 = 12_000.0;
+pub(crate) const IQ_RATE: f32 = 96_000.0;
+pub(crate) const STEP: f32 = PROGRAM_RATE / IQ_RATE;
+
+pub const AM_FREQ_HZ: u64 = 6_030_000;
+pub const SSB_FREQ_HZ: u64 = 7_060_000;
+pub const CW_FREQ_HZ: u64 = 7_030_000;
 
 #[derive(Clone)]
 pub struct StationInfo {
     pub name: String,
     pub freq_hz: u64,
+    pub mode: Mode,
     pub program: String,
     pub local_audio: bool,
 }
 
-pub struct Station {
-    info: StationInfo,
-    samples: Vec<f32>,
-    pos: f32,
-    phase: f32,
-    qsb_phase: f32,
-    level: f32,
-    depth: f32,
+#[derive(Clone, Debug)]
+pub struct StationView {
+    pub name: String,
+    pub freq_hz: u64,
+    pub mode: Mode,
+    pub program: String,
+    pub offset_hz: f32,
+    pub active: bool,
+    pub local_audio: bool,
 }
 
-impl Station {
-    pub fn new() -> Self {
-        let (samples, program, local_audio) = match load_local_program() {
-            Some((samples, title)) => {
-                info!(
-                    "station program loaded: {title} ({} samples)",
-                    samples.len()
-                );
-                (samples, title, true)
-            }
-            None => {
-                warn!("no local music found; using synthesized test loop");
-                (synth_loop(), "Internal Test Loop".to_string(), false)
-            }
-        };
+pub(crate) struct Program {
+    samples: Vec<f32>,
+    pos: f32,
+    pub title: String,
+}
+
+impl Program {
+    pub(crate) fn new(samples: Vec<f32>, title: String) -> Self {
         Self {
-            info: StationInfo {
-                name: STATION_NAME.to_string(),
-                freq_hz: STATION_FREQ_HZ,
-                program,
-                local_audio,
-            },
             samples,
             pos: 0.0,
-            phase: 0.0,
-            qsb_phase: 0.0,
-            level: 1.8,
-            depth: 0.75,
+            title,
         }
     }
 
-    pub fn info(&self) -> &StationInfo {
-        &self.info
-    }
-
-    /// Add the station's AM carrier to the IQ block.
-    pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
-        let offset = STATION_FREQ_HZ as f32 - vfo_hz as f32;
-        let audible = offset.abs() < IQ_RATE * 0.5;
-        let phase_step = TAU * offset / IQ_RATE;
-        for value in out {
-            let audio = self.next_program();
-            if audible {
-                self.phase = (self.phase + phase_step) % TAU;
-                self.qsb_phase = (self.qsb_phase + TAU * 0.11 / IQ_RATE) % TAU;
-                let envelope = (1.0 + self.depth * audio).max(0.0);
-                let gain = self.level * envelope * (1.0 + 0.05 * self.qsb_phase.sin());
-                *value += Complex32::new(gain * self.phase.cos(), gain * self.phase.sin());
-            }
-        }
-    }
-
-    fn next_program(&mut self) -> f32 {
+    pub(crate) fn next_sample(&mut self) -> f32 {
         let len = self.samples.len();
         if len < 2 {
             return 0.0;
@@ -106,15 +79,9 @@ impl Station {
     }
 }
 
-impl Default for Station {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-fn load_local_program() -> Option<(Vec<f32>, String)> {
-    let dir = Path::new(LOCAL_DIR);
-    let mut paths: Vec<PathBuf> = fs::read_dir(dir)
+pub(crate) fn load_pcm_dir(dir: &str) -> Option<(Vec<f32>, String)> {
+    let path = Path::new(dir);
+    let mut paths: Vec<PathBuf> = fs::read_dir(path)
         .ok()?
         .filter_map(|entry| entry.ok())
         .map(|entry| entry.path())
@@ -144,7 +111,7 @@ fn load_local_program() -> Option<(Vec<f32>, String)> {
                     .unwrap_or("Local Program")
                     .replace(['_', '-'], " ")
             });
-        return Some((samples, title.trim().to_string()));
+        return Some((samples, title));
     }
     None
 }
@@ -154,10 +121,10 @@ fn synth_loop() -> Vec<f32> {
     const SECONDS: f32 = 16.0;
     let count = (PROGRAM_RATE * SECONDS) as usize;
     let chords = [
-        [261.63, 329.63, 392.00, 493.88], // Cmaj7
-        [220.00, 261.63, 329.63, 392.00], // Am7
-        [174.61, 220.00, 261.63, 329.63], // Fmaj7
-        [196.00, 246.94, 293.66, 392.00], // G7
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 392.00],
     ];
     let mut samples = Vec::with_capacity(count);
     for i in 0..count {
@@ -173,6 +140,120 @@ fn synth_loop() -> Vec<f32> {
         samples.push(value * fade_in * fade_out);
     }
     samples
+}
+
+fn view_for(info: &StationInfo, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
+    let offset = info.freq_hz as f32 - vfo_hz as f32;
+    StationView {
+        name: info.name.clone(),
+        freq_hz: info.freq_hz,
+        mode: info.mode,
+        program: info.program.clone(),
+        offset_hz: offset,
+        active: offset.abs() <= bandwidth_hz * 0.5,
+        local_audio: info.local_audio,
+    }
+}
+
+/// AM music station at 6.030 MHz.
+pub struct Station {
+    info: StationInfo,
+    program: Program,
+    phase: f32,
+    qsb_phase: f32,
+    level: f32,
+    depth: f32,
+}
+
+impl Station {
+    pub fn new() -> Self {
+        let (program, local_audio) = match load_pcm_dir("local_assets/audio/music") {
+            Some((samples, title)) => {
+                info!("AM music loaded: {title}");
+                (Program::new(samples, title), true)
+            }
+            None => (
+                Program::new(synth_loop(), "Internal Test Loop".into()),
+                false,
+            ),
+        };
+        Self {
+            info: StationInfo {
+                name: "Freebird 音乐台".into(),
+                freq_hz: AM_FREQ_HZ,
+                mode: Mode::Am,
+                program: program.title.clone(),
+                local_audio,
+            },
+            program,
+            phase: 0.0,
+            qsb_phase: 0.0,
+            level: 1.8,
+            depth: 0.75,
+        }
+    }
+
+    pub fn view(&self, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
+        view_for(&self.info, vfo_hz, bandwidth_hz)
+    }
+
+    pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
+        let offset = self.info.freq_hz as f32 - vfo_hz as f32;
+        let audible = offset.abs() < IQ_RATE * 0.5;
+        let phase_step = TAU * offset / IQ_RATE;
+        for value in out {
+            let audio = self.program.next_sample();
+            if audible {
+                self.phase = (self.phase + phase_step) % TAU;
+                self.qsb_phase = (self.qsb_phase + TAU * 0.11 / IQ_RATE) % TAU;
+                let envelope = (1.0 + self.depth * audio).max(0.0);
+                let gain = self.level * envelope * (1.0 + 0.05 * self.qsb_phase.sin());
+                *value += Complex32::new(gain * self.phase.cos(), gain * self.phase.sin());
+            }
+        }
+    }
+}
+
+impl Default for Station {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+pub struct StationWorld {
+    am: Station,
+    ssb: SsbStation,
+    cw: CwStation,
+}
+
+impl StationWorld {
+    pub fn new() -> Self {
+        Self {
+            am: Station::new(),
+            ssb: SsbStation::new(),
+            cw: CwStation::new(),
+        }
+    }
+
+    pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
+        self.am.render(vfo_hz, out);
+        self.ssb.render(vfo_hz, out);
+        self.cw.render(vfo_hz, out);
+    }
+
+    pub fn views(&self, vfo_hz: u64, bandwidth_hz: f32) -> Vec<StationView> {
+        vec![
+            self.am.view(vfo_hz, bandwidth_hz),
+            self.ssb.view(vfo_hz, bandwidth_hz),
+            self.cw.view(vfo_hz, bandwidth_hz),
+        ]
+    }
+}
+
+impl Default for StationWorld {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]
@@ -191,8 +272,18 @@ mod tests {
     fn station_renders_a_carrier() {
         let mut station = Station::new();
         let mut iq = vec![Complex32::ZERO; 480];
-        station.render(STATION_FREQ_HZ, &mut iq);
+        station.render(AM_FREQ_HZ, &mut iq);
         let power = iq.iter().map(|z| z.norm_sqr()).sum::<f32>() / iq.len() as f32;
         assert!(power > 0.001, "power={power}");
+    }
+
+    #[test]
+    fn world_has_three_stations() {
+        let world = StationWorld::new();
+        let views = world.views(AM_FREQ_HZ, 6000.0);
+        assert_eq!(views.len(), 3);
+        assert!(views[0].active);
+        assert_eq!(views[1].mode, Mode::Lsb);
+        assert_eq!(views[2].mode, Mode::Cw);
     }
 }

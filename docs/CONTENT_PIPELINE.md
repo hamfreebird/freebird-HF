@@ -72,6 +72,7 @@ echo "艺术家 — 曲名" > "local_assets/audio/music/<slug>.title"
 - `acompressor` + `loudnorm`：广播的"压缩感"，避免曲目间音量跳变。
 - 输出裸 16-bit little-endian PCM（12 kHz mono）；M2 启动时加载并循环播放，无需解码。
 - M2 台站扫描 `local_assets/audio/music/*.pcm`，取排序后的第一个；没有文件时使用内置合成测试环。
+- M2b SSB 语音台扫描 `local_assets/audio/ssb/*.pcm`；当前测试句由 VoiceStudio 生成（“CQ CQ CQ，这里是 BG1ABC…”），仅本地。正式内容在 M5 用自建音色批量生成。
 
 ### 2.2 实测
 

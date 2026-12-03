@@ -126,28 +126,28 @@ impl Panadapter {
             Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 190, 80, 80)),
         );
 
-        // Station marker (M2: one known transmitter).
-        if !snap.station_name.is_empty() {
-            let offset = snap.station_offset_hz;
-            if offset.abs() <= span * 0.5 {
-                let x = center + offset / span * rect.width();
-                let color = if snap.station_active {
-                    Color32::from_rgb(120, 230, 150)
-                } else {
-                    Color32::from_rgb(90, 120, 100)
-                };
-                painter.line_segment(
-                    [pos2(x, rect.top()), pos2(x, rect.bottom())],
-                    Stroke::new(1.5, color),
-                );
-                painter.text(
-                    pos2(x + 4.0, rect.top() + 14.0),
-                    Align2::LEFT_TOP,
-                    &snap.station_name,
-                    FontId::monospace(9.0),
-                    color,
-                );
+        // Station markers.
+        for station in &snap.stations {
+            if station.offset_hz.abs() > span * 0.5 {
+                continue;
             }
+            let x = center + station.offset_hz / span * rect.width();
+            let color = if station.active {
+                Color32::from_rgb(120, 230, 150)
+            } else {
+                Color32::from_rgb(90, 120, 100)
+            };
+            painter.line_segment(
+                [pos2(x, rect.top()), pos2(x, rect.bottom())],
+                Stroke::new(1.5, color),
+            );
+            painter.text(
+                pos2(x + 4.0, rect.top() + 14.0),
+                Align2::LEFT_TOP,
+                format!("{} · {}", station.name, station.mode.label()),
+                FontId::monospace(9.0),
+                color,
+            );
         }
 
         // Frequency labels.

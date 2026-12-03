@@ -150,20 +150,20 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
 
             ui.add_space(4.0);
             ui.label(RichText::new("台站").color(DIM));
-            if snap.station_active {
+            if let Some(station) = snap.stations.iter().find(|station| station.active) {
                 ui.label(
                     RichText::new(format!(
                         "{} · {:.0} kHz",
-                        snap.station_name,
-                        snap.station_freq_hz as f32 / 1000.0
+                        station.name,
+                        station.freq_hz as f32 / 1000.0
                     ))
                     .color(GREEN),
                 );
                 ui.label(
                     RichText::new(format!(
                         "{}（{}）",
-                        snap.station_program,
-                        if snap.station_local {
+                        station.program,
+                        if station.local_audio {
                             "本地测试音频"
                         } else {
                             "合成测试音"
@@ -172,15 +172,29 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
                     .size(10.0)
                     .color(DIM),
                 );
-            } else {
+                if station.mode != radio.mode() {
+                    ui.label(
+                        RichText::new(format!("提示：模式应设为 {}", station.mode.label()))
+                            .size(10.0)
+                            .color(AMBER),
+                    );
+                }
+            } else if let Some(station) = snap
+                .stations
+                .iter()
+                .min_by(|a, b| a.offset_hz.abs().partial_cmp(&b.offset_hz.abs()).unwrap())
+            {
                 ui.label(
                     RichText::new(format!(
-                        "未调准 · {:.0} kHz 附近",
-                        snap.station_freq_hz as f32 / 1000.0
+                        "未调准 · 最近 {:.0} kHz（{}）",
+                        station.freq_hz as f32 / 1000.0,
+                        station.name
                     ))
                     .size(11.0)
                     .color(DIM),
                 );
+            } else {
+                ui.label(RichText::new("未发现台站").size(11.0).color(DIM));
             }
 
             ui.add_space(4.0);
