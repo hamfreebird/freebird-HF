@@ -592,20 +592,25 @@ fn clock_strings() -> (String, String) {
     )
 }
 fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
-    let keys = ctx.input(|i| {
-        [
-            i.key_pressed(egui::Key::ArrowLeft),
-            i.key_pressed(egui::Key::ArrowRight),
-            i.key_pressed(egui::Key::ArrowUp),
-            i.key_pressed(egui::Key::ArrowDown),
-            i.key_pressed(egui::Key::B),
-            i.key_pressed(egui::Key::M),
-            i.key_pressed(egui::Key::F),
-            i.key_pressed(egui::Key::A),
-            i.key_pressed(egui::Key::Plus),
-            i.key_pressed(egui::Key::Minus),
-            i.key_pressed(egui::Key::F12),
-        ]
+    let (keys, shift) = ctx.input(|i| {
+        (
+            [
+                i.key_pressed(egui::Key::ArrowLeft),
+                i.key_pressed(egui::Key::ArrowRight),
+                i.key_pressed(egui::Key::ArrowUp),
+                i.key_pressed(egui::Key::ArrowDown),
+                i.key_pressed(egui::Key::B),
+                i.key_pressed(egui::Key::M),
+                i.key_pressed(egui::Key::F),
+                i.key_pressed(egui::Key::A),
+                i.key_pressed(egui::Key::Plus),
+                i.key_pressed(egui::Key::Minus),
+                i.key_pressed(egui::Key::F12),
+                i.key_pressed(egui::Key::OpenBracket),
+                i.key_pressed(egui::Key::CloseBracket),
+            ],
+            i.modifiers.shift,
+        )
     });
     if keys[0] {
         radio.nudge_freq(-1);
@@ -625,7 +630,12 @@ fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
             .iter()
             .position(|b| Some(b.name) == current)
             .unwrap_or(0);
-        radio.set_freq_hz(BANDS[(index + 1) % BANDS.len()].default_hz);
+        let next = if shift {
+            (index + BANDS.len() - 1) % BANDS.len()
+        } else {
+            (index + 1) % BANDS.len()
+        };
+        radio.set_freq_hz(BANDS[next].default_hz);
     }
     if keys[5] {
         radio.cycle_mode();
@@ -644,6 +654,15 @@ fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
     }
     if keys[10] {
         *show_perf = !*show_perf;
+    }
+    if keys[11] || keys[12] {
+        let delta = if keys[11] { -1 } else { 1 };
+        let current = STEPS_HZ
+            .iter()
+            .position(|&step| step == radio.step_hz())
+            .unwrap_or(0);
+        let next = (current as isize + delta).rem_euclid(STEPS_HZ.len() as isize) as usize;
+        radio.set_step_hz(STEPS_HZ[next]);
     }
 }
 
