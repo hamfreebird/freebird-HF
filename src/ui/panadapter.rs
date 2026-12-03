@@ -127,7 +127,7 @@ impl Panadapter {
         // Passband tint + centre marker on top of the trace.
         let span = IQ_SAMPLE_RATE as f32;
         if let Some((index, &peak)) = bins.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1))
-            && peak > floor + 8.0
+            && peak > floor + 10.0
         {
             let x = rect.left() + (index as f32 + 0.5) / bins.len() as f32 * rect.width();
             let y = db_to_y(peak);

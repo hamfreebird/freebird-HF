@@ -647,6 +647,14 @@ fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
     }
 }
 
+fn s_label(units: f32) -> String {
+    if units <= 9.0 {
+        format!("S{units:.0}")
+    } else {
+        format!("S9+{:.0}dB", (units - 9.0) * 6.0)
+    }
+}
+
 fn s_meter(ui: &mut egui::Ui, snap: &Snapshot, peak: &mut PeakHold) {
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::hover());
     let painter = ui.painter_at(rect);
@@ -703,9 +711,14 @@ fn s_meter(ui: &mut egui::Ui, snap: &Snapshot, peak: &mut PeakHold) {
             [pos2(x, bar_top), pos2(x, bar_bottom)],
             Stroke::new(1.0, Color32::from_rgb(8, 14, 16)),
         );
+        let (label_x, align) = if unit >= 19.0 {
+            (rect.right() - 2.0, Align2::RIGHT_TOP)
+        } else {
+            (x, Align2::CENTER_TOP)
+        };
         painter.text(
-            pos2(x, bar_bottom + 2.0),
-            Align2::CENTER_TOP,
+            pos2(label_x, bar_bottom + 2.0),
+            align,
             label,
             FontId::monospace(8.0),
             Color32::from_rgb(110, 125, 120),
@@ -718,11 +731,7 @@ fn s_meter(ui: &mut egui::Ui, snap: &Snapshot, peak: &mut PeakHold) {
         Stroke::new(1.0, Color32::from_rgb(255, 235, 170)),
     );
 
-    let label = if units <= 9.0 {
-        format!("S{units:.0}")
-    } else {
-        format!("S9+{:.0}dB", (units - 9.0) * 6.0)
-    };
+    let label = s_label(units);
     painter.text(
         pos2(rect.left() + 4.0, rect.top() + 1.0),
         Align2::LEFT_TOP,
@@ -733,7 +742,7 @@ fn s_meter(ui: &mut egui::Ui, snap: &Snapshot, peak: &mut PeakHold) {
     painter.text(
         pos2(rect.right() - 4.0, rect.top() + 1.0),
         Align2::RIGHT_TOP,
-        format!("峰值 {:.0}", peak.units),
+        format!("峰值 {}", s_label(peak.units)),
         FontId::monospace(8.0),
         Color32::from_rgb(140, 150, 135),
     );
