@@ -60,14 +60,18 @@ ffmpeg -hide_banner -loglevel error -y \
   -i "assets/musics/<in>.mp3" \
   -ac 1 -ar 12000 \
   -af "highpass=f=90,lowpass=f=4800,acompressor=threshold=-18dB:ratio=3:attack=5:release=120,loudnorm=I=-18:TP=-3" \
-  -c:a pcm_s16le "local_assets/audio/music/<slug>.wav"
+  -f s16le "local_assets/audio/music/<slug>.pcm"
+
+# 可选：显示用曲目名（放在同名 .title 文件）
+echo "艺术家 — 曲名" > "local_assets/audio/music/<slug>.title"
 ```
 
 - 12 kHz 单声道：AM 广播 4.5 kHz 带宽足够，文件最小。
 - `highpass 90`：去掉直流与低频隆隆声（真实广播链路）。
 - `lowpass 4800`：模拟发射机/接收机带宽。
 - `acompressor` + `loudnorm`：广播的"压缩感"，避免曲目间音量跳变。
-- 输出 16-bit PCM；运行时 mmap，零解码。
+- 输出裸 16-bit little-endian PCM（12 kHz mono）；M2 启动时加载并循环播放，无需解码。
+- M2 台站扫描 `local_assets/audio/music/*.pcm`，取排序后的第一个；没有文件时使用内置合成测试环。
 
 ### 2.2 实测
 
@@ -367,7 +371,7 @@ python tools/validate_assets.py
 | RSS 新闻文本 | 中新网/IT之家 | 仅本地改写使用 | ❌ | ❌ |
 | 自建 TTS 音频 | 本项目生成 | 本项目所有（待许可确认） | ❌（音频）/ ✅（文本脚本） | ⚠️ 见 §7.4 |
 | 动漫克隆音色 | 本地 VoiceStudio | 音色权利不明 | ❌ | ❌（仅本地彩蛋） |
-| 2D 场景/UI 美术 | 本项目/CC0 | 原创 Apache-2.0 或 CC0 | ✅ | ✅ |
+| 2D 场景/UI 美术 | 作者手绘 | 原创 Apache-2.0；到位前程序化占位 | ✅ | ✅ |
 | 字体 | Noto Sans SC（OFL）等 | OFL | ✅（附许可） | ✅ |
 | 程序合成（CW/数字/噪声） | 本项目 | 自有 | ✅ | ✅ |
 
@@ -405,6 +409,8 @@ python tools/gen_voice.py --script assets/data/qso_scripts.ron --jobs 1 --retry 
 # 校验
 python tools/validate_assets.py --strict
 ```
+
+
 
 
 

@@ -184,4 +184,29 @@ mod tests {
         assert!(metrics.s_units >= 0.0);
         assert!(metrics.channel_power >= 0.0);
     }
+    #[test]
+    fn station_music_reaches_audio() {
+        use crate::station::Station;
+
+        let state = RadioState::default();
+        let settings = state.settings();
+        let mut station = Station::new();
+        let mut receiver = Receiver::new();
+        let mut iq = vec![Complex32::ZERO; 480];
+        let mut out = Vec::new();
+        let mut levels = Vec::new();
+        for _ in 0..400 {
+            iq.fill(Complex32::ZERO);
+            station.render(settings.freq_hz, &mut iq);
+            let metrics = receiver.process(&settings, &iq, &mut out);
+            levels.push(metrics.audio_rms);
+        }
+        let max = levels.iter().copied().fold(0.0f32, f32::max);
+        let min = levels.iter().copied().fold(f32::MAX, f32::min);
+        assert!(max > 0.01, "station audio too quiet: {max}");
+        assert!(
+            max - min > 0.002,
+            "station audio is not modulated: {min}..{max}"
+        );
+    }
 }

@@ -6,6 +6,7 @@
 mod audio;
 mod dsp;
 mod radio;
+mod station;
 mod ui;
 
 use std::sync::{Arc, Mutex};
@@ -23,10 +24,17 @@ fn main() -> anyhow::Result<()> {
     }
     let snapshot = Arc::new(Mutex::new(dsp::Snapshot::default()));
 
+    let station = station::Station::new();
     let (producer, consumer) = audio::ring();
     let output = audio::start_output(consumer);
     let out_rate = output.info.sample_rate;
-    dsp::spawn(radio_state.clone(), snapshot.clone(), producer, out_rate);
+    dsp::spawn(
+        radio_state.clone(),
+        snapshot.clone(),
+        producer,
+        out_rate,
+        station,
+    );
     // Let the DSP prefetch ~100 ms before starting the stream, so startup is clean.
     std::thread::sleep(Duration::from_millis(150));
     output.start();

@@ -19,6 +19,7 @@ use rand::{Rng, SeedableRng};
 
 use crate::audio;
 use crate::radio::{CHANNEL_SAMPLE_RATE, IQ_SAMPLE_RATE, RadioState, SPECTRUM_BINS};
+use crate::station::Station;
 
 use receiver::Receiver;
 use spectrum::SpectrumAnalyzer;
@@ -40,6 +41,12 @@ pub struct Snapshot {
     pub frames: u64,
     pub iq_rate: u32,
     pub out_rate: u32,
+    pub station_name: String,
+    pub station_freq_hz: u64,
+    pub station_program: String,
+    pub station_local: bool,
+    pub station_offset_hz: f32,
+    pub station_active: bool,
 }
 
 impl Default for Snapshot {
@@ -57,6 +64,12 @@ impl Default for Snapshot {
             frames: 0,
             iq_rate: IQ_SAMPLE_RATE,
             out_rate: 48_000,
+            station_name: String::new(),
+            station_freq_hz: 0,
+            station_program: String::new(),
+            station_local: false,
+            station_offset_hz: 0.0,
+            station_active: false,
         }
     }
 }
@@ -66,10 +79,11 @@ pub fn spawn(
     snapshot: Arc<Mutex<Snapshot>>,
     producer: audio::Producer,
     out_rate: u32,
+    station: Station,
 ) -> JoinHandle<()> {
     thread::Builder::new()
         .name("freebird-dsp".into())
-        .spawn(move || run(state, snapshot, producer, out_rate))
+        .spawn(move || run(state, snapshot, producer, out_rate, station))
         .expect("spawn dsp thread")
 }
 
@@ -78,7 +92,15 @@ fn run(
     snapshot: Arc<Mutex<Snapshot>>,
     mut producer: audio::Producer,
     out_rate: u32,
+    mut station: Station,
 ) {
+    {
+        let mut snap = snapshot.lock().unwrap();
+        snap.station_name = station.info().name.clone();
+        snap.station_freq_hz = station.info().freq_hz;
+        snap.station_program = station.info().program.clone();
+        snap.station_local = station.info().local_audio;
+    }
     let mut receiver = Receiver::new();
     let mut spectrum = SpectrumAnalyzer::new();
     let mut resampler = LinearResampler::new(CHANNEL_SAMPLE_RATE as f64, out_rate as f64);
@@ -139,6 +161,7 @@ fn run(
                 *sample = value;
             }
 
+            station.render(settings.freq_hz, &mut iq);
             let metrics = receiver.process(&settings, &iq, &mut audio12);
             resampler.push(&audio12, &mut audio_out);
             for sample in &mut audio_out {
@@ -169,6 +192,9 @@ fn run(
                 snap.frames = frames;
                 snap.iq_rate = IQ_SAMPLE_RATE;
                 snap.out_rate = out_rate;
+                let offset = station.info().freq_hz as f32 - settings.freq_hz as f32;
+                snap.station_offset_hz = offset;
+                snap.station_active = offset.abs() <= settings.bandwidth_hz * 0.5;
             }
 
             produced += 1;

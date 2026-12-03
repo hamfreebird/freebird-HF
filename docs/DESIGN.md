@@ -1138,7 +1138,7 @@ freebird-hf-game/
 7. **许可**：代码与原创美术采用 **Apache-2.0**（`LICENSE`、`Cargo.toml`）；第三方素材须兼容并登记。
 8. **仓库可见性**：GitHub 仓库**保持 Private**；游戏通过自建下载页发行。
 9. **定价与语言**：**免费**；首发**中文**，英文后续（UI 文本外置）。
-10. **美术风格**：**手绘扁平**插画（§7.0）。
+10. **美术风格**：**手绘扁平**插画（§7.0），由作者手绘；美术到位前使用程序化占位场景。
 11. **时间**：默认跟随真实 UTC，**保留调试/休闲用的时间加速**。
 
 ### 11.2 仍需确认
@@ -1199,3 +1199,4 @@ freebird-hf-game/
 - bevy_egui 0.43：<https://github.com/vladbat00/bevy_egui>
 - cpal：<https://github.com/RustAudio/cpal>
 - rustfft：<https://github.com/ejmahler/RustFFT>
+

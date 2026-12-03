@@ -2,6 +2,7 @@
 
 mod fonts;
 mod panadapter;
+mod room;
 
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
@@ -31,6 +32,7 @@ pub struct UiState {
     cjk_loaded: bool,
     styled: bool,
     pub show_perf: bool,
+    pub show_room: bool,
     started: Instant,
 }
 
@@ -44,6 +46,7 @@ impl UiState {
             cjk_loaded: false,
             styled: false,
             show_perf: false,
+            show_room: true,
             started: Instant::now(),
         }
     }
@@ -77,6 +80,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
     let peak = state.audio.stats.take_peak();
 
     handle_keys(ctx, &radio, &mut state.show_perf);
+    if ctx.input(|i| i.key_pressed(egui::Key::V)) {
+        state.show_room = !state.show_room;
+    }
 
     let mut viewport_ui = egui::Ui::new(
         ctx.clone(),
@@ -141,6 +147,41 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
                     .color(GREEN),
             );
             ui.label(RichText::new("kHz").size(10.0).color(DIM));
+
+            ui.add_space(4.0);
+            ui.label(RichText::new("台站").color(DIM));
+            if snap.station_active {
+                ui.label(
+                    RichText::new(format!(
+                        "{} · {:.0} kHz",
+                        snap.station_name,
+                        snap.station_freq_hz as f32 / 1000.0
+                    ))
+                    .color(GREEN),
+                );
+                ui.label(
+                    RichText::new(format!(
+                        "{}（{}）",
+                        snap.station_program,
+                        if snap.station_local {
+                            "本地测试音频"
+                        } else {
+                            "合成测试音"
+                        }
+                    ))
+                    .size(10.0)
+                    .color(DIM),
+                );
+            } else {
+                ui.label(
+                    RichText::new(format!(
+                        "未调准 · {:.0} kHz 附近",
+                        snap.station_freq_hz as f32 / 1000.0
+                    ))
+                    .size(11.0)
+                    .color(DIM),
+                );
+            }
 
             ui.add_space(4.0);
             ui.label(RichText::new("步进").color(DIM));
@@ -254,7 +295,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
         .show(&mut viewport_ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 换波段 · M 换模式 · F 调带宽 · A 调 AGC · F12 性能")
+                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 换波段 · M 换模式 · F 调带宽 · A 调 AGC · V 房间 · F12 性能")
                         .size(11.0)
                         .color(DIM),
                 );
@@ -272,11 +313,18 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>) {
             });
         });
 
+    let show_room = state.show_room;
     let panadapter = &mut state.panadapter;
     egui::CentralPanel::default().show(&mut viewport_ui, |ui| {
         let available = ui.available_height();
-        let spectrum_h = (available * 0.42).max(150.0);
-        let waterfall_h = (available - spectrum_h - 8.0).max(120.0);
+        if show_room {
+            let room_h = (available * 0.22).clamp(90.0, 170.0);
+            room::show(ui, room_h);
+            ui.add_space(4.0);
+        }
+        let remaining = ui.available_height();
+        let spectrum_h = (remaining * 0.42).max(140.0);
+        let waterfall_h = (remaining - spectrum_h - 8.0).max(100.0);
         panadapter.show(ui, &snap, &radio, spectrum_h, waterfall_h);
     });
 
