@@ -16,11 +16,13 @@ use time::macros::format_description;
 
 use crate::audio::OutputInfo;
 use crate::dsp::Snapshot;
+use crate::game::{Difficulty, Game, SignalKind, TUTORIAL, classify};
 use crate::radio::{AgcMode, BANDS, IQ_SAMPLE_RATE, Mode, RadioState, STEPS_HZ, band_for_freq};
 use panadapter::Panadapter;
 
 const AMBER: Color32 = Color32::from_rgb(255, 190, 90);
 const GREEN: Color32 = Color32::from_rgb(120, 230, 150);
+const RED: Color32 = Color32::from_rgb(240, 100, 90);
 const DIM: Color32 = Color32::from_rgb(120, 130, 140);
 
 struct PeakHold {
@@ -87,6 +89,11 @@ pub struct UiState {
     pub show_room: bool,
     pub show_settings: bool,
     pub show_world: bool,
+    pub game: Game,
+    pub show_identify: bool,
+    pub show_log: bool,
+    pub show_tasks: bool,
+    pub show_tutorial: bool,
     pub auto_range: bool,
     pub waterfall_ms: u32,
     pub contrast: f32,
@@ -99,6 +106,8 @@ pub struct UiState {
 
 impl UiState {
     pub fn new(radio: Arc<RadioState>, snapshot: Arc<Mutex<Snapshot>>, audio: OutputInfo) -> Self {
+        let game = Game::load_or_new();
+        let show_tutorial = !game.tutorial_done;
         Self {
             radio,
             snapshot,
@@ -111,6 +120,11 @@ impl UiState {
             show_room: true,
             show_settings: false,
             show_world: false,
+            game,
+            show_identify: false,
+            show_log: false,
+            show_tasks: false,
+            show_tutorial,
             auto_range: true,
             waterfall_ms: 33,
             contrast: 1.0,
@@ -158,8 +172,14 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     let underruns = state.audio.stats.underruns.load(Ordering::Relaxed);
     let peak = state.audio.stats.take_peak();
     let fps = 1.0 / time.delta_secs().max(1e-6);
+    state.game.update_from_snapshot(&snap);
 
-    handle_keys(ctx, &radio, &mut state.show_perf);
+    {
+        let UiState {
+            show_perf, game, ..
+        } = &mut *state;
+        handle_keys(ctx, &radio, show_perf, game);
+    }
     if ctx.input(|i| i.key_pressed(egui::Key::V)) {
         state.show_room = !state.show_room;
     }
@@ -168,6 +188,15 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     }
     if ctx.input(|i| i.key_pressed(egui::Key::G)) {
         state.show_settings = !state.show_settings;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::I)) {
+        state.show_identify = !state.show_identify;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::L)) {
+        state.show_log = !state.show_log;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::T)) {
+        state.show_tasks = !state.show_tasks;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::P)) {
         state.panadapter.paused = !state.panadapter.paused;
@@ -178,6 +207,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
         state.show_settings = false;
         state.show_perf = false;
+        state.show_identify = false;
+        state.show_log = false;
+        state.show_tasks = false;
     }
 
     state.panadapter.auto_range = state.auto_range;
@@ -217,6 +249,11 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 ui.label(format!("跨度 {:.0} kHz", IQ_SAMPLE_RATE as f32 / 1000.0));
                 ui.separator();
                 ui.label(format!("时标 x{}", radio.time_scale()));
+                ui.separator();
+                ui.label(
+                    RichText::new(format!("Lv{} · {} XP", state.game.level, state.game.xp))
+                        .color(AMBER),
+                );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let (dot, text) = if audio_ok {
                         (
@@ -256,66 +293,100 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                     .color(GREEN),
             );
             ui.label(RichText::new("kHz").size(10.0).color(DIM));
+            ui.horizontal(|ui| {
+                if ui.button("识别 I").clicked() {
+                    state.show_identify = true;
+                }
+                if ui.button("日志 L").clicked() {
+                    state.show_log = true;
+                }
+                if ui.button("委托 T").clicked() {
+                    state.show_tasks = true;
+                }
+            });
 
             ui.add_space(4.0);
             ui.label(RichText::new("台站").color(DIM));
-            if let Some(station) = snap.stations.iter().find(|station| station.active) {
-                ui.label(
-                    RichText::new(format!(
-                        "{} · {:.0} kHz",
-                        station.name,
-                        station.freq_hz as f32 / 1000.0
-                    ))
-                    .color(GREEN),
-                );
-                ui.label(
-                    RichText::new(format!(
-                        "{}（{}）",
-                        station.program,
-                        if station.local_audio {
-                            "本地测试音频"
-                        } else {
-                            "合成测试音"
-                        }
-                    ))
-                    .size(10.0)
-                    .color(DIM),
-                );
-                if !station.language.is_empty() {
+            if let Some(station) = Game::active_station(&snap) {
+                let known = state.game.is_known(station.freq_hz);
+                if known {
                     ui.label(
                         RichText::new(format!(
-                            "{} · {} · {:.0} kW · {:.0} km",
-                            station.language,
-                            station.country,
-                            station.power_kw,
-                            station.distance_km
+                            "{} · {:.0} kHz",
+                            station.name,
+                            station.freq_hz as f32 / 1000.0
+                        ))
+                        .color(GREEN),
+                    );
+                    ui.label(
+                        RichText::new(format!(
+                            "{}（{}）",
+                            station.program,
+                            if station.local_audio {
+                                "本地测试音频"
+                            } else {
+                                "合成测试音"
+                            }
                         ))
                         .size(10.0)
                         .color(DIM),
                     );
+                    if !station.language.is_empty() {
+                        ui.label(
+                            RichText::new(format!(
+                                "{} · {} · {:.0} kW · {:.0} km",
+                                station.language,
+                                station.country,
+                                station.power_kw,
+                                station.distance_km
+                            ))
+                            .size(10.0)
+                            .color(DIM),
+                        );
+                        ui.label(
+                            RichText::new(format!(
+                                "SNR {:.0} dB · {} · {}",
+                                station.snr_db,
+                                station.schedule,
+                                program_kind_label(&station.program_kind)
+                            ))
+                            .size(10.0)
+                            .color(if station.snr_db > 15.0 { GREEN } else { AMBER }),
+                        );
+                    }
+                    if station.jammed {
+                        ui.label(
+                            RichText::new("受干扰 · 无法正常接收".to_string())
+                                .size(10.0)
+                                .color(RED),
+                        );
+                    }
+                } else {
                     ui.label(
                         RichText::new(format!(
-                            "SNR {:.0} dB · {} · {}",
-                            station.snr_db,
-                            station.schedule,
-                            program_kind_label(&station.program_kind)
+                            "未知信号 · {:.0} kHz",
+                            station.freq_hz as f32 / 1000.0
+                        ))
+                        .color(AMBER),
+                    );
+                    ui.label(
+                        RichText::new(format!(
+                            "{} 模式 · SNR {:.0} dB · 按 I 识别",
+                            station.mode.label(),
+                            station.snr_db
                         ))
                         .size(10.0)
-                        .color(if station.snr_db > 15.0 {
-                            GREEN
-                        } else {
-                            AMBER
-                        }),
+                        .color(DIM),
                     );
+                    if station.jammed {
+                        ui.label(
+                            RichText::new("持续差拍/蜂鸣 · 疑似干扰".to_string())
+                                .size(10.0)
+                                .color(RED),
+                        );
+                    }
                 }
-                if station.jammed {
-                    ui.label(
-                        RichText::new("受干扰 · 无法正常接收".to_string())
-                            .size(10.0)
-                            .color(Color32::RED),
-                    );
-                }
-                if station.mode != radio.mode() {
+                if station.mode != radio.mode() && known {
                     ui.label(
                         RichText::new(format!("提示：模式应设为 {}", station.mode.label()))
                             .size(10.0)
@@ -327,11 +398,15 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 .iter()
                 .min_by(|a, b| a.offset_hz.abs().partial_cmp(&b.offset_hz.abs()).unwrap())
             {
+                let name = if state.game.is_known(station.freq_hz) {
+                    station.name.clone()
+                } else {
+                    "未知信号".to_string()
+                };
                 ui.label(
                     RichText::new(format!(
-                        "未调准 · 最近 {:.0} kHz（{}）",
-                        station.freq_hz as f32 / 1000.0,
-                        station.name
+                        "未调准 · 最近 {:.0} kHz（{name}）",
+                        station.freq_hz as f32 / 1000.0
                     ))
                     .size(11.0)
                     .color(DIM),
@@ -366,10 +441,28 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 .spacing([4.0, 4.0])
                 .show(ui, |ui| {
                     for (index, band) in BANDS.iter().enumerate() {
-                        if ui
-                            .selectable_label(current_band == Some(band.name), band.name)
-                            .clicked()
-                        {
+                        let unlocked = state.game.band_unlocked(band.name);
+                        let label = if unlocked {
+                            band.name.to_string()
+                        } else {
+                            format!("锁 {}", band.name)
+                        };
+                        let response = ui
+                            .selectable_label(unlocked && current_band == Some(band.name), label)
+                            .on_hover_text(if unlocked {
+                                format!(
+                                    "{:.0}–{:.0} kHz",
+                                    band.start_hz as f32 / 1000.0,
+                                    band.end_hz as f32 / 1000.0
+                                )
+                            } else {
+                                format!(
+                                    "Lv{} 解锁 · 当前 Lv{}",
+                                    Game::band_required_level(band.name),
+                                    state.game.level
+                                )
+                            });
+                        if response.clicked() && unlocked {
                             radio.set_freq_hz(band.default_hz);
                         }
                         if (index + 1) % 3 == 0 {
@@ -385,10 +478,19 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 .spacing([4.0, 4.0])
                 .show(ui, |ui| {
                     for (index, memory) in MEMORIES.iter().enumerate() {
-                        let selected =
-                            radio.freq_hz() == memory.freq_hz && radio.mode() == memory.mode;
+                        let band = band_for_freq(memory.freq_hz).map(|band| band.name);
+                        let unlocked = band.is_some_and(|name| state.game.band_unlocked(name))
+                            && state.game.mode_unlocked(memory.mode);
+                        let selected = unlocked
+                            && radio.freq_hz() == memory.freq_hz
+                            && radio.mode() == memory.mode;
+                        let label = if unlocked {
+                            memory.name.to_string()
+                        } else {
+                            format!("锁 {}", memory.name)
+                        };
                         if ui
-                            .selectable_label(selected, memory.name)
+                            .selectable_label(selected, label)
                             .on_hover_text(format!(
                                 "{:.1} kHz · {} · {:.1} kHz",
                                 memory.freq_hz as f32 / 1000.0,
@@ -396,6 +498,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                                 memory.bandwidth_hz / 1000.0
                             ))
                             .clicked()
+                            && unlocked
                         {
                             radio.set_freq_hz(memory.freq_hz);
                             radio.set_mode(memory.mode);
@@ -411,10 +514,20 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
             ui.label(RichText::new("模式").color(DIM));
             ui.horizontal_wrapped(|ui| {
                 for mode in Mode::ALL {
-                    if ui
-                        .selectable_label(radio.mode() == mode, mode.label())
-                        .clicked()
-                    {
+                    let unlocked = state.game.mode_unlocked(mode);
+                    let label = if unlocked {
+                        mode.label().to_string()
+                    } else {
+                        format!("锁 {}", mode.label())
+                    };
+                    let response = ui
+                        .selectable_label(unlocked && radio.mode() == mode, label)
+                        .on_hover_text(if unlocked {
+                            format!("{} 模式", mode.label())
+                        } else {
+                            format!("Lv2 解锁 · 当前 Lv{}", state.game.level)
+                        });
+                    if response.clicked() && unlocked {
                         radio.set_mode(mode);
                     }
                 }
@@ -481,9 +594,11 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         .show(&mut viewport_ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new("滚轮调谐 · 点击/拖动频谱 · B 波段 · M 模式 · F 带宽 · W 世界 · G 设置 · P 暂停 · V 房间")
-                        .size(11.0)
-                        .color(DIM),
+                    RichText::new(
+                        "滚轮调谐 · B 波段 · M 模式 · F 带宽 · I 识别 · L 日志 · T 委托 · W 世界",
+                    )
+                    .size(11.0)
+                    .color(DIM),
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label(
@@ -500,6 +615,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         });
 
     let show_room = state.show_room;
+    let known = state.game.identified.clone();
+    let interactive =
+        !(state.show_identify || state.show_log || state.show_tasks || state.show_tutorial);
     let panadapter = &mut state.panadapter;
     egui::CentralPanel::default().show(&mut viewport_ui, |ui| {
         let available = ui.available_height();
@@ -511,8 +629,278 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         let remaining = ui.available_height();
         let spectrum_h = (remaining * 0.42).max(140.0);
         let waterfall_h = (remaining - spectrum_h - 8.0).max(100.0);
-        panadapter.show(ui, &snap, &radio, spectrum_h, waterfall_h);
+        panadapter.show(
+            ui,
+            &snap,
+            &radio,
+            spectrum_h,
+            waterfall_h,
+            &known,
+            interactive,
+        );
     });
+
+    if state.show_identify {
+        let mut open = state.show_identify;
+        egui::Window::new("识别信号")
+            .open(&mut open)
+            .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
+            .default_width(430.0)
+            .resizable(false)
+            .show(ctx, |ui| {
+                if let Some(station) = Game::active_station(&snap).cloned() {
+                    let known = state.game.is_known(station.freq_hz);
+                    ui.monospace(format!(
+                        "{:.1} kHz · {} · SNR {:.0} dB",
+                        station.freq_hz as f32 / 1000.0,
+                        station.mode.label(),
+                        station.snr_db
+                    ));
+                    if known {
+                        ui.separator();
+                        ui.label(
+                            RichText::new(format!(
+                                "已识别：{} · {}",
+                                station.name,
+                                classify(&station).label()
+                            ))
+                            .color(GREEN),
+                        );
+                        ui.label(RichText::new(&station.program).size(10.0).color(DIM));
+                    } else {
+                        ui.separator();
+                        let clue = match station.mode {
+                            Mode::Am if station.jammed => "持续强载波，伴随差拍/蜂鸣，无稳定节目",
+                            Mode::Am => "载波 + 对称边带，节目连续",
+                            Mode::Usb | Mode::Lsb => "单边带，语音/窄带节目",
+                            Mode::Cw => "窄带键控，周期性滴答",
+                        };
+                        ui.label(format!("信号特征：{clue}"));
+                        if station.jammed {
+                            ui.label(RichText::new("检测到持续差拍/蜂鸣").color(RED));
+                        }
+                        ui.add_space(6.0);
+                        ui.horizontal_wrapped(|ui| {
+                            for kind in [
+                                SignalKind::Broadcast,
+                                SignalKind::Ssb,
+                                SignalKind::Cw,
+                                SignalKind::Jammer,
+                                SignalKind::Unknown,
+                            ] {
+                                if ui.button(kind.label()).clicked() {
+                                    state.game.identify(&station, kind);
+                                }
+                            }
+                        });
+                        ui.label(
+                            RichText::new(format!(
+                                "计分：难度 ×{:.2} · 提示 ×{:.2}",
+                                state.game.difficulty.factor(),
+                                if state.game.hint { 0.8 } else { 1.0 }
+                            ))
+                            .size(9.0)
+                            .color(DIM),
+                        );
+                    }
+                    ui.separator();
+                    ui.label(
+                        RichText::new(&state.game.last_message)
+                            .size(10.0)
+                            .color(AMBER),
+                    );
+                } else {
+                    ui.label("当前没有可识别信号。先调准一个台站。");
+                }
+            });
+        state.show_identify = open;
+    }
+
+    if state.show_log {
+        let mut open = state.show_log;
+        egui::Window::new("日志本")
+            .open(&mut open)
+            .default_pos([330.0, 70.0])
+            .default_width(640.0)
+            .default_height(520.0)
+            .resizable(true)
+            .show(ctx, |ui| {
+                ui.horizontal(|ui| {
+                    ui.monospace(format!("Lv{} · {} XP", state.game.level, state.game.xp));
+                    ui.separator();
+                    ui.monospace(format!("已识别 {} 台", state.game.identified.len()));
+                    ui.separator();
+                    ui.monospace(format!("日志 {} 条", state.game.log.len()));
+                });
+                ui.separator();
+                if state.game.log.is_empty() {
+                    ui.label(RichText::new("日志为空。按 I 识别一个信号。").color(DIM));
+                } else {
+                    egui::ScrollArea::vertical().show(ui, |ui| {
+                        for entry in state.game.log.iter().rev() {
+                            let label = format!(
+                                "{:>6.0} kHz  {:<3}  {:<8}  {}",
+                                entry.freq_hz as f32 / 1000.0,
+                                entry.mode.label(),
+                                entry.kind.label(),
+                                entry.name
+                            );
+                            if ui
+                                .selectable_label(
+                                    (radio.freq_hz() as i64 - entry.freq_hz as i64).abs() < 1,
+                                    label,
+                                )
+                                .clicked()
+                            {
+                                radio.set_mode(entry.mode);
+                                radio.set_freq_hz(entry.freq_hz);
+                                let bandwidth = match entry.mode {
+                                    Mode::Am => 6_000.0,
+                                    Mode::Usb | Mode::Lsb => 2_400.0,
+                                    Mode::Cw => 500.0,
+                                };
+                                radio.set_bandwidth_hz(bandwidth);
+                            }
+                            ui.label(
+                                RichText::new(format!(
+                                    "{} · {} · SNR {:.0} dB{}",
+                                    entry.utc,
+                                    entry.program,
+                                    entry.snr_db,
+                                    if entry.country.is_empty() {
+                                        String::new()
+                                    } else {
+                                        format!(" · {} {}", entry.country, entry.language)
+                                    }
+                                ))
+                                .size(9.0)
+                                .color(DIM),
+                            );
+                            ui.add_space(2.0);
+                        }
+                    });
+                }
+            });
+        state.show_log = open;
+    }
+
+    if state.show_tasks {
+        let mut open = state.show_tasks;
+        egui::Window::new("委托与成长")
+            .open(&mut open)
+            .default_pos([330.0, 70.0])
+            .default_width(520.0)
+            .resizable(true)
+            .show(ctx, |ui| {
+                ui.horizontal(|ui| {
+                    ui.monospace(format!("Lv{} · {} XP", state.game.level, state.game.xp));
+                    ui.separator();
+                    ui.monospace(format!("距下一级 {} XP", state.game.xp_to_next()));
+                });
+                ui.label(
+                    RichText::new(format!(
+                        "已解锁波段：{}",
+                        BANDS
+                            .iter()
+                            .filter(|band| state.game.band_unlocked(band.name))
+                            .map(|band| band.name)
+                            .collect::<Vec<_>>()
+                            .join(" / ")
+                    ))
+                    .size(10.0)
+                    .color(DIM),
+                );
+                ui.separator();
+                for task in &state.game.tasks {
+                    let status = if task.done { "✓" } else { "…" };
+                    ui.label(
+                        RichText::new(format!(
+                            "{status} {} · {}/{} · +{} XP",
+                            task.title, task.progress, task.target, task.reward
+                        ))
+                        .color(if task.done { GREEN } else { AMBER }),
+                    );
+                    ui.label(RichText::new(task.detail).size(10.0).color(DIM));
+                    ui.add(
+                        egui::ProgressBar::new(task.progress as f32 / task.target.max(1) as f32)
+                            .desired_width(460.0),
+                    );
+                    ui.add_space(3.0);
+                }
+                ui.separator();
+                ui.horizontal(|ui| {
+                    ui.label("难度");
+                    for difficulty in Difficulty::all() {
+                        if ui
+                            .selectable_label(
+                                state.game.difficulty == difficulty,
+                                difficulty.label(),
+                            )
+                            .clicked()
+                        {
+                            state.game.set_difficulty(difficulty);
+                        }
+                    }
+                });
+                let mut hint = state.game.hint;
+                if ui
+                    .checkbox(&mut hint, "识别界面显示提示（得分 ×0.8）")
+                    .changed()
+                {
+                    state.game.set_hint(hint);
+                }
+                if ui.button("重玩新手教程").clicked() {
+                    state.game.tutorial_step = 0;
+                    state.game.tutorial_done = false;
+                    state.show_tutorial = true;
+                    state.game.save();
+                }
+            });
+        state.show_tasks = open;
+    }
+
+    if state.show_tutorial {
+        let step = state.game.tutorial_step.min(4) as usize;
+        let (title, text) = TUTORIAL[step];
+        let mut open = state.show_tutorial;
+        egui::Window::new("新手教程")
+            .open(&mut open)
+            .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
+            .default_width(460.0)
+            .resizable(false)
+            .show(ctx, |ui| {
+                ui.heading(format!("{}/5 · {title}", step + 1));
+                ui.add_space(6.0);
+                ui.label(text);
+                ui.add_space(6.0);
+                ui.label(
+                    RichText::new("提示：I 识别 · L 日志 · T 委托 · W 世界 · G 设置")
+                        .size(10.0)
+                        .color(DIM),
+                );
+                ui.separator();
+                ui.horizontal(|ui| {
+                    if step < 4 {
+                        if ui.button("下一步").clicked() {
+                            state.game.advance_tutorial();
+                            if state.game.tutorial_done {
+                                state.show_tutorial = false;
+                            }
+                        }
+                    } else if ui.button("开始收听").clicked() {
+                        state.game.finish_tutorial();
+                        state.show_tutorial = false;
+                    }
+                    if ui.button("跳过教程").clicked() {
+                        state.game.finish_tutorial();
+                        state.show_tutorial = false;
+                    }
+                });
+            });
+        if !open {
+            state.show_tutorial = false;
+        }
+    }
 
     if state.show_world {
         let mut open = state.show_world;
@@ -560,29 +948,65 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                         for station in stations {
                             let selected =
                                 (radio.freq_hz() as i64 - station.freq_hz as i64).abs() < 1;
+                            let known = state.game.is_known(station.freq_hz);
+                            let band = band_for_freq(station.freq_hz);
+                            let unlocked = band.is_some_and(|band| {
+                                state.game.band_unlocked(band.name)
+                                    && state.game.mode_unlocked(station.mode)
+                            });
+                            let name = if known {
+                                station.name.clone()
+                            } else {
+                                "未知信号".to_string()
+                            };
                             let label = format!(
                                 "{:>6.0} kHz   {:>3.0} dB   {}{}",
                                 station.freq_hz as f32 / 1000.0,
                                 station.snr_db,
-                                station.name,
+                                name,
                                 if station.jammed { " · 受扰" } else { "" }
                             );
-                            let label = RichText::new(label).color(if station.jammed {
+                            let label = RichText::new(label).color(if !unlocked {
+                                Color32::from_rgb(120, 130, 140)
+                            } else if station.jammed {
                                 Color32::from_rgb(255, 150, 90)
                             } else {
                                 Color32::from_rgb(220, 228, 215)
                             });
-                            if ui.selectable_label(selected, label).clicked() {
-                                let bandwidth = match station.mode {
-                                    Mode::Am => 6_000.0,
-                                    Mode::Usb | Mode::Lsb => 2_400.0,
-                                    Mode::Cw => 500.0,
-                                };
-                                radio.set_mode(station.mode);
-                                radio.set_bandwidth_hz(bandwidth);
-                                radio.set_freq_hz(station.freq_hz);
+                            if unlocked {
+                                if ui.selectable_label(selected, label).clicked() {
+                                    let bandwidth = match station.mode {
+                                        Mode::Am => 6_000.0,
+                                        Mode::Usb | Mode::Lsb => 2_400.0,
+                                        Mode::Cw => 500.0,
+                                    };
+                                    radio.set_mode(station.mode);
+                                    radio.set_bandwidth_hz(bandwidth);
+                                    radio.set_freq_hz(station.freq_hz);
+                                }
+                            } else {
+                                let requirement = band
+                                    .map(|band| Game::band_required_level(band.name))
+                                    .unwrap_or(1)
+                                    .max(if station.mode == Mode::Cw { 2 } else { 1 });
+                                ui.label(
+                                    RichText::new(format!(
+                                        "{:>6.0} kHz   {:>3.0} dB   {name} · 需 Lv{requirement} 解锁",
+                                        station.freq_hz as f32 / 1000.0,
+                                        station.snr_db
+                                    ))
+                                    .size(9.0),
+                                );
                             }
-                            let meta = if station.jammed {
+                            let meta = if !unlocked {
+                                format!("{} 模式 · 尚未解锁", station.mode.label())
+                            } else if !known {
+                                format!(
+                                    "{} 模式 · SNR {:.0} dB · 按 I 识别",
+                                    station.mode.label(),
+                                    station.snr_db
+                                )
+                            } else if station.jammed {
                                 format!("受干扰 · {}", station.name)
                             } else if station.language.is_empty() {
                                 format!("本地测试台 · {}", station.program)
@@ -670,7 +1094,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 ui.separator();
                 ui.heading("快捷键");
                 ui.monospace("B 波段  M 模式  F 带宽  A AGC");
-                ui.monospace("W 世界  G 设置  P 暂停  R 自动量程  V 房间");
+                ui.monospace("I 识别  L 日志  T 委托  W 世界  G 设置");
                 ui.monospace("←/→ 步进  ↑/↓ 快速步进  F12 性能");
             });
         state.show_settings = open;
@@ -743,7 +1167,7 @@ fn clock_strings() -> (String, String) {
             .unwrap_or_else(|_| "--:--:--".to_string()),
     )
 }
-fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
+fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool, game: &Game) {
     let (keys, shift) = ctx.input(|i| {
         (
             [
@@ -778,19 +1202,32 @@ fn handle_keys(ctx: &egui::Context, radio: &RadioState, show_perf: &mut bool) {
     }
     if keys[4] {
         let current = band_for_freq(radio.freq_hz()).map(|b| b.name);
-        let index = BANDS
+        let bands: Vec<_> = BANDS
             .iter()
-            .position(|b| Some(b.name) == current)
+            .filter(|band| game.band_unlocked(band.name))
+            .collect();
+        let index = bands
+            .iter()
+            .position(|band| Some(band.name) == current)
             .unwrap_or(0);
         let next = if shift {
-            (index + BANDS.len() - 1) % BANDS.len()
+            (index + bands.len() - 1) % bands.len()
         } else {
-            (index + 1) % BANDS.len()
+            (index + 1) % bands.len()
         };
-        radio.set_freq_hz(BANDS[next].default_hz);
+        radio.set_freq_hz(bands[next].default_hz);
     }
     if keys[5] {
-        radio.cycle_mode();
+        let modes: Vec<Mode> = Mode::ALL
+            .iter()
+            .copied()
+            .filter(|mode| game.mode_unlocked(*mode))
+            .collect();
+        let index = modes
+            .iter()
+            .position(|mode| *mode == radio.mode())
+            .unwrap_or(0);
+        radio.set_mode(modes[(index + 1) % modes.len()]);
     }
     if keys[6] {
         radio.cycle_bandwidth();

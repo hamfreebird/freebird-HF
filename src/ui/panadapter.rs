@@ -1,5 +1,6 @@
 //! Panadapter + waterfall drawing.
 
+use std::collections::HashSet;
 use std::time::{Duration, Instant};
 
 use bevy_egui::egui;
@@ -41,6 +42,7 @@ impl Default for Panadapter {
 }
 
 impl Panadapter {
+    #[allow(clippy::too_many_arguments)]
     pub fn show(
         &mut self,
         ui: &mut egui::Ui,
@@ -48,15 +50,30 @@ impl Panadapter {
         radio: &RadioState,
         spectrum_h: f32,
         waterfall_h: f32,
+        known: &HashSet<u64>,
+        interactive: bool,
     ) {
-        self.spectrum(ui, snap, radio, spectrum_h);
+        self.spectrum(ui, snap, radio, spectrum_h, known, interactive);
         ui.add_space(4.0);
         self.waterfall(ui, snap, radio, waterfall_h);
     }
 
-    fn spectrum(&mut self, ui: &mut egui::Ui, snap: &Snapshot, radio: &RadioState, height: f32) {
+    fn spectrum(
+        &mut self,
+        ui: &mut egui::Ui,
+        snap: &Snapshot,
+        radio: &RadioState,
+        height: f32,
+        known: &HashSet<u64>,
+        interactive: bool,
+    ) {
         let width = ui.available_width();
-        let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::click_and_drag());
+        let sense = if interactive {
+            Sense::click_and_drag()
+        } else {
+            Sense::hover()
+        };
+        let (rect, response) = ui.allocate_exact_size(vec2(width, height), sense);
         let painter = ui.painter_at(rect);
         painter.rect_filled(rect, 2.0, Color32::from_rgb(6, 10, 16));
 
@@ -175,13 +192,15 @@ impl Panadapter {
                 [pos2(x, rect.top()), pos2(x, rect.bottom())],
                 Stroke::new(1.5, color),
             );
-            painter.text(
-                pos2(x + 4.0, rect.top() + 4.0),
-                Align2::LEFT_TOP,
-                format!("{} · {}", station.name, station.mode.label()),
-                FontId::monospace(9.0),
-                color,
-            );
+            if known.contains(&station.freq_hz) {
+                painter.text(
+                    pos2(x + 4.0, rect.top() + 4.0),
+                    Align2::LEFT_TOP,
+                    format!("{} · {}", station.name, station.mode.label()),
+                    FontId::monospace(9.0),
+                    color,
+                );
+            }
         }
 
         let span_hz = IQ_SAMPLE_RATE as f64;
@@ -211,26 +230,27 @@ impl Panadapter {
             radio.set_freq_hz(freq.round().max(0.0) as u64);
         };
 
-        if response.drag_started() {
+        if interactive && response.drag_started() {
             self.drag_anchor = Some((rect.center().x, radio.freq_hz()));
         }
-        if response.dragged() {
+        if interactive && response.dragged() {
             if let (Some((anchor_x, base)), Some(pos)) =
                 (self.drag_anchor, response.interact_pointer_pos())
             {
                 let offset = ((pos.x - anchor_x) / rect.width()) as f64 * span_hz;
                 radio.set_freq_hz((base as f64 + offset).round().max(0.0) as u64);
             }
-        } else if response.clicked()
+        } else if interactive
+            && response.clicked()
             && let Some(pos) = response.interact_pointer_pos()
         {
             apply(pos.x, radio.freq_hz(), rect.width());
         }
-        if response.drag_stopped() {
+        if interactive && response.drag_stopped() {
             self.drag_anchor = None;
         }
 
-        if response.hovered() {
+        if interactive && response.hovered() {
             let scroll = ui.input(|i| i.smooth_scroll_delta.y);
             if scroll.abs() > 0.1 {
                 radio.nudge_freq(if scroll > 0.0 { 1 } else { -1 });

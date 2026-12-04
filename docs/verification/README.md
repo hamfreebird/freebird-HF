@@ -16,6 +16,11 @@
 | `m4_jammed.png` | M4 受扰台：6125 kHz 橙色标记、SNR 下降、蜂鸣/差拍 |
 | `m5_content.png` | M5 内容：音乐台曲名、新闻公告、世界窗口节目 |
 | `m5_qso.png` | M5 SSB QSO：7060 kHz LSB、BG1ABC × BY4RSA |
+| `m6_tutorial.png` | M6 新手教程：首次运行 5 步引导 |
+| `m6_identify.png` | M6 识别面板：未知信号、类型选择、提示系数 |
+| `m6_log.png` | M6 日志本：识别后的台名/节目/SNR/国家 |
+| `m6_tasks.png` | M6 委托与成长：任务进度、难度、已解锁波段 |
+| `m6_1280.png` | M6 1280×720：隐藏身份世界列表与锁定波段 |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 

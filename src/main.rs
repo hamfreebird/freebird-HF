@@ -6,6 +6,7 @@
 mod audio;
 mod content;
 mod dsp;
+mod game;
 mod radio;
 mod station;
 mod ui;

@@ -924,7 +924,10 @@ assets/art/ui/...
 | 频谱自动量程 | 设置 | `R` |
 | 简约模式（关场景） | 设置 | `V` |
 | 性能面板 | — | `F12` |
-| 识别/抄收/日志/静噪 | M6 | M6（`I`/`L`/`Tab`/`S` 预留） |
+| 识别 | 识别按钮 | `I` |
+| 日志 | 日志按钮 | `L` |
+| 委托 | 委托按钮 | `T` |
+| 抄收/静噪 | M6 扩展 | 预留 |
 | 场景热点（灯/窗/天线/QSL/猫） | 点击热点 | M3.5（`Tab` 聚焦 + `Enter` 预留） |
 
 ### 7.4 反馈
@@ -1201,5 +1204,6 @@ freebird-hf-game/
 - bevy_egui 0.43：<https://github.com/vladbat00/bevy_egui>
 - cpal：<https://github.com/RustAudio/cpal>
 - rustfft：<https://github.com/ejmahler/RustFFT>
+
 
 

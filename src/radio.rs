@@ -256,6 +256,7 @@ impl RadioState {
             .store(mode.default_bandwidth().to_bits(), Ordering::Relaxed);
     }
 
+    #[allow(dead_code)]
     pub fn cycle_mode(&self) {
         let modes = Mode::ALL;
         let index = modes.iter().position(|&m| m == self.mode()).unwrap_or(0);
