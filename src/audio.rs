@@ -3,7 +3,7 @@
 //! a non-Send stream handle.
 
 use std::cell::UnsafeCell;
-use std::sync::atomic::{AtomicU32, AtomicU64, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, mpsc};
 use std::thread;
 use std::time::Duration;
@@ -119,6 +119,7 @@ pub struct OutputInfo {
     pub channels: u16,
     pub ok: bool,
     pub stats: Arc<AudioStats>,
+    muted: Arc<AtomicBool>,
 }
 
 impl OutputInfo {
@@ -129,7 +130,16 @@ impl OutputInfo {
             channels: 2,
             ok: false,
             stats: Arc::new(AudioStats::default()),
+            muted: Arc::new(AtomicBool::new(false)),
         }
+    }
+
+    pub fn set_muted(&self, muted: bool) {
+        self.muted.store(muted, Ordering::Relaxed);
+    }
+
+    pub fn is_muted(&self) -> bool {
+        self.muted.load(Ordering::Relaxed)
     }
 }
 
@@ -195,6 +205,7 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
     let config: StreamConfig = chosen.config();
     let channels = config.channels as usize;
     let stats = Arc::new(AudioStats::default());
+    let muted = Arc::new(AtomicBool::new(false));
 
     let err_stats = stats.clone();
     let err_fn = move |err| {
@@ -203,11 +214,12 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
     };
 
     let data_stats = stats.clone();
+    let data_muted = muted.clone();
     let stream = match sample_format {
         SampleFormat::F32 => device.build_output_stream::<f32, _, _>(
             &config,
             move |data: &mut [f32], _| {
-                fill_f32(data, &mut consumer, &data_stats, channels);
+                fill_f32(data, &mut consumer, &data_stats, &data_muted, channels);
             },
             err_fn,
             None,
@@ -215,7 +227,7 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
         SampleFormat::I16 => device.build_output_stream::<i16, _, _>(
             &config,
             move |data: &mut [i16], _| {
-                fill_i16(data, &mut consumer, &data_stats, channels);
+                fill_i16(data, &mut consumer, &data_stats, &data_muted, channels);
             },
             err_fn,
             None,
@@ -229,6 +241,7 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
         channels: config.channels,
         ok: true,
         stats,
+        muted,
     };
 
     Ok((info, stream))
@@ -261,16 +274,24 @@ fn pick_config(
     fallback
 }
 
-fn fill_f32(data: &mut [f32], consumer: &mut Consumer, stats: &AudioStats, channels: usize) {
+fn fill_f32(
+    data: &mut [f32],
+    consumer: &mut Consumer,
+    stats: &AudioStats,
+    muted: &AtomicBool,
+    channels: usize,
+) {
     stats
         .frames
         .fetch_add((data.len() / channels.max(1)) as u64, Ordering::Relaxed);
+    let silent = muted.load(Ordering::Relaxed);
     let mut peak = 0.0f32;
     for frame in data.chunks_mut(channels.max(1)) {
         let sample = consumer.pop().unwrap_or_else(|| {
             stats.underruns.fetch_add(1, Ordering::Relaxed);
             0.0
         });
+        let sample = if silent { 0.0 } else { sample };
         peak = peak.max(sample.abs());
         for out in frame.iter_mut() {
             *out = sample;
@@ -279,16 +300,24 @@ fn fill_f32(data: &mut [f32], consumer: &mut Consumer, stats: &AudioStats, chann
     stats.peak.fetch_max(peak.to_bits(), Ordering::Relaxed);
 }
 
-fn fill_i16(data: &mut [i16], consumer: &mut Consumer, stats: &AudioStats, channels: usize) {
+fn fill_i16(
+    data: &mut [i16],
+    consumer: &mut Consumer,
+    stats: &AudioStats,
+    muted: &AtomicBool,
+    channels: usize,
+) {
     stats
         .frames
         .fetch_add((data.len() / channels.max(1)) as u64, Ordering::Relaxed);
+    let silent = muted.load(Ordering::Relaxed);
     let mut peak = 0.0f32;
     for frame in data.chunks_mut(channels.max(1)) {
         let sample = consumer.pop().unwrap_or_else(|| {
             stats.underruns.fetch_add(1, Ordering::Relaxed);
             0.0
         });
+        let sample = if silent { 0.0 } else { sample };
         peak = peak.max(sample.abs());
         let value = (sample.clamp(-1.0, 1.0) * i16::MAX as f32) as i16;
         for out in frame.iter_mut() {

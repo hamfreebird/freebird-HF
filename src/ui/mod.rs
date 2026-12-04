@@ -3,6 +3,7 @@
 mod fonts;
 mod panadapter;
 mod room;
+mod screens;
 
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
@@ -16,9 +17,10 @@ use time::macros::format_description;
 
 use crate::audio::OutputInfo;
 use crate::dsp::Snapshot;
-use crate::game::{Difficulty, Game, SignalKind, TUTORIAL, classify};
+use crate::game::{Difficulty, Game, QslCard, QslType, SignalKind, TUTORIAL, classify};
 use crate::radio::{AgcMode, BANDS, IQ_SAMPLE_RATE, Mode, RadioState, STEPS_HZ, band_for_freq};
 use panadapter::Panadapter;
+use screens::Screen;
 
 const AMBER: Color32 = Color32::from_rgb(255, 190, 90);
 const GREEN: Color32 = Color32::from_rgb(120, 230, 150);
@@ -95,6 +97,15 @@ pub struct UiState {
     pub show_log: bool,
     pub show_tasks: bool,
     pub show_tutorial: bool,
+    pub screen: Screen,
+    pub settings_return: Screen,
+    pub load_return: Screen,
+    pub save_return: Screen,
+    pub qsl_tab: QslType,
+    pub qsl_page: usize,
+    pub selected_log_id: Option<u64>,
+    pub selected_qsl: Option<QslCard>,
+    pub transient_message: String,
     pub auto_range: bool,
     pub waterfall_ms: u32,
     pub contrast: f32,
@@ -107,8 +118,10 @@ pub struct UiState {
 
 impl UiState {
     pub fn new(radio: Arc<RadioState>, snapshot: Arc<Mutex<Snapshot>>, audio: OutputInfo) -> Self {
-        let game = Game::load_or_new();
-        let show_tutorial = !game.tutorial_done;
+        let game = Game::new();
+        let show_tutorial = false;
+        radio.set_paused(true);
+        audio.set_muted(true);
         Self {
             radio,
             snapshot,
@@ -127,6 +140,15 @@ impl UiState {
             show_log: false,
             show_tasks: false,
             show_tutorial,
+            screen: Screen::MainMenu,
+            settings_return: Screen::MainMenu,
+            load_return: Screen::MainMenu,
+            save_return: Screen::Pause,
+            qsl_tab: QslType::Broadcast,
+            qsl_page: 0,
+            selected_log_id: None,
+            selected_qsl: None,
+            transient_message: String::new(),
             auto_range: true,
             waterfall_ms: 33,
             contrast: 1.0,
@@ -139,6 +161,57 @@ impl UiState {
             },
             started: Instant::now(),
         }
+    }
+
+    pub fn start_new_game(&mut self) {
+        self.game = Game::new();
+        self.game.attach_save_path(crate::game::default_save_path());
+        self.radio.set_freq_hz(7_060_000);
+        self.radio.set_mode(Mode::Lsb);
+        self.radio.set_bandwidth_hz(Mode::Lsb.default_bandwidth());
+        self.screen = Screen::Playing;
+        self.selected_log_id = None;
+        self.selected_qsl = None;
+        self.transient_message.clear();
+        self.game.save();
+    }
+
+    pub fn load_game_from(&mut self, path: &std::path::Path) -> bool {
+        let mut game = Game::new();
+        if game.load_from(path).is_err() {
+            self.transient_message = "读取失败：存档不存在或格式不兼容".into();
+            return false;
+        }
+        game.attach_save_path(path.to_path_buf());
+        self.game = game;
+        self.radio.set_freq_hz(7_060_000);
+        self.radio.set_mode(Mode::Lsb);
+        self.radio.set_bandwidth_hz(Mode::Lsb.default_bandwidth());
+        self.screen = Screen::Playing;
+        self.selected_log_id = None;
+        self.selected_qsl = None;
+        true
+    }
+
+    pub fn enter_main_menu(&mut self) {
+        self.screen = Screen::MainMenu;
+        self.selected_qsl = None;
+        self.selected_log_id = None;
+    }
+
+    pub fn resume_from_pause(&mut self) {
+        self.screen = Screen::Playing;
+    }
+
+    pub fn back_screen(&mut self) {
+        self.screen = match self.screen {
+            Screen::Pause => Screen::Playing,
+            Screen::Settings => self.settings_return,
+            Screen::LoadGame => self.load_return,
+            Screen::SaveGame => self.save_return,
+            Screen::MainMenu => Screen::MainMenu,
+            _ => Screen::Playing,
+        };
     }
 }
 
@@ -169,6 +242,12 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         state.applied_scale = state.ui_scale;
     }
 
+    let io_active = state.screen == Screen::Playing;
+    state.radio.set_paused(!io_active);
+    state
+        .audio
+        .set_muted(!io_active || !state.game.audio_enabled());
+
     let radio = state.radio.clone();
     let snap = state.snapshot.lock().unwrap().clone();
     let audio_ok = state.audio.ok;
@@ -178,8 +257,25 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     let underruns = state.audio.stats.underruns.load(Ordering::Relaxed);
     let peak = state.audio.stats.take_peak();
     let fps = 1.0 / time.delta_secs().max(1e-6);
+
+    if state.screen != Screen::Playing {
+        if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            state.back_screen();
+        }
+        screens::draw(ctx, &mut state, &snap, &radio);
+        return;
+    }
+
+    state.game.tick(time.delta_secs());
     state.game.update_from_snapshot(&snap);
 
+    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+        state.screen = Screen::Pause;
+        state.radio.set_paused(true);
+        state.audio.set_muted(true);
+        screens::draw(ctx, &mut state, &snap, &radio);
+        return;
+    }
     {
         let UiState {
             show_perf, game, ..
@@ -190,19 +286,20 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         state.show_room = !state.show_room;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::W)) {
-        state.show_world = !state.show_world;
+        state.screen = Screen::World;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::G)) {
-        state.show_settings = !state.show_settings;
+        state.settings_return = Screen::Playing;
+        state.screen = Screen::Settings;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::I)) {
-        state.show_identify = !state.show_identify;
+        state.screen = Screen::Identify;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::L)) {
-        state.show_log = !state.show_log;
+        state.screen = Screen::Log;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::T)) {
-        state.show_tasks = !state.show_tasks;
+        state.screen = Screen::Tasks;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::P)) {
         state.panadapter.paused = !state.panadapter.paused;
@@ -210,12 +307,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     if ctx.input(|i| i.key_pressed(egui::Key::R)) {
         state.auto_range = !state.auto_range;
     }
-    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-        state.show_settings = false;
-        state.show_perf = false;
-        state.show_identify = false;
-        state.show_log = false;
-        state.show_tasks = false;
+    if state.screen != Screen::Playing {
+        screens::draw(ctx, &mut state, &snap, &radio);
+        return;
     }
 
     state.panadapter.auto_range = state.auto_range;
@@ -276,10 +370,11 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                     ui.label(RichText::new(text).color(DIM));
                     ui.separator();
                     if ui.button("世界 W").clicked() {
-                        state.show_world = true;
+                        state.screen = Screen::World;
                     }
                     if ui.button("设置 G").clicked() {
-                        state.show_settings = true;
+                        state.settings_return = Screen::Playing;
+                        state.screen = Screen::Settings;
                     }
                 });
             });
@@ -301,13 +396,13 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
             ui.label(RichText::new("kHz").size(10.0).color(DIM));
             ui.horizontal(|ui| {
                 if ui.button("识别 I").clicked() {
-                    state.show_identify = true;
+                    state.screen = Screen::Identify;
                 }
                 if ui.button("日志 L").clicked() {
-                    state.show_log = true;
+                    state.screen = Screen::Log;
                 }
                 if ui.button("委托 T").clicked() {
-                    state.show_tasks = true;
+                    state.screen = Screen::Tasks;
                 }
             });
 
@@ -463,9 +558,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                                 )
                             } else {
                                 format!(
-                                    "Lv{} 解锁 · 当前 Lv{}",
-                                    Game::band_required_level(band.name),
-                                    state.game.level
+                                    "需要 {} 张已到货 QSL · 当前 {} 张",
+                                    Game::band_required_qsl(band.name),
+                                    state.game.qsl_count()
                                 )
                             });
                         if response.clicked() && unlocked {
@@ -531,7 +626,11 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                         .on_hover_text(if unlocked {
                             format!("{} 模式", mode.label())
                         } else {
-                            format!("Lv2 解锁 · 当前 Lv{}", state.game.level)
+                            format!(
+                                "需要 {} 张已到货 QSL · 当前 {} 张",
+                                Game::mode_required_qsl(mode),
+                                state.game.qsl_count()
+                            )
                         });
                     if response.clicked() && unlocked {
                         radio.set_mode(mode);
@@ -626,8 +725,44 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         !(state.show_identify || state.show_log || state.show_tasks || state.show_tutorial);
     let active = Game::active_station(&snap);
     let identified = active.is_some_and(|station| state.game.is_known(station.freq_hz));
+    let qsl_pages = state.game.qsl_count().div_ceil(room::QSL_SLOTS).max(1);
+    let qsl_page = state.qsl_page.min(qsl_pages - 1);
+    let page_cards: Vec<QslCard> = state
+        .game
+        .qsl_cards
+        .iter()
+        .skip(qsl_page * room::QSL_SLOTS)
+        .take(room::QSL_SLOTS)
+        .cloned()
+        .collect();
+    let mut tasks = Vec::new();
+    if let Some(task) = state.game.tasks.iter().find(|task| !task.done) {
+        tasks.push(format!(
+            "教程：{} {}/{}",
+            task.title, task.progress, task.target
+        ));
+    }
+    if let Some(goal) = state
+        .game
+        .unlock_goals()
+        .into_iter()
+        .find(|goal| !goal.done)
+    {
+        tasks.push(format!("{} {}/{}", goal.label, goal.progress, goal.target));
+    }
+    if state.game.pending_count() > 0 {
+        tasks.push(format!("在途 QSL：{} 张", state.game.pending_count()));
+    }
+    tasks.push(format!(
+        "已到货 QSL：{} · 点击书申请",
+        state.game.qsl_count()
+    ));
     let room_info = room::RoomInfo {
-        log_count: state.game.log.len(),
+        page_cards,
+        qsl_total: state.game.qsl_count(),
+        qsl_page,
+        qsl_pages,
+        pending_count: state.game.pending_count(),
         level: state.game.level,
         freq_hz: radio.freq_hz(),
         station_name: if identified {
@@ -638,13 +773,16 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
             "未知信号".into()
         },
         identified,
+        audio_enabled: state.game.audio_enabled(),
+        tasks,
     };
     let room_texture = state.room_texture.clone();
+    let mut room_action = room::RoomAction::default();
     let panadapter = &mut state.panadapter;
     egui::CentralPanel::default().show(&mut viewport_ui, |ui| {
         if show_room {
             let room_h = (ui.available_width() / 4.0).clamp(200.0, 340.0);
-            room::show(ui, room_h, room_texture.as_ref(), &room_info);
+            room_action = room::show(ui, room_h, room_texture.as_ref(), &room_info);
             ui.add_space(4.0);
         }
         let remaining = ui.available_height();
@@ -660,6 +798,42 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
             interactive,
         );
     });
+
+    state.qsl_page = qsl_page;
+    if room_action.toggle_audio {
+        let enabled = !state.game.audio_enabled();
+        state.game.set_audio_enabled(enabled);
+        state.transient_message = if enabled {
+            "接收机音频开".into()
+        } else {
+            "接收机音频关；猫叫与 UI 音效仍独立".into()
+        };
+    }
+    if room_action.open_book {
+        state.qsl_tab = QslType::Broadcast;
+        state.selected_log_id = None;
+        state.screen = Screen::QslApplication;
+    }
+    if room_action.open_tasks {
+        state.screen = Screen::Tasks;
+    }
+    if room_action.cat {
+        state.transient_message = "喵～（猫叫素材待接入）".into();
+    }
+    if room_action.prev_page {
+        state.qsl_page = state.qsl_page.saturating_sub(1);
+    }
+    if room_action.next_page {
+        state.qsl_page = (state.qsl_page + 1).min(qsl_pages.saturating_sub(1));
+    }
+    if let Some(card) = room_action.qsl_card {
+        state.selected_qsl = Some(card);
+        state.screen = Screen::QslDetail;
+    }
+    if state.screen != Screen::Playing {
+        screens::draw(ctx, &mut state, &snap, &radio);
+        return;
+    }
 
     if state.show_identify {
         let mut open = state.show_identify;
@@ -1007,12 +1181,16 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                                 }
                             } else {
                                 let requirement = band
-                                    .map(|band| Game::band_required_level(band.name))
-                                    .unwrap_or(1)
-                                    .max(if station.mode == Mode::Cw { 2 } else { 1 });
+                                    .map(|band| Game::band_required_qsl(band.name))
+                                    .unwrap_or(0)
+                                    .max(if station.mode == Mode::Cw {
+                                        Game::mode_required_qsl(Mode::Cw)
+                                    } else {
+                                        0
+                                    });
                                 ui.label(
                                     RichText::new(format!(
-                                        "{:>6.0} kHz   {:>3.0} dB   {name} · 需 Lv{requirement} 解锁",
+                                        "{:>6.0} kHz   {:>3.0} dB   {name} · 需 {requirement} 张 QSL 解锁",
                                         station.freq_hz as f32 / 1000.0,
                                         station.snr_db
                                     ))

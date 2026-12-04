@@ -108,6 +108,14 @@ fn run(
     let mut produced = 0u64;
 
     loop {
+        if state.paused() {
+            // Pause is explicit: stop producing IQ, freeze the snapshot and
+            // reset the wall clock so resume does not catch up.
+            clock_start = Instant::now();
+            produced = 0;
+            thread::sleep(Duration::from_millis(5));
+            continue;
+        }
         let target = (clock_start.elapsed().as_secs_f64() / 0.005).floor() as u64;
         if target.saturating_sub(produced) > 200 {
             // The UI was suspended (debugger, sleep, ...): resync instead of spinning.

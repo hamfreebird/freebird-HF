@@ -1,9 +1,7 @@
-//! M3.5 2D room scene.
+//! M6.5 room: left desk props, brown task frame, paginated QSL wall.
 //!
-//! The room background is a locally generated FLUX.3 watercolor/ink image.
-//! The right wall is a QSL card wall; cards fill in as stations are identified.
-//! The left desk/radio/cat come from the generated background. If the asset is
-//! missing, a programmatic fallback room is drawn.
+//! The room background is a locally generated FLUX.3 image. QSL cards are
+//! approved+arrived cards from the game state; the wall shows 15 per page.
 
 use std::fs;
 
@@ -11,12 +9,34 @@ use bevy_egui::egui;
 use egui::{Color32, FontId, Rect, Shape, Stroke, TextureHandle, TextureOptions, pos2, vec2};
 use time::OffsetDateTime;
 
+use super::{AMBER, DIM};
+use crate::game::QslCard;
+
+pub const QSL_SLOTS: usize = 15;
+
 pub struct RoomInfo {
-    pub log_count: usize,
+    pub page_cards: Vec<QslCard>,
+    pub qsl_total: usize,
+    pub qsl_page: usize,
+    pub qsl_pages: usize,
+    pub pending_count: usize,
     pub level: u32,
     pub freq_hz: u64,
     pub station_name: String,
     pub identified: bool,
+    pub audio_enabled: bool,
+    pub tasks: Vec<String>,
+}
+
+#[derive(Default)]
+pub struct RoomAction {
+    pub toggle_audio: bool,
+    pub open_book: bool,
+    pub open_tasks: bool,
+    pub cat: bool,
+    pub prev_page: bool,
+    pub next_page: bool,
+    pub qsl_card: Option<QslCard>,
 }
 
 pub fn load_texture(ctx: &egui::Context, name: &str, path: &str) -> Option<TextureHandle> {
@@ -28,12 +48,18 @@ pub fn load_texture(ctx: &egui::Context, name: &str, path: &str) -> Option<Textu
     Some(ctx.load_texture(name, color, TextureOptions::LINEAR))
 }
 
-pub fn show(ui: &mut egui::Ui, height: f32, base_texture: Option<&TextureHandle>, info: &RoomInfo) {
+pub fn show(
+    ui: &mut egui::Ui,
+    height: f32,
+    base_texture: Option<&TextureHandle>,
+    info: &RoomInfo,
+) -> RoomAction {
     let width = ui.available_width();
     let (rect, _) = ui.allocate_exact_size(vec2(width, height), egui::Sense::hover());
     let painter = ui.painter_at(rect);
     let w = rect.width();
     let h = rect.height();
+    let mut action = RoomAction::default();
 
     let now = OffsetDateTime::now_utc();
     let hour = now.hour() as f32 + now.minute() as f32 / 60.0;
@@ -63,109 +89,82 @@ pub fn show(ui: &mut egui::Ui, height: f32, base_texture: Option<&TextureHandle>
             );
         }
     } else {
-        let wall = if night {
-            Color32::from_rgb(27, 28, 33)
-        } else if dusk {
-            Color32::from_rgb(76, 62, 62)
-        } else {
-            Color32::from_rgb(74, 67, 58)
-        };
-        painter.rect_filled(rect, 0.0, wall);
-
-        let floor_top = rect.top() + h * 0.73;
-        let floor = if night {
-            Color32::from_rgb(24, 19, 18)
-        } else {
-            Color32::from_rgb(48, 36, 28)
-        };
-        painter.rect_filled(
-            Rect::from_min_max(pos2(rect.left(), floor_top), rect.max),
-            0.0,
-            floor,
-        );
-        for i in 1..7 {
-            let y = floor_top + h * 0.27 * i as f32 / 7.0;
-            painter.line_segment(
-                [pos2(rect.left(), y), pos2(rect.right(), y)],
-                Stroke::new(1.0, Color32::from_rgb(64, 47, 35)),
-            );
-        }
-        draw_clock(&painter, rect, w, h, now, night);
-        draw_desk(&painter, rect, w, h, info, night);
-        draw_cat(&painter, rect, w, h, night);
+        draw_fallback_room(&painter, rect, w, h, info, night);
     }
 
-    draw_qsl_wall(&painter, rect, w, h, info, night);
-    if base_texture.is_some() {
-        draw_clock(&painter, rect, w, h, now, night);
-    }
+    draw_clock(&painter, rect, w, h, now, night);
+    draw_task_frame(ui, &painter, rect, w, h, info, &mut action);
+    draw_qsl_wall(ui, &painter, rect, w, h, info, night, &mut action);
+    draw_desk_hotspots(ui, &painter, rect, w, h, info, &mut action);
 
-    let qsl = qsl_rect(rect, w, h);
-    ui.interact(qsl, ui.id().with("room-qsl"), egui::Sense::hover())
-        .on_hover_text(format!(
-            "QSL 墙 · 已识别 {} 台{}",
-            info.log_count,
-            if info.log_count > QSL_SLOTS {
-                "（显示最近 15 张）"
-            } else {
-                ""
-            }
-        ));
-    let radio = if base_texture.is_some() {
-        Rect::from_min_max(
-            pos2(rect.left() + w * 0.03, rect.top() + h * 0.42),
-            pos2(rect.left() + w * 0.16, rect.top() + h * 0.66),
-        )
-    } else {
-        radio_rect(rect, w, h)
-    };
-    ui.interact(radio, ui.id().with("room-radio"), egui::Sense::hover())
-        .on_hover_text(format!(
-            "{:.1} kHz · {}",
-            info.freq_hz as f32 / 1000.0,
-            info.station_name
-        ));
-    let cat = if base_texture.is_some() {
-        Rect::from_min_max(
-            pos2(rect.left() + w * 0.23, rect.top() + h * 0.55),
-            pos2(rect.left() + w * 0.34, rect.top() + h * 0.95),
-        )
-    } else {
-        Rect::from_min_max(
-            pos2(rect.left() + w * 0.56, rect.top() + h * 0.72),
-            pos2(rect.left() + w * 0.68, rect.top() + h * 0.98),
-        )
-    };
-    ui.interact(cat, ui.id().with("room-cat"), egui::Sense::hover())
-        .on_hover_text("猫在打盹。别吵。");
+    action
+}
 
-    if base_texture.is_none() {
+fn draw_task_frame(
+    ui: &mut egui::Ui,
+    painter: &egui::Painter,
+    rect: Rect,
+    w: f32,
+    h: f32,
+    info: &RoomInfo,
+    action: &mut RoomAction,
+) {
+    let frame = Rect::from_min_max(
+        pos2(rect.left() + w * 0.105, rect.top() + h * 0.055),
+        pos2(rect.left() + w * 0.365, rect.top() + h * 0.49),
+    );
+    painter.rect_filled(frame, 2.0, Color32::from_rgba_unmultiplied(48, 34, 23, 235));
+    painter.rect_stroke(
+        frame,
+        2.0,
+        Stroke::new(2.0, Color32::from_rgb(120, 88, 55)),
+        egui::StrokeKind::Inside,
+    );
+    painter.text(
+        pos2(frame.left() + 8.0, frame.top() + 6.0),
+        egui::Align2::LEFT_TOP,
+        "任务 / 教程",
+        FontId::proportional(12.0),
+        Color32::from_rgb(235, 198, 125),
+    );
+    for (index, line) in info.tasks.iter().take(4).enumerate() {
         painter.text(
-            pos2(rect.right() - 6.0, rect.bottom() - 4.0),
-            egui::Align2::RIGHT_BOTTOM,
-            "程序化房间 · 缺 room_base.png",
-            FontId::monospace(9.0),
-            Color32::from_rgb(135, 125, 112),
+            pos2(
+                frame.left() + 8.0,
+                frame.top() + h * (0.075 + index as f32 * 0.085),
+            ),
+            egui::Align2::LEFT_TOP,
+            line,
+            FontId::monospace(8.0),
+            Color32::from_rgb(220, 205, 175),
         );
+    }
+    painter.text(
+        pos2(frame.right() - 6.0, frame.bottom() - 4.0),
+        egui::Align2::RIGHT_BOTTOM,
+        "点击查看全部",
+        FontId::monospace(7.0),
+        Color32::from_rgb(170, 150, 120),
+    );
+    if ui
+        .interact(frame, ui.id().with("room-task-frame"), egui::Sense::click())
+        .on_hover_text("成长任务与教程任务")
+        .clicked()
+    {
+        action.open_tasks = true;
     }
 }
 
-const QSL_SLOTS: usize = 15;
-
-fn qsl_rect(rect: Rect, w: f32, h: f32) -> Rect {
-    Rect::from_min_max(
-        pos2(rect.left() + w * 0.56, rect.top() + h * 0.05),
-        pos2(rect.left() + w * 0.99, rect.top() + h * 0.87),
-    )
-}
-
+#[allow(clippy::too_many_arguments)]
 fn draw_qsl_wall(
+    ui: &mut egui::Ui,
     painter: &egui::Painter,
     rect: Rect,
     w: f32,
     h: f32,
     info: &RoomInfo,
     night: bool,
+    action: &mut RoomAction,
 ) {
     let cols = 5;
     let rows = 3;
@@ -173,9 +172,8 @@ fn draw_qsl_wall(
     let card_h = h * 0.215;
     let gap_x = w * 0.012;
     let gap_y = h * 0.035;
-    let x0 = rect.left() + w * 0.585;
+    let x0 = rect.left() + w * 0.57;
     let y0 = rect.top() + h * 0.075;
-    let filled = info.log_count.min(QSL_SLOTS);
 
     let papers = [
         (205, 194, 168),
@@ -192,7 +190,7 @@ fn draw_qsl_wall(
         let card = Rect::from_min_size(pos2(x, y), vec2(card_w, card_h));
         let shadow = card.translate(vec2(1.5, 2.0));
         painter.rect_filled(shadow, 0.5, Color32::from_rgba_unmultiplied(10, 8, 6, 55));
-        let is_filled = index < filled;
+        let data = info.page_cards.get(index);
         let (r, g, b) = papers[index % papers.len()];
         let paper = if night {
             Color32::from_rgb(
@@ -210,8 +208,6 @@ fn draw_qsl_wall(
             Stroke::new(0.8, Color32::from_rgb(72, 60, 48)),
             egui::StrokeKind::Inside,
         );
-
-        // Pin and a little tape at the top.
         painter.circle_filled(
             pos2(card.center().x, card.top() + 2.5),
             1.6,
@@ -228,7 +224,7 @@ fn draw_qsl_wall(
             );
         }
 
-        let ink = if is_filled {
+        let ink = if data.is_some() {
             Color32::from_rgb(66, 55, 45)
         } else {
             Color32::from_rgba_unmultiplied(80, 68, 54, 100)
@@ -240,12 +236,11 @@ fn draw_qsl_wall(
             FontId::monospace((card_h * 0.15).max(6.0)),
             ink,
         );
-        // Postage stamp: filled cards get color, empty cards get an outline.
         let stamp = Rect::from_min_size(
             pos2(card.right() - card.width() * 0.28, card.top() + 3.0),
             vec2(card.width() * 0.22, card.height() * 0.22),
         );
-        if is_filled {
+        if data.is_some() {
             let stamp_color = match index % 4 {
                 0 => Color32::from_rgb(140, 70, 55),
                 1 => Color32::from_rgb(62, 92, 100),
@@ -253,12 +248,6 @@ fn draw_qsl_wall(
                 _ => Color32::from_rgb(88, 72, 92),
             };
             painter.rect_filled(stamp, 0.5, stamp_color);
-            painter.rect_stroke(
-                stamp.shrink(1.0),
-                0.0,
-                Stroke::new(0.6, Color32::from_rgb(220, 205, 175)),
-                egui::StrokeKind::Inside,
-            );
         } else {
             painter.rect_stroke(
                 stamp,
@@ -273,7 +262,7 @@ fn draw_qsl_wall(
                 [pos2(card.left() + 4.0, ly), pos2(card.right() - 6.0, ly)],
                 Stroke::new(
                     0.6,
-                    if is_filled {
+                    if data.is_some() {
                         Color32::from_rgba_unmultiplied(80, 65, 50, 120)
                     } else {
                         Color32::from_rgba_unmultiplied(80, 65, 50, 55)
@@ -281,7 +270,35 @@ fn draw_qsl_wall(
                 ),
             );
         }
-        if !is_filled {
+
+        if let Some(card_data) = data {
+            let name: String = card_data.station.chars().take(6).collect();
+            painter.text(
+                pos2(card.left() + 3.0, card.top() + card.height() * 0.30),
+                egui::Align2::LEFT_TOP,
+                name,
+                FontId::monospace((card_h * 0.13).max(5.5)),
+                Color32::from_rgb(55, 46, 38),
+            );
+            painter.text(
+                pos2(card.left() + 3.0, card.bottom() - card.height() * 0.20),
+                egui::Align2::LEFT_BOTTOM,
+                format!(
+                    "{:.0} {}",
+                    card_data.freq_hz as f32 / 1000.0,
+                    card_data.mode.label()
+                ),
+                FontId::monospace((card_h * 0.10).max(5.0)),
+                Color32::from_rgb(70, 58, 46),
+            );
+            painter.text(
+                pos2(card.right() - 3.0, card.top() + card.height() * 0.30),
+                egui::Align2::RIGHT_TOP,
+                card_data.utc.split_whitespace().next().unwrap_or("--:--"),
+                FontId::monospace((card_h * 0.095).max(5.0)),
+                Color32::from_rgb(85, 70, 55),
+            );
+        } else {
             painter.text(
                 pos2(card.right() - 4.0, card.bottom() - 3.0),
                 egui::Align2::RIGHT_BOTTOM,
@@ -290,32 +307,182 @@ fn draw_qsl_wall(
                 Color32::from_rgba_unmultiplied(80, 66, 52, 70),
             );
         }
+
+        let response = ui.interact(
+            card,
+            ui.id().with(("qsl-card", index)),
+            if data.is_some() {
+                egui::Sense::click()
+            } else {
+                egui::Sense::hover()
+            },
+        );
+        if let Some(card_data) = data {
+            if response.clicked() {
+                action.qsl_card = Some(card_data.clone());
+            }
+            response.on_hover_text(format!(
+                "{} · {:.1} kHz · {} · {}",
+                card_data.station,
+                card_data.freq_hz as f32 / 1000.0,
+                card_data.mode.label(),
+                card_data.kind.label()
+            ));
+        } else {
+            response.on_hover_text("空 QSL 卡 · 识别并申请后填入");
+        }
     }
 
+    let label_y = y0 + rows as f32 * (card_h + gap_y) + h * 0.012;
     painter.text(
-        pos2(x0, y0 + rows as f32 * (card_h + gap_y) + h * 0.012),
+        pos2(x0, label_y),
         egui::Align2::LEFT_TOP,
-        if filled == 0 {
-            "QSL 墙 · 识别后填卡".to_string()
-        } else {
-            format!(
-                "QSL 墙 · {}/{} · {}{}",
-                filled,
-                QSL_SLOTS,
-                if info.identified {
-                    "已抄收"
-                } else {
-                    "收听记录"
-                },
-                if info.log_count > QSL_SLOTS {
-                    format!(" +{}", info.log_count - QSL_SLOTS)
-                } else {
-                    String::new()
-                }
-            )
-        },
+        format!(
+            "QSL 墙 · 第 {}/{} 页 · 已到货 {}{}",
+            info.qsl_page + 1,
+            info.qsl_pages.max(1),
+            info.qsl_total,
+            if info.pending_count > 0 {
+                format!(" · 在途 {}", info.pending_count)
+            } else {
+                String::new()
+            }
+        ),
         FontId::monospace(8.0),
         Color32::from_rgb(150, 137, 118),
+    );
+
+    let prev = Rect::from_min_size(
+        pos2(rect.right() - w * 0.10, label_y - 3.0),
+        vec2(28.0, 16.0),
+    );
+    let next = Rect::from_min_size(
+        pos2(rect.right() - w * 0.055, label_y - 3.0),
+        vec2(28.0, 16.0),
+    );
+    let can_prev = info.qsl_page > 0;
+    let can_next = info.qsl_page + 1 < info.qsl_pages.max(1);
+    painter.rect_filled(prev, 1.0, Color32::from_rgba_unmultiplied(25, 22, 18, 190));
+    painter.rect_filled(next, 1.0, Color32::from_rgba_unmultiplied(25, 22, 18, 190));
+    painter.text(
+        prev.center(),
+        egui::Align2::CENTER_CENTER,
+        "‹",
+        FontId::monospace(12.0),
+        if can_prev { AMBER } else { DIM },
+    );
+    painter.text(
+        next.center(),
+        egui::Align2::CENTER_CENTER,
+        "›",
+        FontId::monospace(12.0),
+        if can_next { AMBER } else { DIM },
+    );
+    if can_prev
+        && ui
+            .interact(prev, ui.id().with("qsl-prev"), egui::Sense::click())
+            .clicked()
+    {
+        action.prev_page = true;
+    }
+    if can_next
+        && ui
+            .interact(next, ui.id().with("qsl-next"), egui::Sense::click())
+            .clicked()
+    {
+        action.next_page = true;
+    }
+}
+
+fn draw_desk_hotspots(
+    ui: &mut egui::Ui,
+    painter: &egui::Painter,
+    rect: Rect,
+    w: f32,
+    h: f32,
+    info: &RoomInfo,
+    action: &mut RoomAction,
+) {
+    // Radio + headphones both toggle receiver audio.
+    let audio = Rect::from_min_max(
+        pos2(rect.left() + w * 0.025, rect.top() + h * 0.40),
+        pos2(rect.left() + w * 0.20, rect.top() + h * 0.68),
+    );
+    if ui
+        .interact(audio, ui.id().with("room-audio"), egui::Sense::click())
+        .on_hover_text(if info.audio_enabled {
+            "点击关闭接收机音频"
+        } else {
+            "点击开启接收机音频"
+        })
+        .clicked()
+    {
+        action.toggle_audio = true;
+    }
+    if !info.audio_enabled {
+        painter.circle_filled(
+            pos2(rect.left() + w * 0.055, rect.top() + h * 0.38),
+            6.0,
+            Color32::from_rgb(210, 90, 80),
+        );
+        painter.line_segment(
+            [
+                pos2(rect.left() + w * 0.05, rect.top() + h * 0.365),
+                pos2(rect.left() + w * 0.06, rect.top() + h * 0.395),
+            ],
+            Stroke::new(1.5, Color32::from_rgb(230, 210, 200)),
+        );
+    }
+
+    // Book / notebook opens QSL application.
+    let book = Rect::from_min_max(
+        pos2(rect.left() + w * 0.29, rect.top() + h * 0.48),
+        pos2(rect.left() + w * 0.44, rect.top() + h * 0.68),
+    );
+    if ui
+        .interact(book, ui.id().with("room-book"), egui::Sense::click())
+        .on_hover_text("打开 QSL 申请")
+        .clicked()
+    {
+        action.open_book = true;
+    }
+    painter.text(
+        pos2(book.left() + 4.0, book.top() - 2.0),
+        egui::Align2::LEFT_BOTTOM,
+        "QSL 申请",
+        FontId::monospace(7.0),
+        Color32::from_rgb(235, 198, 125),
+    );
+
+    let cat = Rect::from_min_max(
+        pos2(rect.left() + w * 0.23, rect.top() + h * 0.55),
+        pos2(rect.left() + w * 0.34, rect.top() + h * 0.95),
+    );
+    if ui
+        .interact(cat, ui.id().with("room-cat"), egui::Sense::click())
+        .on_hover_text("摸猫")
+        .clicked()
+    {
+        action.cat = true;
+    }
+
+    let radio_name = if info.identified {
+        info.station_name.clone()
+    } else {
+        "未知信号".to_string()
+    };
+    painter.text(
+        pos2(rect.left() + w * 0.03, rect.bottom() - 5.0),
+        egui::Align2::LEFT_BOTTOM,
+        format!(
+            "{:.1} kHz · {} · Lv{} · 已到货 QSL {}",
+            info.freq_hz as f32 / 1000.0,
+            radio_name,
+            info.level,
+            info.qsl_total
+        ),
+        FontId::monospace(8.0),
+        Color32::from_rgba_unmultiplied(210, 195, 165, 170),
     );
 }
 
@@ -327,11 +494,11 @@ fn draw_clock(
     now: OffsetDateTime,
     night: bool,
 ) {
-    let center = pos2(rect.left() + w * 0.46, rect.top() + h * 0.20);
-    let radius = h * 0.075;
+    let center = pos2(rect.left() + w * 0.46, rect.top() + h * 0.24);
+    let radius = h * 0.115;
     painter.circle_filled(
         center,
-        radius + 2.0,
+        radius + 3.0,
         if night {
             Color32::from_rgb(55, 52, 48)
         } else {
@@ -347,167 +514,82 @@ fn draw_clock(
             Color32::from_rgb(210, 199, 176)
         },
     );
-    painter.circle_filled(center, 2.0, Color32::from_rgb(70, 60, 50));
+    painter.circle_filled(center, 2.5, Color32::from_rgb(70, 60, 50));
     painter.line_segment(
         [center, center + vec2(0.0, -radius * 0.55)],
-        Stroke::new(1.2, Color32::from_rgb(60, 52, 44)),
+        Stroke::new(1.5, Color32::from_rgb(60, 52, 44)),
     );
     painter.line_segment(
         [center, center + vec2(radius * 0.35, radius * 0.15)],
-        Stroke::new(1.2, Color32::from_rgb(60, 52, 44)),
+        Stroke::new(1.5, Color32::from_rgb(60, 52, 44)),
     );
     painter.text(
         pos2(center.x, center.y + radius + 3.0),
         egui::Align2::CENTER_TOP,
         format!("{:02}:{:02} UTC", now.hour(), now.minute()),
-        FontId::monospace(8.0),
+        FontId::monospace(9.0),
         Color32::from_rgb(155, 145, 130),
     );
 }
 
-fn radio_rect(rect: Rect, w: f32, h: f32) -> Rect {
-    let desk_top = rect.top() + h * 0.61;
-    Rect::from_min_size(
-        pos2(rect.left() + w * 0.075, desk_top + h * 0.075),
-        vec2(w * 0.18, h * 0.13),
-    )
-}
-
-fn draw_desk(painter: &egui::Painter, rect: Rect, w: f32, h: f32, info: &RoomInfo, night: bool) {
-    let desk_top = rect.top() + h * 0.61;
-    let desk = Rect::from_min_max(
-        pos2(rect.left() + w * 0.04, desk_top),
-        pos2(rect.left() + w * 0.54, rect.top() + h * 0.80),
+fn draw_fallback_room(
+    painter: &egui::Painter,
+    rect: Rect,
+    w: f32,
+    h: f32,
+    info: &RoomInfo,
+    night: bool,
+) {
+    painter.rect_filled(
+        rect,
+        0.0,
+        if night {
+            Color32::from_rgb(27, 28, 33)
+        } else {
+            Color32::from_rgb(74, 67, 58)
+        },
     );
-    painter.rect_filled(desk, 0.0, Color32::from_rgb(57, 39, 29));
-    painter.line_segment(
-        [
-            pos2(desk.left(), desk.top()),
-            pos2(desk.right(), desk.top()),
-        ],
-        Stroke::new(2.0, Color32::from_rgb(94, 70, 51)),
+    let floor_top = rect.top() + h * 0.73;
+    painter.rect_filled(
+        Rect::from_min_max(pos2(rect.left(), floor_top), rect.max),
+        0.0,
+        Color32::from_rgb(48, 36, 28),
     );
+    let desk_top = rect.top() + h * 0.61;
     painter.rect_filled(
         Rect::from_min_max(
-            pos2(desk.left(), desk.top() + h * 0.03),
-            pos2(desk.right(), desk.top() + h * 0.06),
+            pos2(rect.left() + w * 0.04, desk_top),
+            pos2(rect.left() + w * 0.54, rect.top() + h * 0.80),
         ),
         0.0,
-        Color32::from_rgb(76, 53, 38),
+        Color32::from_rgb(57, 39, 29),
     );
-
-    let radio = radio_rect(rect, w, h);
+    let radio = Rect::from_min_size(
+        pos2(rect.left() + w * 0.075, desk_top + h * 0.075),
+        vec2(w * 0.18, h * 0.13),
+    );
     painter.rect_filled(radio, 2.0, Color32::from_rgb(26, 28, 30));
-    painter.rect_stroke(
-        radio,
-        2.0,
-        Stroke::new(1.0, Color32::from_rgb(102, 92, 72)),
-        egui::StrokeKind::Inside,
-    );
-    let screen = Rect::from_min_size(
-        pos2(radio.left() + 5.0, radio.top() + 5.0),
-        vec2(radio.width() * 0.58, radio.height() * 0.52),
-    );
-    painter.rect_filled(screen, 1.0, Color32::from_rgb(17, 32, 23));
     painter.text(
-        screen.center(),
+        radio.center(),
         egui::Align2::CENTER_CENTER,
         format!("{:.1}", info.freq_hz as f32 / 1000.0),
         FontId::monospace(9.0),
         Color32::from_rgb(120, 230, 150),
     );
-    for i in 0..2 {
-        painter.circle_filled(
-            pos2(radio.right() - 12.0 - i as f32 * 12.0, radio.bottom() - 9.0),
-            3.5,
-            Color32::from_rgb(130, 115, 88),
-        );
-    }
-    painter.text(
-        pos2(desk.left() + w * 0.035, desk.top() + h * 0.025),
-        egui::Align2::LEFT_BOTTOM,
-        if info.identified {
-            &info.station_name
-        } else {
-            "未知信号"
-        },
-        FontId::monospace(9.0),
-        Color32::from_rgb(180, 165, 135),
-    );
-
-    let lamp = pos2(desk.left() + w * 0.26, desk.top() - h * 0.03);
-    painter.circle_filled(lamp, h * 0.025, Color32::from_rgb(240, 200, 120));
     painter.circle_filled(
-        lamp,
-        h * 0.11,
-        Color32::from_rgba_unmultiplied(240, 190, 100, 18),
+        pos2(rect.left() + w * 0.28, rect.top() + h * 0.58),
+        h * 0.026,
+        Color32::from_rgb(92, 72, 56),
     );
-    painter.line_segment(
-        [lamp, pos2(lamp.x, lamp.y + h * 0.12)],
-        Stroke::new(1.5, Color32::from_rgb(120, 100, 80)),
-    );
-    if night {
-        painter.circle_filled(
-            lamp,
-            h * 0.03,
-            Color32::from_rgba_unmultiplied(255, 210, 120, 20),
-        );
-    }
-
-    painter.text(
-        pos2(rect.left() + w * 0.04, rect.bottom() - 6.0),
-        egui::Align2::LEFT_BOTTOM,
-        format!("Lv{} · 已识别 {} 台", info.level, info.log_count),
-        FontId::monospace(9.0),
-        Color32::from_rgb(145, 135, 120),
-    );
-}
-
-fn draw_cat(painter: &egui::Painter, rect: Rect, w: f32, h: f32, night: bool) {
-    let base = pos2(rect.left() + w * 0.60, rect.top() + h * 0.93);
-    let body = if night {
-        Color32::from_rgb(50, 42, 38)
-    } else {
-        Color32::from_rgb(92, 72, 56)
-    };
     painter.add(Shape::convex_polygon(
         vec![
-            base,
-            pos2(base.x + w * 0.035, base.y - h * 0.09),
-            pos2(base.x + w * 0.07, base.y),
+            pos2(rect.left() + w * 0.27, rect.top() + h * 0.66),
+            pos2(rect.left() + w * 0.28, rect.top() + h * 0.58),
+            pos2(rect.left() + w * 0.30, rect.top() + h * 0.66),
         ],
-        body,
+        Color32::from_rgb(92, 72, 56),
         Stroke::NONE,
     ));
-    painter.circle_filled(pos2(base.x + w * 0.048, base.y - h * 0.10), h * 0.026, body);
-    painter.add(Shape::convex_polygon(
-        vec![
-            pos2(base.x + w * 0.032, base.y - h * 0.115),
-            pos2(base.x + w * 0.038, base.y - h * 0.145),
-            pos2(base.x + w * 0.046, base.y - h * 0.118),
-        ],
-        body,
-        Stroke::NONE,
-    ));
-    painter.add(Shape::convex_polygon(
-        vec![
-            pos2(base.x + w * 0.050, base.y - h * 0.118),
-            pos2(base.x + w * 0.060, base.y - h * 0.145),
-            pos2(base.x + w * 0.064, base.y - h * 0.112),
-        ],
-        body,
-        Stroke::NONE,
-    ));
-    painter.circle_filled(
-        pos2(base.x + w * 0.041, base.y - h * 0.102),
-        1.1,
-        Color32::from_rgb(220, 200, 140),
-    );
-    painter.circle_filled(
-        pos2(base.x + w * 0.055, base.y - h * 0.102),
-        1.1,
-        Color32::from_rgb(220, 200, 140),
-    );
 }
 
 #[cfg(test)]

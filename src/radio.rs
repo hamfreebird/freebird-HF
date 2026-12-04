@@ -200,6 +200,7 @@ pub struct RadioState {
     volume: AtomicU32,
     debug_tone: AtomicBool,
     time_scale: AtomicU32,
+    paused: AtomicBool,
 }
 
 impl Default for RadioState {
@@ -214,6 +215,7 @@ impl Default for RadioState {
             volume: AtomicU32::new(600),
             debug_tone: AtomicBool::new(false),
             time_scale: AtomicU32::new(1),
+            paused: AtomicBool::new(false),
         }
     }
 }
@@ -323,6 +325,14 @@ impl RadioState {
 
     pub fn time_scale(&self) -> u32 {
         self.time_scale.load(Ordering::Relaxed)
+    }
+
+    pub fn paused(&self) -> bool {
+        self.paused.load(Ordering::Relaxed)
+    }
+
+    pub fn set_paused(&self, paused: bool) {
+        self.paused.store(paused, Ordering::Relaxed);
     }
 
     pub fn set_time_scale(&self, value: u32) {

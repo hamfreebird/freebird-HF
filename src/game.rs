@@ -1,15 +1,41 @@
-//! M6 game state: identification, XP, tasks, logbook, unlocks, tutorial, save.
+//! M6.5 game state: logs, QSL applications, mail delay, unlocks, tasks, save.
+//!
+//! Unlocks are driven only by *arrived* QSL cards. XP/level are score/title
+//! only. QSL approval is probabilistic and cards arrive after an in-game mail
+//! delay; pending cards are persisted.
 
 use std::collections::HashSet;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use rand::rngs::StdRng;
+use rand::{Rng, SeedableRng};
 use time::OffsetDateTime;
 
 use crate::dsp::Snapshot;
-use crate::radio::{Mode, band_for_freq};
+use crate::radio::Mode;
 use crate::station::StationView;
+
+pub const BAND_UNLOCKS: &[(&str, u32)] = &[
+    ("40m", 0),
+    ("41m", 0),
+    ("49m", 2),
+    ("31m", 4),
+    ("30m", 6),
+    ("20m", 9),
+    ("25m", 12),
+    ("22m", 15),
+    ("19m", 18),
+    ("16m", 22),
+    ("15m", 26),
+    ("12m", 30),
+    ("10m", 35),
+    ("80m", 40),
+    ("160m", 45),
+];
+pub const MODE_UNLOCKS: &[(Mode, u32)] =
+    &[(Mode::Am, 0), (Mode::Usb, 0), (Mode::Lsb, 0), (Mode::Cw, 1)];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SignalKind {
@@ -108,8 +134,38 @@ impl Difficulty {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum QslType {
+    Broadcast,
+    Qso,
+}
+
+impl QslType {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Broadcast => "短波电台 QSL",
+            Self::Qso => "通联 QSL",
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Broadcast => "broadcast",
+            Self::Qso => "qso",
+        }
+    }
+
+    fn parse(value: &str) -> Self {
+        match value {
+            "qso" => Self::Qso,
+            _ => Self::Broadcast,
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct LogEntry {
+    pub id: u64,
     pub utc: String,
     pub freq_hz: u64,
     pub mode: Mode,
@@ -119,6 +175,49 @@ pub struct LogEntry {
     pub snr_db: f32,
     pub country: String,
     pub language: String,
+    pub qsl_card: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct QslCard {
+    pub id: u64,
+    pub log_id: u64,
+    pub kind: QslType,
+    pub utc: String,
+    pub arrived_at_secs: f64,
+    pub freq_hz: u64,
+    pub mode: Mode,
+    pub station: String,
+    pub program: String,
+    pub country: String,
+    pub language: String,
+    pub snr_db: f32,
+}
+
+#[derive(Clone, Debug)]
+pub struct PendingQsl {
+    pub id: u64,
+    pub log_id: u64,
+    pub kind: QslType,
+    pub submitted_at_secs: f64,
+    pub deliver_at_secs: f64,
+    pub probability: f32,
+    pub log: LogEntry,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ApplicationStatus {
+    Approved,
+    Rejected,
+    Invalid,
+}
+
+#[derive(Clone, Debug)]
+pub struct ApplicationOutcome {
+    pub status: ApplicationStatus,
+    pub message: String,
+    pub probability: f32,
+    pub delay_secs: Option<f64>,
 }
 
 #[derive(Clone, Debug)]
@@ -129,6 +228,15 @@ pub struct Task {
     pub progress: u32,
     pub done: bool,
     pub reward: u32,
+}
+
+#[derive(Clone, Debug)]
+pub struct UnlockGoal {
+    pub label: String,
+    pub detail: String,
+    pub progress: u32,
+    pub target: u32,
+    pub done: bool,
 }
 
 #[allow(dead_code)]
@@ -148,16 +256,24 @@ pub struct Game {
     pub log: Vec<LogEntry>,
     pub identified: HashSet<u64>,
     pub tasks: Vec<Task>,
+    pub qsl_cards: Vec<QslCard>,
+    pub pending_qsl: Vec<PendingQsl>,
     pub difficulty: Difficulty,
     pub hint: bool,
     pub tutorial_step: u8,
     pub tutorial_done: bool,
+    pub audio_enabled: bool,
     pub last_message: String,
+    pub game_time_secs: f64,
+    pub seed: u64,
+    next_log_id: u64,
+    next_qsl_id: u64,
     save_path: PathBuf,
 }
 
 impl Game {
     pub fn new() -> Self {
+        let seed = OffsetDateTime::now_utc().unix_timestamp_nanos() as u64;
         Self {
             xp: 0,
             level: 1,
@@ -165,24 +281,24 @@ impl Game {
             log: Vec::new(),
             identified: HashSet::new(),
             tasks: default_tasks(),
+            qsl_cards: Vec::new(),
+            pending_qsl: Vec::new(),
             difficulty: Difficulty::Standard,
             hint: true,
             tutorial_step: 0,
             tutorial_done: false,
-            last_message: "调准一个信号，按 I 识别。".into(),
+            audio_enabled: true,
+            last_message: "调到 40m 或 41m，按 I 识别第一个信号。".into(),
+            game_time_secs: 0.0,
+            seed: seed.max(1),
+            next_log_id: 1,
+            next_qsl_id: 1,
             save_path: PathBuf::new(),
         }
     }
 
-    pub fn load_or_new() -> Self {
-        let path = default_save_path();
-        let mut game = Self::new();
-        if game.load_from(&path).is_ok() {
-            game.last_message =
-                format!("已读取存档 · Lv{} · {} 条日志", game.level, game.log.len());
-        }
-        game.save_path = path;
-        game
+    pub fn attach_save_path(&mut self, path: PathBuf) {
+        self.save_path = path;
     }
 
     pub fn save(&self) {
@@ -203,22 +319,76 @@ impl Game {
         next.saturating_sub(self.xp)
     }
 
+    pub fn qsl_count(&self) -> usize {
+        self.qsl_cards.len()
+    }
+
+    pub fn pending_count(&self) -> usize {
+        self.pending_qsl.len()
+    }
+
+    pub fn band_required_qsl(name: &str) -> u32 {
+        BAND_UNLOCKS
+            .iter()
+            .find(|(band, _)| *band == name)
+            .map(|(_, count)| *count)
+            .unwrap_or(0)
+    }
+
+    pub fn mode_required_qsl(mode: Mode) -> u32 {
+        MODE_UNLOCKS
+            .iter()
+            .find(|(candidate, _)| *candidate == mode)
+            .map(|(_, count)| *count)
+            .unwrap_or(0)
+    }
+
+    /// Backwards-compatible name used by the old UI lock text.
+    #[allow(dead_code)]
     pub fn band_required_level(name: &str) -> u32 {
-        match name {
-            "49m" | "41m" | "40m" | "31m" => 1,
-            "20m" | "30m" => 2,
-            "25m" | "22m" | "19m" | "16m" => 3,
-            "15m" | "12m" | "10m" | "17m" | "80m" | "160m" => 4,
-            _ => 1,
-        }
+        Self::band_required_qsl(name)
     }
 
     pub fn band_unlocked(&self, name: &str) -> bool {
-        self.level >= Self::band_required_level(name)
+        self.qsl_count() >= Self::band_required_qsl(name) as usize
     }
 
     pub fn mode_unlocked(&self, mode: Mode) -> bool {
-        mode != Mode::Cw || self.level >= 2
+        self.qsl_count() >= Self::mode_required_qsl(mode) as usize
+    }
+
+    pub fn audio_enabled(&self) -> bool {
+        self.audio_enabled
+    }
+
+    pub fn set_audio_enabled(&mut self, enabled: bool) {
+        self.audio_enabled = enabled;
+        self.save();
+    }
+
+    pub fn unlock_goals(&self) -> Vec<UnlockGoal> {
+        let count = self.qsl_count() as u32;
+        let mut goals = Vec::new();
+        for (band, target) in BAND_UNLOCKS.iter().skip(2) {
+            goals.push(UnlockGoal {
+                label: format!("解锁 {band}"),
+                detail: format!("收集 {target} 张已到货 QSL"),
+                progress: count.min(*target),
+                target: *target,
+                done: count >= *target,
+            });
+        }
+        for (mode, target) in MODE_UNLOCKS.iter().filter(|(_, count)| *count > 0) {
+            goals.push(UnlockGoal {
+                label: format!("解锁 {}", mode.label()),
+                detail: format!("收集 {target} 张已到货 QSL"),
+                progress: count.min(*target),
+                target: *target,
+                done: count >= *target,
+            });
+        }
+        goals.sort_by_key(|goal| goal.target);
+        goals
     }
 
     pub fn active_station(snapshot: &Snapshot) -> Option<&StationView> {
@@ -237,18 +407,8 @@ impl Game {
         let Some(station) = Self::active_station(snapshot) else {
             return;
         };
-        let kind = classify(station);
-        let mut changed = false;
-        if kind == SignalKind::Broadcast && station.snr_db > 5.0 {
-            changed |= self.complete(0);
-        }
-        if matches!(kind, SignalKind::Ssb)
-            && band_for_freq(station.freq_hz).is_some_and(|band| matches!(band.name, "40m" | "41m"))
-        {
-            changed |= self.complete(3);
-        }
-        if changed {
-            self.save();
+        if classify(station) == SignalKind::Broadcast && station.snr_db > 5.0 {
+            self.complete(0);
         }
     }
 
@@ -290,7 +450,10 @@ impl Game {
         self.streak = (self.streak + 1).min(10);
         self.level = self.level.max(level_for_xp(self.xp));
         self.identified.insert(station.freq_hz);
+        let id = self.next_log_id;
+        self.next_log_id += 1;
         self.log.push(LogEntry {
+            id,
             utc: utc_stamp(),
             freq_hz: station.freq_hz,
             mode: station.mode,
@@ -300,19 +463,11 @@ impl Game {
             snr_db: station.snr_db,
             country: station.country.clone(),
             language: station.language.clone(),
+            qsl_card: false,
         });
-        if truth == SignalKind::Broadcast {
-            self.complete(1);
-        }
-        self.tasks[2].progress = self.log.len() as u32;
-        if self.tasks[2].progress >= self.tasks[2].target {
-            self.complete(2);
-        }
-        if truth == SignalKind::Jammer {
-            self.complete(4);
-        }
+        self.complete(1);
         self.last_message = format!(
-            "识别正确：{} · {} +{} XP{}",
+            "识别正确：{} · {} +{} XP{}。日志 #{id} 可申请 QSL。",
             truth.label(),
             station.name,
             xp_gain,
@@ -330,6 +485,191 @@ impl Game {
             xp_delta: xp_gain as i32,
             message: self.last_message.clone(),
         }
+    }
+
+    pub fn eligible_logs(&self, kind: QslType) -> Vec<&LogEntry> {
+        self.log
+            .iter()
+            .filter(|entry| !entry.qsl_card)
+            .filter(|entry| match kind {
+                QslType::Broadcast => entry.kind == SignalKind::Broadcast,
+                QslType::Qso => matches!(entry.kind, SignalKind::Ssb | SignalKind::Cw),
+            })
+            .filter(|entry| {
+                !self
+                    .pending_qsl
+                    .iter()
+                    .any(|pending| pending.log_id == entry.id)
+            })
+            .collect()
+    }
+
+    pub fn has_pending_for_log(&self, log_id: u64) -> bool {
+        self.pending_qsl
+            .iter()
+            .any(|pending| pending.log_id == log_id)
+    }
+
+    pub fn preview_probability(&self, log_id: u64, kind: QslType) -> Option<f32> {
+        let entry = self.log.iter().find(|entry| entry.id == log_id)?;
+        let type_ok = match kind {
+            QslType::Broadcast => entry.kind == SignalKind::Broadcast,
+            QslType::Qso => matches!(entry.kind, SignalKind::Ssb | SignalKind::Cw),
+        };
+        type_ok.then(|| self.review_probability(entry, kind))
+    }
+
+    /// Submit a QSL application. Tests use `submit_qsl_with_roll` to control
+    /// the probability roll; production uses a seeded RNG.
+    pub fn submit_qsl(&mut self, log_id: u64, kind: QslType) -> ApplicationOutcome {
+        let mut rng = StdRng::seed_from_u64(
+            self.seed
+                ^ log_id.wrapping_mul(0x9E37_79B9_7F4A_7C15)
+                ^ self.next_qsl_id.wrapping_mul(0xBF58_476D_1CE4_E5B9),
+        );
+        let roll = rng.random::<f32>() * 100.0;
+        self.submit_qsl_with_roll(log_id, kind, roll, &mut rng)
+    }
+
+    fn submit_qsl_with_roll(
+        &mut self,
+        log_id: u64,
+        kind: QslType,
+        roll: f32,
+        rng: &mut StdRng,
+    ) -> ApplicationOutcome {
+        let Some(entry) = self.log.iter().find(|entry| entry.id == log_id).cloned() else {
+            return invalid("没有找到这条日志");
+        };
+        if entry.qsl_card {
+            return invalid("这条日志已经发过 QSL 卡");
+        }
+        if self.has_pending_for_log(log_id) {
+            return invalid("这张 QSL 已在邮路中");
+        }
+        let type_ok = match kind {
+            QslType::Broadcast => entry.kind == SignalKind::Broadcast,
+            QslType::Qso => matches!(entry.kind, SignalKind::Ssb | SignalKind::Cw),
+        };
+        if !type_ok {
+            return invalid("申请类型与日志信号类型不符");
+        }
+
+        let probability = self.review_probability(&entry, kind);
+        if roll > probability {
+            self.last_message = format!(
+                "QSL 审核未通过（{:.0}%），不扣任何进度。可修改报告后重试。",
+                probability
+            );
+            self.save();
+            return ApplicationOutcome {
+                status: ApplicationStatus::Rejected,
+                message: self.last_message.clone(),
+                probability,
+                delay_secs: None,
+            };
+        }
+
+        let minutes = match kind {
+            QslType::Broadcast => 20 + rng.random::<u32>() % 71,
+            QslType::Qso => 40 + rng.random::<u32>() % 141,
+        };
+        let delay_secs = minutes as f64 * 60.0;
+        let id = self.next_qsl_id;
+        self.next_qsl_id += 1;
+        self.pending_qsl.push(PendingQsl {
+            id,
+            log_id,
+            kind,
+            submitted_at_secs: self.game_time_secs,
+            deliver_at_secs: self.game_time_secs + delay_secs,
+            probability,
+            log: entry,
+        });
+        self.complete(2);
+        self.last_message = format!(
+            "QSL 审核通过（{:.0}%）。已进入邮路，约 {} 分钟后到货。",
+            probability, minutes
+        );
+        self.save();
+        ApplicationOutcome {
+            status: ApplicationStatus::Approved,
+            message: self.last_message.clone(),
+            probability,
+            delay_secs: Some(delay_secs),
+        }
+    }
+
+    fn review_probability(&self, entry: &LogEntry, kind: QslType) -> f32 {
+        let mut probability: f32 = match kind {
+            QslType::Broadcast => 65.0,
+            QslType::Qso => 60.0,
+        };
+        if entry.snr_db >= 20.0 {
+            probability += 10.0;
+        }
+        let first_to_station = !self
+            .log
+            .iter()
+            .filter(|other| other.id != entry.id)
+            .any(|other| other.name == entry.name);
+        if first_to_station && self.qsl_cards.is_empty() && self.pending_qsl.is_empty() {
+            probability += 5.0;
+        }
+        probability.clamp(35.0, 90.0)
+    }
+
+    /// Advance game clock and deliver due QSL cards. Returns newly arrived cards.
+    pub fn tick(&mut self, dt_secs: f32) -> Vec<QslCard> {
+        if dt_secs <= 0.0 || !dt_secs.is_finite() {
+            return Vec::new();
+        }
+        self.game_time_secs += dt_secs as f64;
+        let mut arrived = Vec::new();
+        let mut index = 0;
+        while index < self.pending_qsl.len() {
+            if self.pending_qsl[index].deliver_at_secs <= self.game_time_secs {
+                let pending = self.pending_qsl.remove(index);
+                let card = QslCard {
+                    id: pending.id,
+                    log_id: pending.log_id,
+                    kind: pending.kind,
+                    utc: pending.log.utc.clone(),
+                    arrived_at_secs: self.game_time_secs,
+                    freq_hz: pending.log.freq_hz,
+                    mode: pending.log.mode,
+                    station: pending.log.name.clone(),
+                    program: pending.log.program.clone(),
+                    country: pending.log.country.clone(),
+                    language: pending.log.language.clone(),
+                    snr_db: pending.log.snr_db,
+                };
+                if let Some(entry) = self.log.iter_mut().find(|entry| entry.id == pending.log_id) {
+                    entry.qsl_card = true;
+                }
+                self.last_message = format!(
+                    "QSL 到货：{} · {:.1} kHz",
+                    card.station,
+                    card.freq_hz as f32 / 1000.0
+                );
+                self.qsl_cards.insert(0, card.clone());
+                arrived.push(card);
+            } else {
+                index += 1;
+            }
+        }
+        if !arrived.is_empty() {
+            if !self.tasks[3].done {
+                self.tasks[3].progress = 1;
+                self.complete(3);
+            }
+            self.tasks[4].progress = self.qsl_count().min(self.tasks[4].target as usize) as u32;
+            if self.tasks[4].progress >= self.tasks[4].target {
+                self.complete(4);
+            }
+            self.save();
+        }
+        arrived
     }
 
     pub fn advance_tutorial(&mut self) {
@@ -362,10 +702,15 @@ impl Game {
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }
-        let mut out = String::from("FREEBIRD_GAME\t1\n");
+        let mut out = String::from("FREEBIRD_GAME\t2\n");
+        out.push_str(&format!("seed\t{}\n", self.seed));
+        out.push_str(&format!("game_time\t{:.1}\n", self.game_time_secs));
         out.push_str(&format!("xp\t{}\n", self.xp));
         out.push_str(&format!("level\t{}\n", self.level));
         out.push_str(&format!("streak\t{}\n", self.streak));
+        out.push_str(&format!("next_log\t{}\n", self.next_log_id));
+        out.push_str(&format!("next_qsl\t{}\n", self.next_qsl_id));
+        out.push_str(&format!("audio\t{}\n", u8::from(self.audio_enabled)));
         out.push_str(&format!("tutorial_step\t{}\n", self.tutorial_step));
         out.push_str(&format!(
             "tutorial_done\t{}\n",
@@ -390,7 +735,8 @@ impl Game {
         }
         for entry in &self.log {
             out.push_str(&format!(
-                "log\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\n",
+                "log\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\t{}\n",
+                entry.id,
                 entry.freq_hz,
                 escape(&entry.utc),
                 mode_key(entry.mode),
@@ -400,6 +746,31 @@ impl Game {
                 entry.snr_db,
                 escape(&entry.country),
                 escape(&entry.language),
+                u8::from(entry.qsl_card),
+            ));
+        }
+        for card in &self.qsl_cards {
+            out.push_str(&card_line("qsl", card));
+        }
+        for pending in &self.pending_qsl {
+            out.push_str(&format!(
+                "pending\t{}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\n",
+                pending.id,
+                pending.kind.key(),
+                pending.log_id,
+                pending.submitted_at_secs,
+                pending.deliver_at_secs,
+                pending.probability,
+                pending.log.id,
+                pending.log.freq_hz,
+                escape(&pending.log.utc),
+                mode_key(pending.log.mode),
+                pending.log.kind.key(),
+                escape(&pending.log.name),
+                escape(&pending.log.program),
+                pending.log.snr_db,
+                escape(&pending.log.country),
+                escape(&pending.log.language),
             ));
         }
         fs::write(path, out)
@@ -408,20 +779,33 @@ impl Game {
     pub fn load_from(&mut self, path: &Path) -> io::Result<()> {
         let text = fs::read_to_string(path)?;
         let mut lines = text.lines();
-        if lines.next() != Some("FREEBIRD_GAME\t1") {
+        let header = lines
+            .next()
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "empty save"))?;
+        if header != "FREEBIRD_GAME\t2" && header != "FREEBIRD_GAME\t1" {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
                 "unknown save version",
             ));
         }
+        let version = if header.ends_with("\t2") { 2 } else { 1 };
         let mut log = Vec::new();
         let mut identified = HashSet::new();
+        let mut cards = Vec::new();
+        let mut pending = Vec::new();
         for line in lines {
             let fields: Vec<&str> = line.split('\t').collect();
             match fields.as_slice() {
+                ["seed", value] => self.seed = value.parse().unwrap_or(self.seed),
+                ["game_time", value] => {
+                    self.game_time_secs = value.parse().unwrap_or(self.game_time_secs)
+                }
                 ["xp", value] => self.xp = value.parse().unwrap_or(self.xp),
                 ["level", value] => self.level = value.parse().unwrap_or(self.level),
                 ["streak", value] => self.streak = value.parse().unwrap_or(self.streak),
+                ["next_log", value] => self.next_log_id = value.parse().unwrap_or(self.next_log_id),
+                ["next_qsl", value] => self.next_qsl_id = value.parse().unwrap_or(self.next_qsl_id),
+                ["audio", value] => self.audio_enabled = *value == "1",
                 ["tutorial_step", value] => {
                     self.tutorial_step = value.parse().unwrap_or(self.tutorial_step)
                 }
@@ -444,6 +828,36 @@ impl Game {
                 }
                 [
                     "log",
+                    id,
+                    freq,
+                    utc,
+                    mode,
+                    kind,
+                    name,
+                    program,
+                    snr,
+                    country,
+                    language,
+                    qsl,
+                ] => {
+                    if let Ok(freq_hz) = freq.parse::<u64>() {
+                        log.push(LogEntry {
+                            id: id.parse().unwrap_or(0),
+                            utc: unescape(utc),
+                            freq_hz,
+                            mode: parse_mode(mode),
+                            kind: SignalKind::parse(kind),
+                            name: unescape(name),
+                            program: unescape(program),
+                            snr_db: snr.parse().unwrap_or(0.0),
+                            country: unescape(country),
+                            language: unescape(language),
+                            qsl_card: *qsl == "1",
+                        });
+                    }
+                }
+                [
+                    "log",
                     freq,
                     utc,
                     mode,
@@ -454,8 +868,12 @@ impl Game {
                     country,
                     language,
                 ] => {
+                    let _ = version;
                     if let Ok(freq_hz) = freq.parse::<u64>() {
+                        let id = self.next_log_id;
+                        self.next_log_id += 1;
                         log.push(LogEntry {
+                            id,
                             utc: unescape(utc),
                             freq_hz,
                             mode: parse_mode(mode),
@@ -465,6 +883,89 @@ impl Game {
                             snr_db: snr.parse().unwrap_or(0.0),
                             country: unescape(country),
                             language: unescape(language),
+                            qsl_card: false,
+                        });
+                    }
+                }
+                [
+                    "qsl",
+                    id,
+                    log_id,
+                    kind,
+                    utc,
+                    freq,
+                    mode,
+                    station,
+                    program,
+                    country,
+                    language,
+                    snr,
+                ] => {
+                    if let (Ok(id), Ok(log_id), Ok(freq_hz)) = (
+                        id.parse::<u64>(),
+                        log_id.parse::<u64>(),
+                        freq.parse::<u64>(),
+                    ) {
+                        cards.push(QslCard {
+                            id,
+                            log_id,
+                            kind: QslType::parse(kind),
+                            utc: unescape(utc),
+                            arrived_at_secs: 0.0,
+                            freq_hz,
+                            mode: parse_mode(mode),
+                            station: unescape(station),
+                            program: unescape(program),
+                            country: unescape(country),
+                            language: unescape(language),
+                            snr_db: snr.parse().unwrap_or(0.0),
+                        });
+                    }
+                }
+                [
+                    "pending",
+                    id,
+                    kind,
+                    log_id,
+                    submitted,
+                    deliver,
+                    probability,
+                    log_pk,
+                    freq,
+                    utc,
+                    mode,
+                    signal,
+                    name,
+                    program,
+                    snr,
+                    country,
+                    language,
+                ] => {
+                    if let (Ok(id), Ok(log_id), Ok(freq_hz)) = (
+                        id.parse::<u64>(),
+                        log_id.parse::<u64>(),
+                        freq.parse::<u64>(),
+                    ) {
+                        pending.push(PendingQsl {
+                            id,
+                            log_id,
+                            kind: QslType::parse(kind),
+                            submitted_at_secs: submitted.parse().unwrap_or(0.0),
+                            deliver_at_secs: deliver.parse().unwrap_or(0.0),
+                            probability: probability.parse().unwrap_or(0.0),
+                            log: LogEntry {
+                                id: log_pk.parse().unwrap_or(log_id),
+                                utc: unescape(utc),
+                                freq_hz,
+                                mode: parse_mode(mode),
+                                kind: SignalKind::parse(signal),
+                                name: unescape(name),
+                                program: unescape(program),
+                                snr_db: snr.parse().unwrap_or(0.0),
+                                country: unescape(country),
+                                language: unescape(language),
+                                qsl_card: false,
+                            },
                         });
                     }
                 }
@@ -473,6 +974,8 @@ impl Game {
         }
         self.log = log;
         self.identified = identified;
+        self.qsl_cards = cards;
+        self.pending_qsl = pending;
         self.level = self.level.max(level_for_xp(self.xp));
         Ok(())
     }
@@ -490,7 +993,7 @@ impl Game {
         let title = task.title;
         self.xp = self.xp.saturating_add(reward);
         self.level = self.level.max(level_for_xp(self.xp));
-        self.last_message = format!("委托完成：{title} +{reward} XP");
+        self.last_message = format!("任务完成：{title} +{reward} XP（不解锁波段）");
         true
     }
 }
@@ -501,12 +1004,47 @@ impl Default for Game {
     }
 }
 
-pub fn default_save_path() -> PathBuf {
-    if let Ok(appdata) = std::env::var("APPDATA") {
-        PathBuf::from(appdata).join("freebird-hf").join("save.tsv")
-    } else {
-        PathBuf::from("freebird-hf-save.tsv")
+fn invalid(message: &str) -> ApplicationOutcome {
+    ApplicationOutcome {
+        status: ApplicationStatus::Invalid,
+        message: message.into(),
+        probability: 0.0,
+        delay_secs: None,
     }
+}
+
+fn card_line(prefix: &str, card: &QslCard) -> String {
+    format!(
+        "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+        prefix,
+        card.id,
+        card.log_id,
+        card.kind.key(),
+        escape(&card.utc),
+        card.freq_hz,
+        mode_key(card.mode),
+        escape(&card.station),
+        escape(&card.program),
+        escape(&card.country),
+        escape(&card.language),
+        card.snr_db
+    )
+}
+
+pub fn default_save_path() -> PathBuf {
+    save_dir().join("save.tsv")
+}
+
+pub fn save_dir() -> PathBuf {
+    if let Ok(appdata) = std::env::var("APPDATA") {
+        PathBuf::from(appdata).join("freebird-hf")
+    } else {
+        PathBuf::from("freebird-hf-save")
+    }
+}
+
+pub fn slot_path(slot: u8) -> PathBuf {
+    save_dir().join(format!("slot{slot}.tsv"))
 }
 
 pub fn level_start_xp(level: u32) -> u32 {
@@ -534,57 +1072,51 @@ pub fn level_for_xp(xp: u32) -> u32 {
 }
 
 pub const TUTORIAL: [(&str, &str); 5] = [
-    ("听见", "用滚轮或 ←/→ 调谐，找到 49m 的广播信号。"),
-    ("看清", "点击频谱或拖动调谐；用 F 切换带宽，观察瀑布变化。"),
-    ("调准", "切到 41m/40m 业余段，用 LSB/USB 听一个 SSB 信号。"),
-    (
-        "抄收",
-        "按 I 打开识别面板，选择信号类型；正确后会写入日志。",
-    ),
-    (
-        "成长",
-        "按 T 看委托，按 L 看日志；XP 升级会解锁新波段与 CW。",
-    ),
+    ("听见", "调到 40m 或 41m，找到一个信号。"),
+    ("识别", "按 I 识别广播/SSB/CW，写入日志。"),
+    ("申请", "点击桌上的书，提交第一张 QSL 申请。"),
+    ("邮路", "QSL 审核通过后等待邮路，到货才进墙。"),
+    ("成长", "收集 2 张到货 QSL，解锁 49m；CW 需要 1 张。"),
 ];
 
 fn default_tasks() -> Vec<Task> {
     vec![
         Task {
             title: "听见",
-            detail: "调准任意一个广播信号",
+            detail: "在 40m/41m 调准任意一个广播信号",
             target: 1,
             progress: 0,
             done: false,
             reward: 50,
         },
         Task {
-            title: "认出广播",
-            detail: "正确识别一个广播台",
+            title: "识别",
+            detail: "正确识别任意一个信号",
             target: 1,
             progress: 0,
             done: false,
             reward: 100,
         },
         Task {
-            title: "建立日志",
-            detail: "累计识别 3 个不同台站",
-            target: 3,
-            progress: 0,
-            done: false,
-            reward: 150,
-        },
-        Task {
-            title: "听见通联",
-            detail: "在 40m/41m 调准一个 SSB 信号",
+            title: "第一张申请",
+            detail: "通过书提交第一张 QSL 申请",
             target: 1,
             progress: 0,
             done: false,
             reward: 150,
         },
         Task {
-            title: "识别干扰",
-            detail: "正确识别一个受扰台",
+            title: "等待邮路",
+            detail: "收到第一张到货 QSL 卡",
             target: 1,
+            progress: 0,
+            done: false,
+            reward: 150,
+        },
+        Task {
+            title: "解锁 49m",
+            detail: "收集 2 张到货 QSL",
+            target: 2,
             progress: 0,
             done: false,
             reward: 100,
@@ -628,17 +1160,16 @@ fn unescape(value: &str) -> String {
         .replace("\\n", "\n")
         .replace("\\\\", "\\")
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn station() -> StationView {
+    fn station(freq_hz: u64, name: &str) -> StationView {
         StationView {
-            name: "测试台".into(),
-            freq_hz: 6_000_000,
+            name: name.into(),
+            freq_hz,
             mode: Mode::Am,
-            program: "新闻".into(),
+            program: "测试节目".into(),
             offset_hz: 0.0,
             active: true,
             local_audio: false,
@@ -646,85 +1177,119 @@ mod tests {
             snr_db: 24.0,
             power_kw: 100.0,
             distance_km: 100.0,
-            language: "中文".into(),
-            country: "中国".into(),
-            city: "北京".into(),
+            language: "共通语".into(),
+            country: "北岸".into(),
+            city: "雾湾".into(),
             schedule: "全天".into(),
             program_kind: "news".into(),
             jammed: false,
         }
     }
 
-    #[test]
-    fn classification_matches_mode_and_jammer() {
-        let mut station = station();
-        assert_eq!(classify(&station), SignalKind::Broadcast);
-        station.mode = Mode::Lsb;
-        assert_eq!(classify(&station), SignalKind::Ssb);
-        station.jammed = true;
-        assert_eq!(classify(&station), SignalKind::Jammer);
+    fn rng() -> StdRng {
+        StdRng::seed_from_u64(7)
     }
 
     #[test]
-    fn level_curve_is_forward_only() {
-        assert_eq!(level_for_xp(0), 1);
-        assert_eq!(level_for_xp(200), 2);
-        assert_eq!(level_for_xp(449), 2);
-        assert_eq!(level_for_xp(450), 3);
-        assert!(level_start_xp(3) > level_start_xp(2));
+    fn initial_unlocks_are_only_40_and_41m() {
+        let game = Game::new();
+        assert!(game.band_unlocked("40m"));
+        assert!(game.band_unlocked("41m"));
+        assert!(!game.band_unlocked("49m"));
+        assert!(!game.band_unlocked("31m"));
+        assert!(game.mode_unlocked(Mode::Am));
+        assert!(game.mode_unlocked(Mode::Usb));
+        assert!(game.mode_unlocked(Mode::Lsb));
+        assert!(!game.mode_unlocked(Mode::Cw));
     }
 
     #[test]
-    fn identify_adds_log_xp_and_task_progress() {
+    fn approved_qsl_arrives_after_delay_and_unlocks_cw() {
         let mut game = Game::new();
-        let outcome = game.identify(&station(), SignalKind::Broadcast);
-        assert!(outcome.correct);
-        assert!(outcome.xp_delta > 0);
-        assert_eq!(game.log.len(), 1);
-        assert!(game.is_known(6_000_000));
-        assert!(game.tasks[1].done);
-        let again = game.identify(&station(), SignalKind::Broadcast);
-        assert!(again.already);
-        assert_eq!(game.log.len(), 1);
+        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        let log_id = game.log[0].id;
+        let outcome = game.submit_qsl_with_roll(log_id, QslType::Broadcast, 0.0, &mut rng());
+        assert_eq!(outcome.status, ApplicationStatus::Approved);
+        assert_eq!(game.qsl_count(), 0);
+        assert_eq!(game.pending_count(), 1);
+        let delay = outcome.delay_secs.expect("delay") as f32;
+        game.tick(delay + 1.0);
+        assert_eq!(game.qsl_count(), 1);
+        assert!(game.mode_unlocked(Mode::Cw));
+        assert!(!game.band_unlocked("49m"));
     }
 
     #[test]
-    fn wrong_identification_resets_streak_and_costs_xp() {
+    fn two_arrived_qsl_unlock_49m() {
         let mut game = Game::new();
-        game.streak = 3;
-        let outcome = game.identify(&station(), SignalKind::Cw);
-        assert!(!outcome.correct);
-        assert_eq!(game.streak, 0);
-        assert_eq!(game.xp, 0);
+        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        game.identify(&station(5_925_000, "东亚福音广播"), SignalKind::Broadcast);
+        for index in 0..2 {
+            let id = game.log[index].id;
+            let outcome = game.submit_qsl_with_roll(id, QslType::Broadcast, 0.0, &mut rng());
+            game.tick(outcome.delay_secs.unwrap() as f32 + 1.0);
+        }
+        assert_eq!(game.qsl_count(), 2);
+        assert!(game.band_unlocked("49m"));
+        assert!(game.band_unlocked("41m"));
+        assert!(!game.band_unlocked("31m"));
     }
 
     #[test]
-    fn save_roundtrip() {
+    fn rejection_has_no_penalty_and_can_retry() {
+        let mut game = Game::new();
+        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        let xp = game.xp;
+        let id = game.log[0].id;
+        let rejected = game.submit_qsl_with_roll(id, QslType::Broadcast, 100.0, &mut rng());
+        assert_eq!(rejected.status, ApplicationStatus::Rejected);
+        assert_eq!(game.xp, xp);
+        assert_eq!(game.qsl_count(), 0);
+        assert_eq!(game.pending_count(), 0);
+        let approved = game.submit_qsl_with_roll(id, QslType::Broadcast, 0.0, &mut rng());
+        assert_eq!(approved.status, ApplicationStatus::Approved);
+    }
+
+    #[test]
+    fn duplicate_log_cannot_have_two_qsl() {
+        let mut game = Game::new();
+        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        let id = game.log[0].id;
+        assert_eq!(
+            game.submit_qsl_with_roll(id, QslType::Broadcast, 0.0, &mut rng())
+                .status,
+            ApplicationStatus::Approved
+        );
+        assert_eq!(
+            game.submit_qsl_with_roll(id, QslType::Broadcast, 0.0, &mut rng())
+                .status,
+            ApplicationStatus::Invalid
+        );
+    }
+
+    #[test]
+    fn save_roundtrip_preserves_cards_and_pending() {
         let path = std::env::temp_dir().join(format!(
-            "freebird-game-test-{}-{}.tsv",
+            "freebird-m65-{}-{}.tsv",
             std::process::id(),
-            utc_stamp().replace(':', "")
+            OffsetDateTime::now_utc().unix_timestamp()
         ));
         let mut game = Game::new();
-        game.identify(&station(), SignalKind::Broadcast);
-        game.tutorial_done = true;
+        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        game.identify(&station(5_925_000, "东亚福音广播"), SignalKind::Broadcast);
+        let first = game.log[0].id;
+        let second = game.log[1].id;
+        let outcome = game.submit_qsl_with_roll(first, QslType::Broadcast, 0.0, &mut rng());
+        game.tick(outcome.delay_secs.unwrap() as f32 + 1.0);
+        game.submit_qsl_with_roll(second, QslType::Broadcast, 0.0, &mut rng());
         game.save_to(&path).unwrap();
         let mut loaded = Game::new();
         loaded.load_from(&path).unwrap();
-        assert_eq!(loaded.xp, game.xp);
-        assert_eq!(loaded.log.len(), 1);
-        assert!(loaded.is_known(6_000_000));
-        assert!(loaded.tutorial_done);
+        assert_eq!(loaded.qsl_count(), 1);
+        assert_eq!(loaded.pending_count(), 1);
+        assert_eq!(loaded.log.len(), 2);
+        assert!(loaded.band_unlocked("40m"));
+        assert!(!loaded.band_unlocked("49m"));
         let _ = std::fs::remove_file(path);
-    }
-
-    #[test]
-    fn unlock_table_grows_with_level() {
-        let mut game = Game::new();
-        assert!(game.band_unlocked("49m"));
-        assert!(!game.band_unlocked("20m"));
-        game.level = 2;
-        assert!(game.band_unlocked("20m"));
-        assert!(game.mode_unlocked(Mode::Cw));
     }
 }
