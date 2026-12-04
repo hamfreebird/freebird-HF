@@ -5,6 +5,8 @@
 **Freebird HF** 是一款实时模拟短波收听（SWL）的游戏：真实 IQ 信号合成、真实传播/底噪/衰落/干扰、AM/SSB/CW/数字台，以及一间会随昼夜与天气变化的 2D 小屋。
 
 当前阶段：**M6 + M3.5（游戏系统 + 房间）**——识别/XP/委托/日志/解锁/存档已完成；4:1 房间底图由本地 FLUX.3 生成，右侧整面墙为动态 QSL 卡片墙。
+
+> 下一版玩家流程（主菜单/暂停、单窗口嵌入页、QSL 申请、按 QSL 数量解锁、每波段 240 台/日、全架空世界）已写入 [`docs/GAME_LOGIC.md`](docs/GAME_LOGIC.md)；当前代码尚未迁移。
 技术栈：**Bevy 0.20.1 / Rust 1.99.1 / egui / cpal / rustfft**。
 
 ![M3.5 房间与 QSL 墙](docs/verification/m35_room.png)
@@ -17,7 +19,8 @@
 
 | 文档 | 内容 | 适合谁 |
 |---|---|---|
-| [`docs/DESIGN.md`](docs/DESIGN.md) | 完整设计基线：玩法、世界、2D 场景、DSP、内容、UI、架构、风险 | 所有人，先读这篇 |
+| [`docs/GAME_LOGIC.md`](docs/GAME_LOGIC.md) | **下一版游戏逻辑基线**：主菜单/暂停、单窗口嵌入页、QSL 申请与解锁、240 台/波段/日、架空世界 | 做下一版的人，先读这篇 |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | 完整设计基线：玩法、世界、2D 场景、DSP、内容、UI、架构、风险 | DSP/传播/内容参考；旧规则冲突以 GAME_LOGIC 为准 |
 | [`docs/SIGNAL_MODEL.md`](docs/SIGNAL_MODEL.md) | 信号/传播/噪声/解调的数学与参数标定 | 实现 DSP 的人 |
 | [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md) | 音乐、新闻、TTS、QSO、CW 的生产流程与版权边界 | 做内容的人 |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | M0–M8 里程碑、任务、验收、预估 | 排期与执行 |
@@ -26,7 +29,7 @@
 | [`docs/STATUS.md`](docs/STATUS.md) | 当前状态、决策、未决问题、下一轮计划 | 每轮开始时看 |
 | [`docs/content_report.summary.json`](docs/content_report.summary.json) | 素材与新闻源的可公开摘要 | 内容/素材核查 |
 
-**推荐顺序**：DESIGN → ROADMAP → CI → TOOLS → SIGNAL_MODEL → CONTENT_PIPELINE。
+**推荐顺序**：GAME_LOGIC → DESIGN → ROADMAP → CI → TOOLS → SIGNAL_MODEL → CONTENT_PIPELINE。
 
 ---
 
@@ -141,6 +144,8 @@ src/           游戏源码（M1 起）
 tools/         内容管线、仓库守卫、验证脚本
 .github/       CI 工作流与 Dependabot
 ```
+
+
 
 
 
