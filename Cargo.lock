@@ -2876,6 +2876,7 @@ dependencies = [
  "bevy",
  "bevy_egui",
  "cpal",
+ "image",
  "num-complex",
  "rand 0.9.5",
  "rustfft",
