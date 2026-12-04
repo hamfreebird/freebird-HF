@@ -21,7 +21,7 @@
 | `m6_log.png` | M6 日志本：识别后的台名/节目/SNR/国家 |
 | `m6_tasks.png` | M6 委托与成长：任务进度、难度、已解锁波段 |
 | `m6_1280.png` | M6 1280×720：隐藏身份世界列表与锁定波段 |
-| `m35_room.png` | M3.5 手绘窗户接入：房间横条、QSL 墙、昼夜时钟 |
+| `m35_room.png` | M3.5 房间：AI 水彩底图、左侧桌/收音机/猫、右侧 15 格 QSL 卡墙（含 4 条测试日志） |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 
@@ -34,6 +34,8 @@ ffmpeg -t 15 -i "<cnr-m3u8>" ...   # 央广采样到 assets/test_news/（gitigno
 ```
 
 > 时间：2026-12-03。音频版权归原权利人，仅本地验证使用。
+
+
 
 
 

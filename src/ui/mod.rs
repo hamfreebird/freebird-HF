@@ -82,7 +82,7 @@ pub struct UiState {
     pub snapshot: Arc<Mutex<Snapshot>>,
     pub audio: OutputInfo,
     panadapter: Panadapter,
-    window_texture: Option<egui::TextureHandle>,
+    room_texture: Option<egui::TextureHandle>,
     cjk_loaded: bool,
     styled: bool,
     style_contrast: bool,
@@ -114,7 +114,7 @@ impl UiState {
             snapshot,
             audio,
             panadapter: Panadapter::default(),
-            window_texture: None,
+            room_texture: None,
             cjk_loaded: false,
             styled: false,
             style_contrast: false,
@@ -155,8 +155,9 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         fonts::install(ctx);
         state.cjk_loaded = true;
     }
-    if state.window_texture.is_none() {
-        state.window_texture = room::load_window_texture(ctx);
+    if state.room_texture.is_none() {
+        state.room_texture = room::load_texture(ctx, "room-base", "local_assets/art/room_base.png")
+            .or_else(|| room::load_texture(ctx, "room-base", "assets/images/room_base.png"));
     }
     if !state.styled || state.style_contrast != state.high_contrast {
         apply_style(ctx, state.high_contrast);
@@ -638,13 +639,12 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         },
         identified,
     };
-    let window_texture = state.window_texture.clone();
+    let room_texture = state.room_texture.clone();
     let panadapter = &mut state.panadapter;
     egui::CentralPanel::default().show(&mut viewport_ui, |ui| {
-        let available = ui.available_height();
         if show_room {
-            let room_h = (available * 0.34).clamp(200.0, 320.0);
-            room::show(ui, room_h, window_texture.as_ref(), &room_info);
+            let room_h = (ui.available_width() / 4.0).clamp(200.0, 340.0);
+            room::show(ui, room_h, room_texture.as_ref(), &room_info);
             ui.add_space(4.0);
         }
         let remaining = ui.available_height();
