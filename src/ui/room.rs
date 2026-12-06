@@ -15,6 +15,8 @@ use crate::game::QslCard;
 pub const QSL_SLOTS: usize = 15;
 
 pub struct RoomInfo {
+    pub date: String,
+    pub day: u8,
     pub page_cards: Vec<QslCard>,
     pub qsl_total: usize,
     pub qsl_page: usize,
@@ -92,7 +94,7 @@ pub fn show(
         draw_fallback_room(&painter, rect, w, h, info, night);
     }
 
-    draw_clock(&painter, rect, w, h, now, night);
+    draw_clock(&painter, rect, w, h, now, &info.date, night);
     draw_task_frame(ui, &painter, rect, w, h, info, &mut action);
     draw_qsl_wall(ui, &painter, rect, w, h, info, night, &mut action);
     draw_desk_hotspots(ui, &painter, rect, w, h, info, &mut action);
@@ -208,6 +210,17 @@ fn draw_qsl_wall(
             Stroke::new(0.8, Color32::from_rgb(72, 60, 48)),
             egui::StrokeKind::Inside,
         );
+        if let Some(card_data) = data {
+            let accent = match card_data.kind {
+                crate::game::QslType::Broadcast => Color32::from_rgb(142, 70, 55),
+                crate::game::QslType::Qso => Color32::from_rgb(54, 88, 96),
+            };
+            painter.rect_filled(
+                Rect::from_min_size(card.min, vec2(card.width(), 3.0)),
+                0.0,
+                accent,
+            );
+        }
         painter.circle_filled(
             pos2(card.center().x, card.top() + 2.5),
             1.6,
@@ -236,24 +249,34 @@ fn draw_qsl_wall(
             FontId::monospace((card_h * 0.15).max(6.0)),
             ink,
         );
-        let stamp = Rect::from_min_size(
-            pos2(card.right() - card.width() * 0.28, card.top() + 3.0),
-            vec2(card.width() * 0.22, card.height() * 0.22),
+        let stamp_center = pos2(
+            card.right() - card.width() * 0.18,
+            card.top() + card.height() * 0.26,
         );
-        if data.is_some() {
-            let stamp_color = match index % 4 {
-                0 => Color32::from_rgb(140, 70, 55),
-                1 => Color32::from_rgb(62, 92, 100),
-                2 => Color32::from_rgb(120, 100, 52),
-                _ => Color32::from_rgb(88, 72, 92),
+        let stamp_radius = card.height() * 0.13;
+        if let Some(card_data) = data {
+            let stamp_color = match card_data.kind {
+                crate::game::QslType::Broadcast => Color32::from_rgb(142, 70, 55),
+                crate::game::QslType::Qso => Color32::from_rgb(54, 88, 96),
             };
-            painter.rect_filled(stamp, 0.5, stamp_color);
+            painter.circle_stroke(stamp_center, stamp_radius, Stroke::new(1.2, stamp_color));
+            painter.circle_stroke(
+                stamp_center,
+                stamp_radius - 2.0,
+                Stroke::new(0.5, stamp_color),
+            );
+            painter.text(
+                stamp_center,
+                egui::Align2::CENTER_CENTER,
+                "QSL",
+                FontId::monospace((card_h * 0.10).max(5.0)),
+                stamp_color,
+            );
         } else {
-            painter.rect_stroke(
-                stamp,
-                0.0,
-                Stroke::new(0.6, Color32::from_rgba_unmultiplied(90, 76, 60, 90)),
-                egui::StrokeKind::Inside,
+            painter.circle_stroke(
+                stamp_center,
+                stamp_radius,
+                Stroke::new(0.5, Color32::from_rgba_unmultiplied(90, 76, 60, 80)),
             );
         }
         for line in 0..2 {
@@ -272,31 +295,42 @@ fn draw_qsl_wall(
         }
 
         if let Some(card_data) = data {
-            let name: String = card_data.station.chars().take(6).collect();
+            let name: String = card_data.station.chars().take(5).collect();
             painter.text(
-                pos2(card.left() + 3.0, card.top() + card.height() * 0.30),
+                pos2(card.left() + 3.0, card.top() + card.height() * 0.20),
                 egui::Align2::LEFT_TOP,
                 name,
-                FontId::monospace((card_h * 0.13).max(5.5)),
+                FontId::monospace((card_h * 0.125).max(5.0)),
                 Color32::from_rgb(55, 46, 38),
             );
             painter.text(
-                pos2(card.left() + 3.0, card.bottom() - card.height() * 0.20),
-                egui::Align2::LEFT_BOTTOM,
+                pos2(card.left() + 3.0, card.top() + card.height() * 0.52),
+                egui::Align2::LEFT_TOP,
                 format!(
-                    "{:.0} {}",
+                    "{:.1} {}",
                     card_data.freq_hz as f32 / 1000.0,
                     card_data.mode.label()
                 ),
-                FontId::monospace((card_h * 0.10).max(5.0)),
+                FontId::monospace((card_h * 0.09).max(4.5)),
                 Color32::from_rgb(70, 58, 46),
             );
             painter.text(
-                pos2(card.right() - 3.0, card.top() + card.height() * 0.30),
-                egui::Align2::RIGHT_TOP,
-                card_data.utc.split_whitespace().next().unwrap_or("--:--"),
-                FontId::monospace((card_h * 0.095).max(5.0)),
-                Color32::from_rgb(85, 70, 55),
+                pos2(card.left() + 3.0, card.bottom() - card.height() * 0.16),
+                egui::Align2::LEFT_BOTTOM,
+                format!("{}  #{}", card_data.date, card_data.id),
+                FontId::monospace((card_h * 0.075).max(4.0)),
+                Color32::from_rgb(88, 72, 55),
+            );
+            let kind = match card_data.kind {
+                crate::game::QslType::Broadcast => "BC",
+                crate::game::QslType::Qso => "QSO",
+            };
+            painter.text(
+                pos2(card.right() - 3.0, card.bottom() - card.height() * 0.16),
+                egui::Align2::RIGHT_BOTTOM,
+                kind,
+                FontId::monospace((card_h * 0.085).max(4.5)),
+                Color32::from_rgb(70, 58, 46),
             );
         } else {
             painter.text(
@@ -322,11 +356,12 @@ fn draw_qsl_wall(
                 action.qsl_card = Some(card_data.clone());
             }
             response.on_hover_text(format!(
-                "{} · {:.1} kHz · {} · {}",
+                "{} · {:.1} kHz · {} · {} · {}",
                 card_data.station,
                 card_data.freq_hz as f32 / 1000.0,
                 card_data.mode.label(),
-                card_data.kind.label()
+                card_data.kind.label(),
+                card_data.date
             ));
         } else {
             response.on_hover_text("空 QSL 卡 · 识别并申请后填入");
@@ -338,7 +373,8 @@ fn draw_qsl_wall(
         pos2(x0, label_y),
         egui::Align2::LEFT_TOP,
         format!(
-            "QSL 墙 · 第 {}/{} 页 · 已到货 {}{}",
+            "世界第 {}/31 天 · QSL 墙 · 第 {}/{} 页 · 已到货 {}{}",
+            info.day,
             info.qsl_page + 1,
             info.qsl_pages.max(1),
             info.qsl_total,
@@ -492,6 +528,7 @@ fn draw_clock(
     w: f32,
     h: f32,
     now: OffsetDateTime,
+    date: &str,
     night: bool,
 ) {
     let center = pos2(rect.left() + w * 0.46, rect.top() + h * 0.24);
@@ -529,6 +566,13 @@ fn draw_clock(
         format!("{:02}:{:02} UTC", now.hour(), now.minute()),
         FontId::monospace(9.0),
         Color32::from_rgb(155, 145, 130),
+    );
+    painter.text(
+        pos2(center.x, center.y + radius + 14.0),
+        egui::Align2::CENTER_TOP,
+        date,
+        FontId::monospace(8.0),
+        Color32::from_rgb(145, 135, 120),
     );
 }
 

@@ -200,6 +200,7 @@ pub struct RadioState {
     volume: AtomicU32,
     debug_tone: AtomicBool,
     time_scale: AtomicU32,
+    world_day: AtomicU8,
     paused: AtomicBool,
 }
 
@@ -215,6 +216,7 @@ impl Default for RadioState {
             volume: AtomicU32::new(600),
             debug_tone: AtomicBool::new(false),
             time_scale: AtomicU32::new(1),
+            world_day: AtomicU8::new(1),
             paused: AtomicBool::new(false),
         }
     }
@@ -325,6 +327,14 @@ impl RadioState {
 
     pub fn time_scale(&self) -> u32 {
         self.time_scale.load(Ordering::Relaxed)
+    }
+
+    pub fn world_day(&self) -> u8 {
+        self.world_day.load(Ordering::Relaxed).clamp(1, 31)
+    }
+
+    pub fn set_world_day(&self, day: u8) {
+        self.world_day.store(day.clamp(1, 31), Ordering::Relaxed);
     }
 
     pub fn paused(&self) -> bool {

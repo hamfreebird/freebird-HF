@@ -132,6 +132,7 @@ fn run(
         while due > 0 {
             let started = Instant::now();
             let settings = state.settings();
+            world.set_day(state.world_day());
 
             let noise_scale = world.noise_amplitude(settings.freq_hz);
             for sample in iq.iter_mut() {

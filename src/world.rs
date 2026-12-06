@@ -4,7 +4,7 @@
 //! 24-hour cycle. Frequencies and propagation are physically plausible, but
 //! every station, region, call sign and programme is invented.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::f32::consts::TAU;
 use std::fs;
 use std::sync::Arc;
@@ -14,6 +14,7 @@ use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use time::OffsetDateTime;
 
+use crate::calendar;
 use crate::content::ContentLibrary;
 use crate::radio::{BANDS, IQ_SAMPLE_RATE, Mode};
 use crate::station::StationView;
@@ -42,12 +43,16 @@ const NOISE_PROFILE: &[(f32, f32)] = &[
 
 #[derive(Clone, Debug, Default)]
 pub struct WorldStatus {
+    pub date: String,
+    pub day: u8,
     pub sfi: f32,
     pub kp: f32,
     pub active_count: usize,
     pub utc_hhmm: u16,
     pub noise_dbfs: f32,
     pub receiver: String,
+    pub band_counts: Vec<(String, usize)>,
+    pub todays_authored: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -196,6 +201,10 @@ struct WorldStation {
     schedule: Schedule,
     program_kind: ProgramKind,
     jammed: bool,
+    day: Option<u8>,
+    qso_seed: u64,
+    qso_duration: u16,
+    program_title: String,
     program: WorldProgram,
     phase: f32,
     jam_phase: f32,
@@ -223,6 +232,9 @@ impl WorldStation {
         power_kw: f32,
         schedule: Schedule,
         program_kind: ProgramKind,
+        day: Option<u8>,
+        qso_seed: u64,
+        qso_duration: u16,
         seed: u32,
         content: &ContentLibrary,
         cache: &mut ProgramCache,
@@ -233,7 +245,7 @@ impl WorldStation {
         let fade_phase = (seed as f32 * 0.137) % TAU;
         let fade_rate = 0.03 + (seed % 7) as f32 * 0.009;
         let fade_depth = 0.18 + (seed % 5) as f32 * 0.055;
-        Self {
+        let mut station = Self {
             name,
             country,
             city,
@@ -246,6 +258,10 @@ impl WorldStation {
             schedule,
             program_kind,
             jammed,
+            day,
+            qso_seed,
+            qso_duration,
+            program_title: String::new(),
             program: WorldProgram::new(program_kind, seed, content, cache),
             phase,
             jam_phase: phase * 1.7,
@@ -257,11 +273,38 @@ impl WorldStation {
             base_snr: 0.0,
             level: 0.0,
             depth: 0.72 + (seed % 4) as f32 * 0.03,
-        }
+        };
+        station.program_title = station.program.title.clone();
+        station
     }
 
-    fn on_air(&self, minute: u16) -> bool {
+    #[cfg(test)]
+    fn date_label_for(&self, day: u8) -> String {
+        calendar::date_label(self.day.unwrap_or(day))
+    }
+
+    fn on_air(&self, day: u8, minute: u16) -> bool {
+        if self.day.is_some_and(|only| only != day) {
+            return false;
+        }
         self.schedule.active(minute)
+    }
+
+    fn apply_day(&mut self, day: u8) {
+        if self.qso_seed == 0 || self.qso_duration == 0 {
+            return;
+        }
+        let mut hash = self.qso_seed ^ (day as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+        hash ^= hash >> 30;
+        hash = hash.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        hash ^= hash >> 27;
+        hash = hash.wrapping_mul(0x94D0_49BB_1331_11EB);
+        hash ^= hash >> 31;
+        let start = (hash % 1_440) as u16;
+        self.schedule = Schedule {
+            start_min: start,
+            end_min: (start + self.qso_duration) % 1_440,
+        };
     }
 
     fn update(&mut self, minute: u16, sfi: f32) {
@@ -288,8 +331,8 @@ impl WorldStation {
         fade.clamp(0.22, 2.0)
     }
 
-    fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
-        if !self.on_air(utc_minutes_now()) {
+    fn render(&mut self, vfo_hz: u64, day: u8, minute: u16, out: &mut [Complex32]) {
+        if !self.on_air(day, minute) {
             return;
         }
         let offset = self.frequency_hz as f32 - vfo_hz as f32;
@@ -321,17 +364,18 @@ impl WorldStation {
         }
     }
 
-    fn view(&self, vfo_hz: u64, bandwidth_hz: f32, minute: u16) -> Option<StationView> {
-        if !self.on_air(minute) {
+    fn view(&self, vfo_hz: u64, bandwidth_hz: f32, day: u8, minute: u16) -> Option<StationView> {
+        if !self.on_air(day, minute) {
             return None;
         }
         let offset = self.frequency_hz as f32 - vfo_hz as f32;
         let snr = self.base_snr + 20.0 * self.fade_gain().log10();
         Some(StationView {
             name: self.name.clone(),
+            date: calendar::date_label(self.day.unwrap_or(day)),
             freq_hz: self.frequency_hz,
             mode: self.mode,
-            program: self.program.title.clone(),
+            program: self.program_title.clone(),
             offset_hz: offset,
             active: offset.abs() <= bandwidth_hz * 0.5,
             local_audio: self.program.used_local,
@@ -353,25 +397,46 @@ pub struct World {
     stations: Vec<WorldStation>,
     sfi: f32,
     kp: f32,
+    day: u8,
 }
 
 impl World {
     pub fn new() -> Self {
         let content = ContentLibrary::new();
-        let stations = generate_world(&content);
+        let mut stations = generate_world(&content);
+        for station in &mut stations {
+            station.apply_day(1);
+        }
         let now = OffsetDateTime::now_utc();
         let sfi = solar_flux(now);
         let kp = 1.0 + 2.0 * ((now.ordinal() as f32 * 0.37).sin().abs());
-        Self { stations, sfi, kp }
+        Self {
+            stations,
+            sfi,
+            kp,
+            day: 1,
+        }
+    }
+
+    pub fn set_day(&mut self, day: u8) {
+        let day = day.clamp(1, calendar::DAYS);
+        if day == self.day {
+            return;
+        }
+        self.day = day;
+        for station in &mut self.stations {
+            station.apply_day(day);
+        }
     }
 
     pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
         let minute = utc_minutes_now();
         let sfi = self.sfi;
+        let day = self.day;
         for station in &mut self.stations {
-            if station.on_air(minute) {
+            if station.on_air(day, minute) {
                 station.update(minute, sfi);
-                station.render(vfo_hz, out);
+                station.render(vfo_hz, day, minute, out);
             }
         }
     }
@@ -380,19 +445,56 @@ impl World {
         let minute = utc_minutes_now();
         self.stations
             .iter()
-            .filter_map(|station| station.view(vfo_hz, bandwidth_hz, minute))
+            .filter_map(|station| station.view(vfo_hz, bandwidth_hz, self.day, minute))
             .collect()
     }
 
     pub fn status(&self, vfo_hz: u64) -> WorldStatus {
         let minute = utc_minutes_now();
         WorldStatus {
+            date: calendar::date_label(self.day),
+            day: self.day,
             sfi: self.sfi,
             kp: self.kp,
-            active_count: self.stations.iter().filter(|s| s.on_air(minute)).count(),
+            active_count: self
+                .stations
+                .iter()
+                .filter(|station| station.on_air(self.day, minute))
+                .count(),
             utc_hhmm: minute,
             noise_dbfs: noise_dbfs(vfo_hz as f32),
             receiver: "雾湾".into(),
+            band_counts: BANDS
+                .iter()
+                .map(|band| {
+                    let count = self
+                        .stations
+                        .iter()
+                        .filter(|station| {
+                            station.frequency_hz >= band.start_hz
+                                && station.frequency_hz < band.end_hz
+                        })
+                        .count();
+                    (band.name.to_string(), count)
+                })
+                .collect(),
+            todays_authored: self
+                .stations
+                .iter()
+                .filter(|station| station.day == Some(self.day))
+                .map(|station| {
+                    format!(
+                        "{:02}:{:02}–{:02}:{:02}  {:>6.1} kHz  {}  {}",
+                        station.schedule.start_min / 60,
+                        station.schedule.start_min % 60,
+                        station.schedule.end_min / 60,
+                        station.schedule.end_min % 60,
+                        station.frequency_hz as f32 / 1000.0,
+                        station.name,
+                        station.program_title
+                    )
+                })
+                .collect(),
         }
     }
 
@@ -579,6 +681,9 @@ fn generate_world(content: &ContentLibrary) -> Vec<WorldStation> {
                 power_kw,
                 Schedule { start_min, end_min },
                 program_kind,
+                None,
+                if is_qso { seed as u64 } else { 0 },
+                if is_qso { duration } else { 0 },
                 seed,
                 content,
                 &mut cache,
@@ -591,12 +696,9 @@ fn generate_world(content: &ContentLibrary) -> Vec<WorldStation> {
 }
 
 fn load_p3_stations(content: &ContentLibrary, cache: &mut ProgramCache) -> Vec<WorldStation> {
-    let Ok(text) = fs::read_to_string("assets/data/p3_stations.tsv") else {
-        return Vec::new();
-    };
-    let written = written_p3_languages();
-    let mut stations = Vec::new();
-    for (index, line) in text.lines().enumerate() {
+    let station_text = fs::read_to_string("assets/data/p3_stations.tsv").unwrap_or_default();
+    let mut meta: HashMap<String, (String, String, String, f32)> = HashMap::new();
+    for (index, line) in station_text.lines().enumerate() {
         if index == 0 || line.trim().is_empty() {
             continue;
         }
@@ -604,76 +706,69 @@ fn load_p3_stations(content: &ContentLibrary, cache: &mut ProgramCache) -> Vec<W
         if fields.len() < 16 {
             continue;
         }
-        if !written.is_empty() && !written.contains(fields[7]) {
+        let power = fields[6].parse::<f32>().unwrap_or(300.0);
+        meta.insert(
+            fields[0].to_string(),
+            (
+                fields[1].to_string(),
+                fields[3].to_string(),
+                fields[5].to_string(),
+                power,
+            ),
+        );
+    }
+    let schedule_text = fs::read_to_string("assets/data/p3_schedule.tsv").unwrap_or_default();
+    let mut stations = Vec::new();
+    for (index, line) in schedule_text.lines().enumerate() {
+        if index == 0 || line.trim().is_empty() {
             continue;
         }
-        let Ok(freq) = fields[8].parse::<u64>() else {
+        let fields: Vec<&str> = line.split('\t').collect();
+        if fields.len() < 15 || fields[14] != "written" {
+            continue;
+        }
+        let Some(day) = calendar::day_from_iso(fields[0]) else {
             continue;
         };
-        let Ok(power) = fields[6].parse::<f32>() else {
+        let Ok(freq) = fields[9].parse::<u64>() else {
             continue;
         };
-        let Ok(start) = fields[11].parse::<u16>() else {
+        let Ok(start) = fields[6].parse::<u16>() else {
             continue;
         };
-        let Ok(end) = fields[12].parse::<u16>() else {
+        let Ok(end) = fields[7].parse::<u16>() else {
             continue;
         };
-        let language = fields[7];
-        let program = fields[15];
-        stations.push(WorldStation::new(
-            format!("{} · {}", fields[1], program),
-            fields[3].to_string(),
-            fields[5].to_string(),
+        let Some((name, country, city, power)) = meta.get(fields[2]) else {
+            continue;
+        };
+        let mut station = WorldStation::new(
+            name.clone(),
+            country.clone(),
+            city.clone(),
             34.5,
             118.2,
-            language.to_string(),
+            fields[3].to_string(),
             freq * 1_000,
             Mode::Am,
-            power,
+            *power,
             Schedule {
                 start_min: start,
                 end_min: end.max(start + 1),
             },
             ProgramKind::News,
+            Some(day),
+            0,
+            0,
             0x5033_0000 + index as u32,
             content,
             cache,
             false,
-        ));
+        );
+        station.program_title = format!("{} · {}", fields[11], fields[12]);
+        stations.push(station);
     }
     stations
-}
-
-fn written_p3_languages() -> HashSet<&'static str> {
-    let Ok(text) = fs::read_to_string("assets/data/p3_schedule.tsv") else {
-        return HashSet::new();
-    };
-    let mut languages = HashSet::new();
-    for (index, line) in text.lines().enumerate() {
-        if index == 0 {
-            continue;
-        }
-        let fields: Vec<&str> = line.split('\t').collect();
-        if fields.len() > 14 && fields[14] == "written" {
-            match fields[3] {
-                "zh" => {
-                    languages.insert("zh");
-                }
-                "en" => {
-                    languages.insert("en");
-                }
-                "ja" => {
-                    languages.insert("ja");
-                }
-                "ru" => {
-                    languages.insert("ru");
-                }
-                _ => {}
-            }
-        }
-    }
-    languages
 }
 
 fn noise_dbfs(freq_hz: f32) -> f32 {
@@ -794,6 +889,52 @@ mod tests {
     }
 
     #[test]
+    fn p3_authored_events_cover_all_31_days() {
+        let world = World::new();
+        let days: std::collections::BTreeSet<u8> = world
+            .stations
+            .iter()
+            .filter_map(|station| station.day)
+            .collect();
+        assert_eq!(days.len(), 31);
+        assert_eq!(
+            world
+                .stations
+                .iter()
+                .filter(|station| station.day.is_some())
+                .count(),
+            124
+        );
+    }
+
+    #[test]
+    fn authored_program_is_date_scoped() {
+        let world = World::new();
+        let station = world
+            .stations
+            .iter()
+            .find(|station| station.day == Some(1))
+            .expect("day 1 authored event");
+        assert!(station.on_air(1, 720));
+        assert!(!station.on_air(2, 720));
+        assert!(station.date_label_for(1) == "2026-03-01");
+    }
+
+    #[test]
+    fn qso_schedule_reshuffles_by_day() {
+        let mut world = World::new();
+        let index = world
+            .stations
+            .iter()
+            .position(|station| station.qso_seed != 0)
+            .expect("qso");
+        let before = world.stations[index].schedule.start_min;
+        world.set_day(2);
+        let after = world.stations[index].schedule.start_min;
+        assert_ne!(before, after);
+    }
+
+    #[test]
     fn world_is_fictional() {
         let world = World::new();
         assert_eq!(world.status(7_200_000).receiver, "雾湾");
@@ -830,7 +971,7 @@ mod tests {
         let freq = world
             .stations
             .iter()
-            .find(|station| station.on_air(minute))
+            .find(|station| station.on_air(1, minute))
             .map(|station| station.frequency_hz)
             .expect("at least one active event per day");
         let mut iq = vec![Complex32::ZERO; 480];

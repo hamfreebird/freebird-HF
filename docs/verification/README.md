@@ -28,7 +28,10 @@
 | `m65_qsl.png` | M6.5 嵌入 QSL 申请页：类型标签、日志选择、在途列表 |
 | `m65_world.png` | M6.5 程序化世界：3600 事件、每波段 240/日 |
 | `m65_qsl_wall.png` | M6.5 QSL 墙：到货卡、棕色任务框、页码 |
-| `m65_qsl_detail.png` | M6.5 QSL 详情页（嵌入） |
+| `m65_qsl_detail.png` | M6.5 QSL 详情：纸质卡面、日期/UTC/节目/SNR/卡号/印章 |
+| `m65_qsl_application.png` | M6.5 QSL 申请页：日志列表 + 申请表正面预览 + SINPO/RST/路由字段 |
+| `m65_world_date.png` | M6.5 世界页：31 天日期、今日 P3 authored、每波段 24h 计数 |
+| `m65_date_wall.png` | M6.5 日期维度 QSL 墙：卡面日期、卡号、BC/QSO 色条与邮戳 |
 | `m65_cat.png` | M6.5 猫点击（CC0 音效通道） |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |

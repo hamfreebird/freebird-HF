@@ -315,13 +315,16 @@ fn world(ctx: &egui::Context, state: &mut UiState, snap: &Snapshot) {
     page_frame(
         ctx,
         "短波世界",
-        "24h 日程与信号",
+        "31 天日程 · 今日 authored 节目 · 每波段 24h 事件",
         "返回",
         |state| state.screen = Screen::Playing,
         state,
         |ui, _state| {
             let world = &snap.world;
             ui.horizontal(|ui| {
+                ui.heading(RichText::new(&world.date).size(22.0).color(AMBER));
+                ui.monospace(format!("第 {}/31 天", world.day));
+                ui.separator();
                 ui.monospace(format!(
                     "UTC {:02}:{:02}",
                     world.utc_hhmm / 60,
@@ -335,13 +338,41 @@ fn world(ctx: &egui::Context, state: &mut UiState, snap: &Snapshot) {
             });
             ui.label(
                 RichText::new(format!(
-                    "接收地 {} · 底噪 {:.1} dBFS/Hz",
+                    "接收地 {} · 底噪 {:.1} dBFS/Hz · 日期随 UTC 午夜推进，暂停冻结",
                     world.receiver, world.noise_dbfs
                 ))
                 .size(10.0)
                 .color(DIM),
             );
             ui.separator();
+            ui.heading("今日 authored 节目（P3 · written）");
+            if world.todays_authored.is_empty() {
+                ui.label(
+                    RichText::new("今天没有已写的 authored 节目；填充台照常播出。").color(DIM),
+                );
+            } else {
+                for line in &world.todays_authored {
+                    ui.monospace(RichText::new(line).color(AMBER));
+                }
+            }
+            ui.separator();
+            ui.heading("每波段 24h 事件");
+            ui.horizontal_wrapped(|ui| {
+                for (band, count) in &world.band_counts {
+                    let color = if *count >= 240 { GREEN } else { AMBER };
+                    ui.monospace(format!("{band} {count}"));
+                    ui.label(RichText::new("·").color(color));
+                }
+            });
+            ui.label(
+                RichText::new(
+                    "目标：每波段 24h ≥ 240 个全架空台/通联；P3 authored 只加载 written。",
+                )
+                .size(9.0)
+                .color(DIM),
+            );
+            ui.separator();
+            ui.heading("当前活跃信号（按 SNR）");
             let mut stations = snap.stations.clone();
             stations.retain(|station| station.on_air);
             stations.sort_by(|a, b| {
@@ -349,7 +380,7 @@ fn world(ctx: &egui::Context, state: &mut UiState, snap: &Snapshot) {
                     .partial_cmp(&a.snr_db)
                     .unwrap_or(std::cmp::Ordering::Equal)
             });
-            for station in stations {
+            for station in stations.iter().take(16) {
                 ui.horizontal(|ui| {
                     ui.monospace(format!("{:>6.1} kHz", station.freq_hz as f32 / 1000.0));
                     ui.label(RichText::new(&station.name).color(if station.jammed {
@@ -365,21 +396,23 @@ fn world(ctx: &egui::Context, state: &mut UiState, snap: &Snapshot) {
                 });
                 ui.label(
                     RichText::new(format!(
-                        "{} · {} · {}",
-                        station.schedule, station.country, station.program
+                        "{} · {} · {} · {}",
+                        station.date, station.schedule, station.country, station.program
                     ))
                     .size(9.0)
                     .color(DIM),
                 );
             }
-            ui.separator();
-            ui.label(
-                RichText::new(
-                    "世界重制进行中：当前仍为 25 台基线；目标为每波段 24h ≥ 240 个台/通联。",
-                )
-                .size(10.0)
-                .color(AMBER),
-            );
+            if stations.len() > 16 {
+                ui.label(
+                    RichText::new(format!(
+                        "仅显示 SNR 前 16 个；当前活跃 {} 个，完整日程按波段生成。",
+                        stations.len()
+                    ))
+                    .size(9.0)
+                    .color(DIM),
+                );
+            }
         },
     );
 }
@@ -388,7 +421,7 @@ fn qsl_application(ctx: &egui::Context, state: &mut UiState, _radio: &RadioState
     page_frame(
         ctx,
         "QSL 申请",
-        "审核有概率；通过后进入邮路，到货才进墙",
+        "选择日志，填写收听报告；审核有概率，到货才进墙",
         "返回",
         |state| state.screen = Screen::Playing,
         state,
@@ -404,82 +437,161 @@ fn qsl_application(ctx: &egui::Context, state: &mut UiState, _radio: &RadioState
                     }
                 }
                 ui.separator();
-                ui.label(format!(
-                    "已到货 {} · 在途 {}",
-                    state.game.qsl_count(),
-                    state.game.pending_count()
-                ));
+                ui.label(RichText::new(format!("已到货 {}", state.game.qsl_count())).color(GREEN));
+                ui.label(
+                    RichText::new(format!("在途 {}", state.game.pending_count())).color(AMBER),
+                );
             });
             ui.separator();
-            let logs = state.game.eligible_logs(state.qsl_tab);
+            let logs: Vec<crate::game::LogEntry> = state
+                .game
+                .eligible_logs(state.qsl_tab)
+                .into_iter()
+                .cloned()
+                .collect();
             if state.selected_log_id.is_none() {
                 state.selected_log_id = logs.first().map(|entry| entry.id);
             }
-            if logs.is_empty() {
-                ui.label(RichText::new("没有可申请的日志。先识别一个对应类型的信号。").color(DIM));
-            } else {
-                for entry in logs {
-                    let selected = state.selected_log_id == Some(entry.id);
-                    let label = format!(
-                        "{:>6.1} kHz  {}  {}  {}",
-                        entry.freq_hz as f32 / 1000.0,
-                        entry.mode.label(),
-                        entry.kind.label(),
-                        entry.name
-                    );
-                    if ui.selectable_label(selected, label).clicked() {
-                        state.selected_log_id = Some(entry.id);
-                    }
-                    ui.label(
-                        RichText::new(format!(
-                            "{} · {} · SNR {:.0} dB · 日志 #{}",
-                            entry.utc, entry.program, entry.snr_db, entry.id
-                        ))
+            let selected = state
+                .selected_log_id
+                .and_then(|id| state.game.log.iter().find(|entry| entry.id == id).cloned());
+            ui.columns(2, |columns| {
+                columns[0].heading("可申请日志");
+                columns[0].label(
+                    RichText::new("识别后的广播 / 通联 / CW；已发卡或在途的不会重复出现。")
                         .size(9.0)
                         .color(DIM),
+                );
+                if logs.is_empty() {
+                    columns[0].label(
+                        RichText::new("没有可申请的日志。先识别一个对应类型的信号。").color(DIM),
                     );
+                } else {
+                    egui::ScrollArea::vertical()
+                        .id_salt("qsl-log-list")
+                        .max_height(330.0)
+                        .show(&mut columns[0], |ui| {
+                            for entry in &logs {
+                                let selected = state.selected_log_id == Some(entry.id);
+                                let label = format!(
+                                    "{:>6.1} kHz  {}  {}",
+                                    entry.freq_hz as f32 / 1000.0,
+                                    entry.mode.label(),
+                                    entry.name
+                                );
+                                if ui.selectable_label(selected, label).clicked() {
+                                    state.selected_log_id = Some(entry.id);
+                                }
+                                ui.label(
+                                    RichText::new(format!(
+                                        "{} · {} · {} · SNR {:.0} dB · #{}",
+                                        entry.date,
+                                        entry.utc,
+                                        entry.program,
+                                        entry.snr_db,
+                                        entry.id
+                                    ))
+                                    .size(9.0)
+                                    .color(DIM),
+                                );
+                            }
+                        });
                 }
-            }
-            ui.separator();
-            if let Some(log_id) = state.selected_log_id
-                && let Some(entry) = state.game.log.iter().find(|entry| entry.id == log_id)
-            {
-                ui.heading(format!(
-                    "{} · {:.1} kHz",
-                    entry.name,
-                    entry.freq_hz as f32 / 1000.0
-                ));
-                ui.label(format!(
-                    "{} · {} · {} · {}",
-                    entry.utc,
-                    entry.mode.label(),
-                    entry.kind.label(),
-                    entry.program
-                ));
-                let probability = state.game.preview_probability(log_id, state.qsl_tab);
-                if let Some(probability) = probability {
-                    ui.label(
-                        RichText::new(format!("预计审核通过率：{:.0}%", probability))
-                            .size(10.0)
-                            .color(AMBER),
-                    );
+                columns[1].heading("申请表 · 正面预览");
+                if let Some(entry) = selected {
+                    let style = columns[1].style().clone();
+                    egui::Frame::group(&style)
+                        .fill(Color32::from_rgb(222, 211, 187))
+                        .stroke(Stroke::new(1.0, Color32::from_rgb(105, 82, 58)))
+                        .inner_margin(egui::Margin::same(14))
+                        .show(&mut columns[1], |ui| {
+                            ui.label(
+                                RichText::new("FREEBIRD HF · QSL SERVICE")
+                                    .monospace()
+                                    .size(8.0)
+                                    .color(Color32::from_rgb(115, 90, 62)),
+                            );
+                            ui.heading(
+                                RichText::new(&entry.name)
+                                    .size(20.0)
+                                    .color(Color32::from_rgb(52, 42, 32)),
+                            );
+                            ui.label(
+                                RichText::new(format!(
+                                    "{:.1} kHz · {} · {}",
+                                    entry.freq_hz as f32 / 1000.0,
+                                    entry.mode.label(),
+                                    entry.kind.label()
+                                ))
+                                .monospace()
+                                .color(QSL_INK),
+                            );
+                            ui.label(
+                                RichText::new(format!(
+                                    "{} · {} · {}",
+                                    entry.date, entry.utc, entry.program
+                                ))
+                                .color(QSL_INK),
+                            );
+                            ui.add_space(3.0);
+                            egui::Grid::new("qsl-report-fields")
+                                .num_columns(2)
+                                .spacing([14.0, 5.0])
+                                .show(ui, |ui| {
+                                    field_label(ui, "收听报告");
+                                    qsl_value(
+                                        ui,
+                                        if entry.kind == crate::game::SignalKind::Broadcast {
+                                            "SINPO 44444"
+                                        } else {
+                                            "RST 59"
+                                        },
+                                    );
+                                    ui.end_row();
+                                    field_label(ui, "QSL 路由");
+                                    qsl_value(ui, "雾湾邮政 101 信箱");
+                                    ui.end_row();
+                                    field_label(ui, "备注");
+                                    qsl_value(ui, "Please QSL via bureau · 73");
+                                    ui.end_row();
+                                });
+                            ui.separator();
+                            if let Some(probability) =
+                                state.game.preview_probability(entry.id, state.qsl_tab)
+                            {
+                                ui.label(
+                                    RichText::new(format!("预计审核通过率 {:.0}%", probability))
+                                        .size(10.0)
+                                        .color(QSL_INK),
+                                );
+                                ui.add(
+                                    egui::ProgressBar::new(probability / 100.0)
+                                        .desired_width(260.0)
+                                        .fill(Color32::from_rgb(126, 136, 82))
+                                        .show_percentage(),
+                                );
+                            }
+                            ui.add_space(4.0);
+                            if ui.button("提交 QSL 申请").clicked() {
+                                let outcome = state.game.submit_qsl(entry.id, state.qsl_tab);
+                                let delay = outcome
+                                    .delay_secs
+                                    .map(|secs| format!("，约 {:.0} 分钟后到货", secs / 60.0))
+                                    .unwrap_or_default();
+                                state.transient_message = format!(
+                                    "{}（审核概率 {:.0}%）{}",
+                                    outcome.message, outcome.probability, delay
+                                );
+                                if outcome.status == ApplicationStatus::Approved {
+                                    state.selected_log_id = None;
+                                }
+                                state.game.save();
+                            }
+                        });
+                } else {
+                    columns[1].label(RichText::new("先从左侧选择一条日志。").color(DIM));
                 }
-                if ui.button("提交 QSL 申请").clicked() {
-                    let outcome = state.game.submit_qsl(log_id, state.qsl_tab);
-                    let delay = outcome
-                        .delay_secs
-                        .map(|secs| format!("，约 {:.0} 分钟后到货", secs / 60.0))
-                        .unwrap_or_default();
-                    state.transient_message = format!(
-                        "{}（审核概率 {:.0}%）{}",
-                        outcome.message, outcome.probability, delay
-                    );
-                    if outcome.status == ApplicationStatus::Approved {
-                        state.selected_log_id = None;
-                    }
-                    state.game.save();
-                }
-            }
+            });
             if !state.transient_message.is_empty() {
                 ui.separator();
                 ui.label(RichText::new(&state.transient_message).color(AMBER));
@@ -491,17 +603,21 @@ fn qsl_application(ctx: &egui::Context, state: &mut UiState, _radio: &RadioState
             } else {
                 for pending in &state.game.pending_qsl {
                     let remaining = (pending.deliver_at_secs - state.game.game_time_secs).max(0.0);
-                    ui.label(format!(
-                        "{} · {:.1} kHz · {:.0}% · {} 秒后到货",
-                        pending.log.name,
-                        pending.log.freq_hz as f32 / 1000.0,
-                        pending.probability,
-                        remaining.round()
-                    ));
+                    ui.horizontal(|ui| {
+                        ui.monospace(format!("{:>6.1} kHz", pending.log.freq_hz as f32 / 1000.0));
+                        ui.label(&pending.log.name);
+                        ui.label(
+                            RichText::new(format!(
+                                "{} · 通过率 {:.0}% · {:.0} 秒后到货",
+                                pending.log.date, pending.probability, remaining
+                            ))
+                            .color(AMBER),
+                        );
+                    });
                 }
             }
             ui.label(
-                RichText::new("申请失败不扣 XP/QSL；30 秒防抖后可重试。暂停时邮路冻结。")
+                RichText::new("失败不扣 XP/QSL；暂停时邮路冻结。")
                     .size(9.0)
                     .color(DIM),
             );
@@ -517,40 +633,183 @@ fn qsl_detail(ctx: &egui::Context, state: &mut UiState, radio: &RadioState) {
     page_frame(
         ctx,
         "QSL 卡片",
-        "收听确认卡",
+        "收听确认卡 · 正面",
         "返回",
         |state| state.screen = Screen::Playing,
         state,
         |ui, state| {
-            ui.heading(RichText::new(&card.station).size(24.0).color(AMBER));
-            ui.monospace(format!(
-                "{:.1} kHz · {} · {}",
-                card.freq_hz as f32 / 1000.0,
-                card.mode.label(),
-                card.kind.label()
-            ));
-            ui.label(format!("节目：{}", card.program));
-            ui.separator();
-            ui.monospace(format!("UTC       {}", card.utc));
-            ui.monospace(format!("国家/语言 {} / {}", card.country, card.language));
-            ui.monospace(format!("SNR       {:.0} dB", card.snr_db));
-            ui.monospace(format!(
-                "到货      {:.0} 分钟（游戏时间）",
-                card.arrived_at_secs / 60.0
-            ));
-            ui.separator();
-            if ui.button("调谐到这个台").clicked() {
-                radio.set_mode(card.mode);
-                radio.set_bandwidth_hz(card.mode.default_bandwidth());
-                radio.set_freq_hz(card.freq_hz);
-                state.screen = Screen::Playing;
-            }
-            ui.label(
-                RichText::new("QSL 卡只来自审核通过并到货的申请。")
-                    .size(9.0)
-                    .color(DIM),
+            let width = ui.available_width().min(900.0);
+            ui.allocate_ui_with_layout(
+                vec2(width, 0.0),
+                egui::Layout::top_down(egui::Align::Center),
+                |ui| {
+                    let style = ui.style().clone();
+                    egui::Frame::group(&style)
+                        .fill(Color32::from_rgb(226, 216, 193))
+                        .stroke(Stroke::new(1.5, Color32::from_rgb(98, 76, 52)))
+                        .inner_margin(egui::Margin::same(22))
+                        .show(ui, |ui| {
+                            ui.set_width((width - 44.0).max(300.0));
+                            ui.horizontal(|ui| {
+                                ui.vertical(|ui| {
+                                    ui.label(
+                                        RichText::new("FREEBIRD HF · SHORTWAVE")
+                                            .monospace()
+                                            .size(10.0)
+                                            .color(Color32::from_rgb(105, 82, 58)),
+                                    );
+                                    ui.add_space(3.0);
+                                    ui.heading(
+                                        RichText::new(&card.station)
+                                            .size(30.0)
+                                            .color(Color32::from_rgb(48, 38, 30)),
+                                    );
+                                    ui.label(
+                                        RichText::new(format!(
+                                            "{:.1} kHz  ·  {}  ·  {}",
+                                            card.freq_hz as f32 / 1000.0,
+                                            card.mode.label(),
+                                            card.kind.label()
+                                        ))
+                                        .monospace()
+                                        .color(QSL_INK),
+                                    );
+                                });
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::TOP),
+                                    |ui| {
+                                        let stamp = match card.kind {
+                                            QslType::Broadcast => Color32::from_rgb(150, 70, 56),
+                                            QslType::Qso => Color32::from_rgb(55, 92, 102),
+                                        };
+                                        ui.allocate_ui_with_layout(
+                                            vec2(112.0, 92.0),
+                                            egui::Layout::top_down(egui::Align::Center),
+                                            |ui| {
+                                                egui::Frame::group(&style)
+                                                    .fill(stamp)
+                                                    .stroke(Stroke::new(
+                                                        2.0,
+                                                        Color32::from_rgb(245, 228, 190),
+                                                    ))
+                                                    .inner_margin(egui::Margin::same(9))
+                                                    .show(ui, |ui| {
+                                                        ui.set_width(86.0);
+                                                        ui.vertical_centered(|ui| {
+                                                            ui.label(
+                                                                RichText::new("QSL")
+                                                                    .monospace()
+                                                                    .size(20.0)
+                                                                    .color(Color32::WHITE),
+                                                            );
+                                                            ui.label(
+                                                                RichText::new(match card.kind {
+                                                                    QslType::Broadcast => "BC",
+                                                                    QslType::Qso => "QSO",
+                                                                })
+                                                                .monospace()
+                                                                .size(10.0)
+                                                                .color(Color32::WHITE),
+                                                            );
+                                                            ui.label(
+                                                                RichText::new(&card.date)
+                                                                    .monospace()
+                                                                    .size(7.0)
+                                                                    .color(Color32::WHITE),
+                                                            );
+                                                        });
+                                                    });
+                                            },
+                                        );
+                                    },
+                                );
+                            });
+                            ui.add_space(10.0);
+                            ui.separator();
+                            ui.add_space(6.0);
+                            egui::Grid::new("qsl-detail-grid")
+                                .num_columns(4)
+                                .spacing([18.0, 8.0])
+                                .show(ui, |ui| {
+                                    field_label(ui, "日期");
+                                    qsl_value(ui, &card.date);
+                                    field_label(ui, "UTC");
+                                    qsl_value(ui, &card.utc);
+                                    ui.end_row();
+                                    field_label(ui, "节目");
+                                    qsl_value(ui, &card.program);
+                                    field_label(ui, "语言");
+                                    qsl_value(ui, &card.language);
+                                    ui.end_row();
+                                    field_label(ui, "台站/地区");
+                                    qsl_value(ui, format!("{} / {}", card.country, card.station));
+                                    field_label(ui, "SNR");
+                                    qsl_value(ui, format!("{:.0} dB", card.snr_db));
+                                    ui.end_row();
+                                    field_label(ui, "卡号");
+                                    qsl_value(ui, format!("#{:04}", card.id));
+                                    field_label(ui, "到货");
+                                    qsl_value(
+                                        ui,
+                                        format!(
+                                            "{:.0} 分钟（游戏时间）",
+                                            card.arrived_at_secs / 60.0
+                                        ),
+                                    );
+                                    ui.end_row();
+                                });
+                            ui.add_space(10.0);
+                            ui.separator();
+                            ui.horizontal(|ui| {
+                                if ui.button("调谐到这个台").clicked() {
+                                    radio.set_mode(card.mode);
+                                    radio.set_bandwidth_hz(card.mode.default_bandwidth());
+                                    radio.set_freq_hz(card.freq_hz);
+                                    state.screen = Screen::Playing;
+                                }
+                                if ui.button("返回 QSL 墙").clicked() {
+                                    state.screen = Screen::Playing;
+                                }
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        ui.label(
+                                            RichText::new("73 de Freebird HF")
+                                                .monospace()
+                                                .size(9.0)
+                                                .color(Color32::from_rgb(105, 82, 58)),
+                                        );
+                                    },
+                                );
+                            });
+                            ui.label(
+                                RichText::new("此卡只来自审核通过并已到货的申请。")
+                                    .size(9.0)
+                                    .color(QSL_INK),
+                            );
+                        });
+                },
             );
         },
+    );
+}
+
+const QSL_INK: Color32 = Color32::from_rgb(54, 43, 33);
+
+fn qsl_value(ui: &mut egui::Ui, text: impl Into<String>) {
+    ui.label(
+        RichText::new(text.into())
+            .monospace()
+            .size(11.0)
+            .color(QSL_INK),
+    );
+}
+
+fn field_label(ui: &mut egui::Ui, text: &str) {
+    ui.label(
+        RichText::new(text)
+            .size(9.0)
+            .color(Color32::from_rgb(120, 96, 68)),
     );
 }
 
@@ -789,11 +1048,12 @@ fn slot_summary(path: &Path) -> String {
     let mut game = Game::new();
     match game.load_from(path) {
         Ok(()) => format!(
-            "QSL {} · 在途 {} · 日志 {} · {:.0} 分钟",
+            "{} · 第 {}/31 天 · QSL {} · 在途 {} · 日志 {}",
+            game.date_label(),
+            game.world_day(),
             game.qsl_count(),
             game.pending_count(),
-            game.log.len(),
-            game.game_time_secs / 60.0
+            game.log.len()
         ),
         Err(_) => format!(
             "损坏/旧格式（{} B）",

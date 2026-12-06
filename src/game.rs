@@ -13,6 +13,7 @@ use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use time::OffsetDateTime;
 
+use crate::calendar;
 use crate::dsp::Snapshot;
 use crate::radio::Mode;
 use crate::station::StationView;
@@ -166,6 +167,7 @@ impl QslType {
 #[derive(Clone, Debug)]
 pub struct LogEntry {
     pub id: u64,
+    pub date: String,
     pub utc: String,
     pub freq_hz: u64,
     pub mode: Mode,
@@ -183,6 +185,7 @@ pub struct QslCard {
     pub id: u64,
     pub log_id: u64,
     pub kind: QslType,
+    pub date: String,
     pub utc: String,
     pub arrived_at_secs: f64,
     pub freq_hz: u64,
@@ -265,6 +268,7 @@ pub struct Game {
     pub audio_enabled: bool,
     pub last_message: String,
     pub game_time_secs: f64,
+    pub start_minute: u16,
     pub seed: u64,
     next_log_id: u64,
     next_qsl_id: u64,
@@ -273,7 +277,9 @@ pub struct Game {
 
 impl Game {
     pub fn new() -> Self {
-        let seed = OffsetDateTime::now_utc().unix_timestamp_nanos() as u64;
+        let now = OffsetDateTime::now_utc();
+        let seed = now.unix_timestamp_nanos() as u64;
+        let start_minute = now.hour() as u16 * 60 + now.minute() as u16;
         Self {
             xp: 0,
             level: 1,
@@ -290,11 +296,35 @@ impl Game {
             audio_enabled: true,
             last_message: "调到 40m 或 41m，按 I 识别第一个信号。".into(),
             game_time_secs: 0.0,
+            start_minute,
             seed: seed.max(1),
             next_log_id: 1,
             next_qsl_id: 1,
             save_path: PathBuf::new(),
         }
+    }
+
+    pub fn world_day(&self) -> u8 {
+        let total_minutes = self.start_minute as f64 + self.game_time_secs / 60.0;
+        ((total_minutes / 1_440.0).floor() as u8)
+            .saturating_add(1)
+            .clamp(1, calendar::DAYS)
+    }
+
+    pub fn date_label(&self) -> String {
+        calendar::date_label(self.world_day())
+    }
+
+    pub fn month_finished(&self) -> bool {
+        self.start_minute as f64 + self.game_time_secs / 60.0 >= calendar::DAYS as f64 * 1_440.0
+    }
+
+    pub fn advance_day(&mut self) {
+        let next = (self.world_day() + 1).min(calendar::DAYS);
+        let target_minutes = (next as f64 - 1.0) * 1_440.0;
+        self.game_time_secs = ((target_minutes - self.start_minute as f64).max(0.0)) * 60.0;
+        self.last_message = format!("调试：世界日期跳到 {}", self.date_label());
+        self.save();
     }
 
     pub fn attach_save_path(&mut self, path: PathBuf) {
@@ -454,6 +484,11 @@ impl Game {
         self.next_log_id += 1;
         self.log.push(LogEntry {
             id,
+            date: if station.date.is_empty() {
+                self.date_label()
+            } else {
+                station.date.clone()
+            },
             utc: utc_stamp(),
             freq_hz: station.freq_hz,
             mode: station.mode,
@@ -624,6 +659,7 @@ impl Game {
         if dt_secs <= 0.0 || !dt_secs.is_finite() {
             return Vec::new();
         }
+        let previous_day = self.world_day();
         self.game_time_secs += dt_secs as f64;
         let mut arrived = Vec::new();
         let mut index = 0;
@@ -634,6 +670,7 @@ impl Game {
                     id: pending.id,
                     log_id: pending.log_id,
                     kind: pending.kind,
+                    date: pending.log.date.clone(),
                     utc: pending.log.utc.clone(),
                     arrived_at_secs: self.game_time_secs,
                     freq_hz: pending.log.freq_hz,
@@ -669,6 +706,10 @@ impl Game {
             }
             self.save();
         }
+        if self.world_day() != previous_day && arrived.is_empty() {
+            self.last_message = format!("世界日期：{}", self.date_label());
+            self.save();
+        }
         arrived
     }
 
@@ -702,9 +743,10 @@ impl Game {
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }
-        let mut out = String::from("FREEBIRD_GAME\t2\n");
+        let mut out = String::from("FREEBIRD_GAME\t3\n");
         out.push_str(&format!("seed\t{}\n", self.seed));
         out.push_str(&format!("game_time\t{:.1}\n", self.game_time_secs));
+        out.push_str(&format!("start_minute\t{}\n", self.start_minute));
         out.push_str(&format!("xp\t{}\n", self.xp));
         out.push_str(&format!("level\t{}\n", self.level));
         out.push_str(&format!("streak\t{}\n", self.streak));
@@ -735,7 +777,7 @@ impl Game {
         }
         for entry in &self.log {
             out.push_str(&format!(
-                "log\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\t{}\n",
+                "log\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\t{}\t{}\n",
                 entry.id,
                 entry.freq_hz,
                 escape(&entry.utc),
@@ -747,6 +789,7 @@ impl Game {
                 escape(&entry.country),
                 escape(&entry.language),
                 u8::from(entry.qsl_card),
+                escape(&entry.date),
             ));
         }
         for card in &self.qsl_cards {
@@ -754,7 +797,7 @@ impl Game {
         }
         for pending in &self.pending_qsl {
             out.push_str(&format!(
-                "pending\t{}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\n",
+                "pending\t{}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\t{}\t{}\t{}\n",
                 pending.id,
                 pending.kind.key(),
                 pending.log_id,
@@ -771,6 +814,7 @@ impl Game {
                 pending.log.snr_db,
                 escape(&pending.log.country),
                 escape(&pending.log.language),
+                escape(&pending.log.date),
             ));
         }
         fs::write(path, out)
@@ -782,13 +826,22 @@ impl Game {
         let header = lines
             .next()
             .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "empty save"))?;
-        if header != "FREEBIRD_GAME\t2" && header != "FREEBIRD_GAME\t1" {
+        if header != "FREEBIRD_GAME\t3"
+            && header != "FREEBIRD_GAME\t2"
+            && header != "FREEBIRD_GAME\t1"
+        {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
                 "unknown save version",
             ));
         }
-        let version = if header.ends_with("\t2") { 2 } else { 1 };
+        let version = if header.ends_with("\t3") {
+            3
+        } else if header.ends_with("\t2") {
+            2
+        } else {
+            1
+        };
         let mut log = Vec::new();
         let mut identified = HashSet::new();
         let mut cards = Vec::new();
@@ -799,6 +852,9 @@ impl Game {
                 ["seed", value] => self.seed = value.parse().unwrap_or(self.seed),
                 ["game_time", value] => {
                     self.game_time_secs = value.parse().unwrap_or(self.game_time_secs)
+                }
+                ["start_minute", value] => {
+                    self.start_minute = value.parse().unwrap_or(self.start_minute)
                 }
                 ["xp", value] => self.xp = value.parse().unwrap_or(self.xp),
                 ["level", value] => self.level = value.parse().unwrap_or(self.level),
@@ -839,10 +895,43 @@ impl Game {
                     country,
                     language,
                     qsl,
+                    date,
                 ] => {
                     if let Ok(freq_hz) = freq.parse::<u64>() {
                         log.push(LogEntry {
                             id: id.parse().unwrap_or(0),
+                            date: unescape(date),
+                            utc: unescape(utc),
+                            freq_hz,
+                            mode: parse_mode(mode),
+                            kind: SignalKind::parse(kind),
+                            name: unescape(name),
+                            program: unescape(program),
+                            snr_db: snr.parse().unwrap_or(0.0),
+                            country: unescape(country),
+                            language: unescape(language),
+                            qsl_card: *qsl == "1",
+                        });
+                    }
+                }
+                [
+                    "log",
+                    id,
+                    freq,
+                    utc,
+                    mode,
+                    kind,
+                    name,
+                    program,
+                    snr,
+                    country,
+                    language,
+                    qsl,
+                ] => {
+                    if let Ok(freq_hz) = freq.parse::<u64>() {
+                        log.push(LogEntry {
+                            id: id.parse().unwrap_or(0),
+                            date: calendar::date_label(1),
                             utc: unescape(utc),
                             freq_hz,
                             mode: parse_mode(mode),
@@ -874,6 +963,7 @@ impl Game {
                         self.next_log_id += 1;
                         log.push(LogEntry {
                             id,
+                            date: calendar::date_label(1),
                             utc: unescape(utc),
                             freq_hz,
                             mode: parse_mode(mode),
@@ -900,6 +990,8 @@ impl Game {
                     country,
                     language,
                     snr,
+                    date,
+                    arrived,
                 ] => {
                     if let (Ok(id), Ok(log_id), Ok(freq_hz)) = (
                         id.parse::<u64>(),
@@ -910,6 +1002,43 @@ impl Game {
                             id,
                             log_id,
                             kind: QslType::parse(kind),
+                            date: unescape(date),
+                            utc: unescape(utc),
+                            arrived_at_secs: arrived.parse().unwrap_or(0.0),
+                            freq_hz,
+                            mode: parse_mode(mode),
+                            station: unescape(station),
+                            program: unescape(program),
+                            country: unescape(country),
+                            language: unescape(language),
+                            snr_db: snr.parse().unwrap_or(0.0),
+                        });
+                    }
+                }
+                [
+                    "qsl",
+                    id,
+                    log_id,
+                    kind,
+                    utc,
+                    freq,
+                    mode,
+                    station,
+                    program,
+                    country,
+                    language,
+                    snr,
+                ] => {
+                    if let (Ok(id), Ok(log_id), Ok(freq_hz)) = (
+                        id.parse::<u64>(),
+                        log_id.parse::<u64>(),
+                        freq.parse::<u64>(),
+                    ) {
+                        cards.push(QslCard {
+                            id,
+                            log_id,
+                            kind: QslType::parse(kind),
+                            date: calendar::date_label(1),
                             utc: unescape(utc),
                             arrived_at_secs: 0.0,
                             freq_hz,
@@ -919,6 +1048,55 @@ impl Game {
                             country: unescape(country),
                             language: unescape(language),
                             snr_db: snr.parse().unwrap_or(0.0),
+                        });
+                    }
+                }
+                [
+                    "pending",
+                    id,
+                    kind,
+                    log_id,
+                    submitted,
+                    deliver,
+                    probability,
+                    log_pk,
+                    freq,
+                    utc,
+                    mode,
+                    signal,
+                    name,
+                    program,
+                    snr,
+                    country,
+                    language,
+                    date,
+                ] => {
+                    if let (Ok(id), Ok(log_id), Ok(freq_hz)) = (
+                        id.parse::<u64>(),
+                        log_id.parse::<u64>(),
+                        freq.parse::<u64>(),
+                    ) {
+                        pending.push(PendingQsl {
+                            id,
+                            log_id,
+                            kind: QslType::parse(kind),
+                            submitted_at_secs: submitted.parse().unwrap_or(0.0),
+                            deliver_at_secs: deliver.parse().unwrap_or(0.0),
+                            probability: probability.parse().unwrap_or(0.0),
+                            log: LogEntry {
+                                id: log_pk.parse().unwrap_or(log_id),
+                                date: unescape(date),
+                                utc: unescape(utc),
+                                freq_hz,
+                                mode: parse_mode(mode),
+                                kind: SignalKind::parse(signal),
+                                name: unescape(name),
+                                program: unescape(program),
+                                snr_db: snr.parse().unwrap_or(0.0),
+                                country: unescape(country),
+                                language: unescape(language),
+                                qsl_card: false,
+                            },
                         });
                     }
                 }
@@ -955,6 +1133,7 @@ impl Game {
                             probability: probability.parse().unwrap_or(0.0),
                             log: LogEntry {
                                 id: log_pk.parse().unwrap_or(log_id),
+                                date: calendar::date_label(1),
                                 utc: unescape(utc),
                                 freq_hz,
                                 mode: parse_mode(mode),
@@ -1015,7 +1194,7 @@ fn invalid(message: &str) -> ApplicationOutcome {
 
 fn card_line(prefix: &str, card: &QslCard) -> String {
     format!(
-        "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+        "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.1}\n",
         prefix,
         card.id,
         card.log_id,
@@ -1027,7 +1206,9 @@ fn card_line(prefix: &str, card: &QslCard) -> String {
         escape(&card.program),
         escape(&card.country),
         escape(&card.language),
-        card.snr_db
+        card.snr_db,
+        escape(&card.date),
+        card.arrived_at_secs
     )
 }
 
@@ -1167,6 +1348,7 @@ mod tests {
     fn station(freq_hz: u64, name: &str) -> StationView {
         StationView {
             name: name.into(),
+            date: String::new(),
             freq_hz,
             mode: Mode::Am,
             program: "测试节目".into(),
@@ -1265,6 +1447,57 @@ mod tests {
                 .status,
             ApplicationStatus::Invalid
         );
+    }
+
+    #[test]
+    fn calendar_advances_one_day_per_24h() {
+        let mut game = Game::new();
+        game.start_minute = 0;
+        assert_eq!(game.world_day(), 1);
+        assert_eq!(game.date_label(), "2026-03-01");
+        game.tick(86_400.0);
+        assert_eq!(game.world_day(), 2);
+        assert_eq!(game.date_label(), "2026-03-02");
+        game.advance_day();
+        assert_eq!(game.world_day(), 3);
+        game.tick(40.0 * 86_400.0);
+        assert_eq!(game.world_day(), 31);
+        assert!(game.month_finished());
+    }
+
+    #[test]
+    fn date_rolls_over_at_utc_midnight() {
+        let mut game = Game::new();
+        game.start_minute = 720;
+        game.tick(12.0 * 3_600.0 - 1.0);
+        assert_eq!(game.world_day(), 1);
+        game.tick(1.0);
+        assert_eq!(game.world_day(), 2);
+        assert_eq!(game.date_label(), "2026-03-02");
+    }
+
+    #[test]
+    fn save_roundtrip_preserves_dates() {
+        let path = std::env::temp_dir().join(format!(
+            "freebird-date-{}-{}.tsv",
+            std::process::id(),
+            OffsetDateTime::now_utc().unix_timestamp()
+        ));
+        let mut game = Game::new();
+        game.start_minute = 0;
+        game.advance_day();
+        game.identify(&station(6_000_000, "雾湾之声"), SignalKind::Broadcast);
+        let first = game.log[0].id;
+        let outcome = game.submit_qsl_with_roll(first, QslType::Broadcast, 0.0, &mut rng());
+        game.tick(outcome.delay_secs.unwrap() as f32 + 1.0);
+        assert_eq!(game.log[0].date, "2026-03-02");
+        assert_eq!(game.qsl_cards[0].date, "2026-03-02");
+        game.save_to(&path).unwrap();
+        let mut loaded = Game::new();
+        loaded.load_from(&path).unwrap();
+        assert_eq!(loaded.log[0].date, "2026-03-02");
+        assert_eq!(loaded.qsl_cards[0].date, "2026-03-02");
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]

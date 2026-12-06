@@ -4,6 +4,7 @@
 //! panadapter/waterfall + AM/SSB/CW demodulation.
 
 mod audio;
+mod calendar;
 mod content;
 mod dsp;
 mod game;

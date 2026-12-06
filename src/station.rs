@@ -39,6 +39,7 @@ pub struct StationInfo {
 #[derive(Clone, Debug)]
 pub struct StationView {
     pub name: String,
+    pub date: String,
     pub freq_hz: u64,
     pub mode: Mode,
     pub program: String,
@@ -156,6 +157,7 @@ fn view_for(info: &StationInfo, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
     let offset = info.freq_hz as f32 - vfo_hz as f32;
     StationView {
         name: info.name.clone(),
+        date: String::new(),
         freq_hz: info.freq_hz,
         mode: info.mode,
         program: info.program.clone(),

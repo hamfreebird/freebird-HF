@@ -252,6 +252,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
 
     let io_active = state.screen == Screen::Playing;
     state.radio.set_paused(!io_active);
+    state.radio.set_world_day(state.game.world_day());
     state.audio.set_receiver_muted(!state.game.audio_enabled());
     state.audio.set_pause_muted(!io_active);
 
@@ -273,7 +274,11 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         return;
     }
 
+    if ctx.input(|i| i.key_pressed(egui::Key::F2)) {
+        state.game.advance_day();
+    }
     state.game.tick(time.delta_secs());
+    state.radio.set_world_day(state.game.world_day());
     if let Some(sfx) = state.cat_sfx.as_mut() {
         sfx.tick();
     }
@@ -360,6 +365,10 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                 );
                 ui.separator();
                 let (utc, local) = clock_strings();
+                ui.monospace(format!("世界 {}", state.game.date_label()));
+                if state.game.month_finished() {
+                    ui.label(RichText::new("本月完成").color(GREEN));
+                }
                 ui.monospace(format!("UTC {utc}"));
                 ui.monospace(format!("本地 {local}"));
                 ui.separator();
@@ -780,6 +789,8 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         state.game.qsl_count()
     ));
     let room_info = room::RoomInfo {
+        date: state.game.date_label(),
+        day: state.game.world_day(),
         page_cards,
         qsl_total: state.game.qsl_count(),
         qsl_page,
