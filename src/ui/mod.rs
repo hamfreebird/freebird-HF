@@ -321,6 +321,18 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         screens::draw(ctx, &mut state, &snap, &radio);
         return;
     }
+    if !state.transient_message.is_empty() {
+        egui::Area::new(egui::Id::new("playing-toast"))
+            .anchor(egui::Align2::CENTER_BOTTOM, [0.0, -26.0])
+            .show(ctx, |ui| {
+                let style = ui.style().clone();
+                egui::Frame::popup(&style)
+                    .fill(Color32::from_rgba_unmultiplied(18, 20, 24, 235))
+                    .show(ui, |ui| {
+                        ui.label(RichText::new(&state.transient_message).color(AMBER));
+                    });
+            });
+    }
 
     state.panadapter.auto_range = state.auto_range;
     state.panadapter.contrast = state.contrast;
@@ -848,6 +860,18 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     if state.screen != Screen::Playing {
         screens::draw(ctx, &mut state, &snap, &radio);
         return;
+    }
+    if !state.transient_message.is_empty() {
+        egui::Area::new(egui::Id::new("playing-toast"))
+            .anchor(egui::Align2::CENTER_BOTTOM, [0.0, -26.0])
+            .show(ctx, |ui| {
+                let style = ui.style().clone();
+                egui::Frame::popup(&style)
+                    .fill(Color32::from_rgba_unmultiplied(18, 20, 24, 235))
+                    .show(ui, |ui| {
+                        ui.label(RichText::new(&state.transient_message).color(AMBER));
+                    });
+            });
     }
 
     if state.show_identify {
