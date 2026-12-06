@@ -1,0 +1,439 @@
+# P3 complete denylist (real-world names and entities)
+# One term per line. Lines starting with # are ignored.
+# The validator scans script bodies case-insensitively.
+# This list is intentionally a denylist, not a world-building document.
+
+# --- Real countries / unions ---
+中国
+中华民国
+美国
+俄罗斯
+俄罗斯联邦
+苏联
+日本国
+日本人
+韩国
+朝鲜
+印度共和国
+巴基斯坦
+英国
+法国
+德国
+意大利
+西班牙
+葡萄牙
+荷兰
+比利时
+瑞士
+瑞典
+挪威
+芬兰
+波兰
+乌克兰
+白俄罗斯
+土耳其
+伊朗
+伊拉克
+叙利亚
+沙特阿拉伯
+以色列
+巴勒斯坦
+埃及
+南非
+尼日利亚
+肯尼亚
+阿根廷
+智利
+墨西哥
+加拿大
+澳大利亚
+新西兰
+越南
+泰国
+菲律宾
+马来西亚
+印度尼西亚
+新加坡
+缅甸
+柬埔寨
+老挝
+蒙古
+哈萨克斯坦
+欧盟
+北约
+联合国
+世贸组织
+国际货币基金组织
+世界银行
+世界卫生组织
+欧佩克
+
+# --- Real regions / waters ---
+中东
+东南亚
+南亚次大陆
+欧洲
+亚洲
+非洲
+北美洲
+南美洲
+拉丁美洲
+太平洋
+大西洋
+印度洋
+北冰洋
+南海
+东海
+台海
+台湾海峡
+克里米亚
+加沙
+乌克兰东部
+克什米尔
+
+# --- Real cities / landmarks ---
+北京
+上海
+广州
+深圳
+天津
+重庆
+香港
+澳门
+台北
+东京
+大阪
+京都
+北海道
+莫斯科
+圣彼得堡
+纽约
+华盛顿
+洛杉矶
+旧金山
+芝加哥
+伦敦
+巴黎
+柏林
+罗马
+马德里
+布鲁塞尔
+日内瓦
+维也纳
+华沙
+基辅
+伊斯坦布尔
+开罗
+迪拜
+利雅得
+德黑兰
+新德里
+孟买
+新加坡
+吉隆坡
+曼谷
+雅加达
+马尼拉
+河内
+首尔
+平壤
+悉尼
+墨尔本
+多伦多
+温哥华
+墨西哥城
+圣保罗
+布宜诺斯艾利斯
+开普敦
+内罗毕
+拉各斯
+白宫
+克里姆林宫
+唐宁街
+五角大楼
+联合国总部
+
+# --- Real organizations / broadcasters / agencies ---
+BBC
+VOA
+CNN
+NHK
+Reuters
+Associated Press
+AFP
+Bloomberg
+Al Jazeera
+Deutsche Welle
+France 24
+Radio Free Europe
+CIA
+FBI
+KGB
+NASA
+ESA
+FIFA
+UEFA
+NBA
+NFL
+IOC
+OPEC
+ASEAN
+African Union
+Red Cross
+Red Crescent
+Doctors Without Borders
+Amnesty International
+Human Rights Watch
+
+# --- Real platforms / brands ---
+Facebook
+Twitter
+YouTube
+Google
+Microsoft
+Amazon
+Instagram
+WhatsApp
+Telegram
+TikTok
+WeChat
+Alipay
+Taobao
+JD.com
+Huawei
+Xiaomi
+Samsung
+Sony
+Toyota
+Honda
+Mercedes
+BMW
+Boeing
+Airbus
+Starbucks
+McDonald's
+Coca-Cola
+Pepsi
+
+# --- Real currencies ---
+美元
+欧元
+日元
+英镑
+卢布
+人民币
+港元
+新台币
+韩元
+卢比
+里亚尔
+dollar
+euro
+yen
+yuan
+ruble
+rouble
+pound sterling
+rupee
+riyal
+
+# --- Real holidays / observances ---
+圣诞节
+复活节
+开斋节
+古尔邦节
+斋月
+感恩节
+万圣节
+情人节
+元旦
+佛诞
+盂兰盆
+排灯节
+Christmas
+Easter
+Ramadan
+Eid
+Thanksgiving
+Halloween
+Valentine's Day
+
+# --- Real religions / titles / texts ---
+伊斯兰教
+基督教
+天主教
+东正教
+新教
+犹太教
+印度教
+佛教
+神道教
+巴哈教
+古兰经
+圣经
+托拉
+福音
+清真
+阿訇
+伊玛目
+神父
+修女
+牧师
+教宗
+教皇
+牧首
+大主教
+拉比
+喇嘛
+活佛
+寺庙
+教堂
+清真寺
+朝觐
+斋戒
+Islam
+Christianity
+Catholic
+Orthodox
+Protestant
+Judaism
+Hinduism
+Buddhism
+Shinto
+Quran
+Bible
+Torah
+Gospel
+mosque
+church
+rabbi
+pope
+patriarch
+imam
+priest
+nun
+
+# --- Real conflicts / operations / events ---
+第一次世界大战
+第二次世界大战
+巴西联邦共和国
+Apple Inc
+冷战
+反恐战争
+911
+珍珠港
+诺曼底
+广岛
+长崎
+Holocaust
+World War I
+World War II
+Cold War
+9/11
+Pearl Harbor
+Normandy
+Hiroshima
+Nagasaki
+
+# --- Real military / weapon / security vocabulary ---
+航空母舰
+核武器
+导弹
+战斗机
+轰炸机
+军队
+军事
+战争
+制裁
+恐怖袭击
+恐怖主义
+难民
+政变
+暗杀
+间谍
+黑客
+网络战
+信息战
+aircraft carrier
+nuclear weapon
+missile
+fighter jet
+bomber
+army
+military
+war
+sanction
+terrorist attack
+terrorism
+refugee
+coup
+assassination
+espionage
+hacker
+cyberwar
+
+# --- Real call sign prefixes (use FB-### instead) ---
+BG1
+BG2
+BH1
+BD1
+JA1
+JA2
+JE1
+JG1
+DL1
+DK1
+K1
+K2
+W1
+W2
+VE3
+VE7
+VK2
+VK3
+KH6
+ZL1
+PY1
+LU1
+UA1
+UA9
+RA1
+RZ1
+
+# --- Real currency forms (Russian) ---
+рубль
+рубля
+рублей
+рублю
+рублем
+
+# --- Real country names (Russian forms) ---
+Япония
+Россия
+США
+Китайская Народная Республика
+Республика Индия
+Европейский союз
+Украина
+Германия
+Франция
+Великобритания
+Республика Корея
+Корейская Народно-Демократическая Республика
+Саудовская Аравия
+Израиль
+Палестина
+Турция
+Египет
+Бразилия
+Аргентина
+Мексика
+Канада
+Австралия
+Вьетнам
+Таиланд
+Индонезия
+Филиппины
+Малайзия
+Сингапур
+Пакистан

@@ -1,0 +1,1652 @@
+{
+  "version": 1,
+  "generated_from": [
+    "assets/world/12_names.md",
+    "assets/world/11_stations.md",
+    "assets/world/10_month_2026-03.md"
+  ],
+  "languages": [
+    "zh",
+    "en",
+    "ja",
+    "ru"
+  ],
+  "teaching_languages": [
+    "zh",
+    "en",
+    "ja",
+    "ru",
+    "fr",
+    "es",
+    "ar",
+    "hi",
+    "ms",
+    "sw"
+  ],
+  "countries": [
+    {
+      "id": "EH",
+      "zh": "东华联邦",
+      "capital": "澜京",
+      "head": "总统 韩牧川",
+      "government": "总理 叶承熙",
+      "foreign": "外长 周砚",
+      "currency": "华元 HYN"
+    },
+    {
+      "id": "IG",
+      "zh": "英格利亚联邦",
+      "capital": "诺德港",
+      "head": "女王 塞西莉亚二世",
+      "government": "首相 埃莉诺·黑尔",
+      "foreign": "外交大臣 詹姆斯·科尔特",
+      "currency": "王冠镑 CRN"
+    },
+    {
+      "id": "RS",
+      "zh": "罗西亚联邦",
+      "capital": "白石城",
+      "head": "总统 维克托·萨维林",
+      "government": "总理 伊琳娜·沃洛娃",
+      "foreign": "外长 安德烈·莫罗佐夫",
+      "currency": "罗布 RBO"
+    },
+    {
+      "id": "SR",
+      "zh": "日升群岛国",
+      "capital": "霞见",
+      "head": "天皇 春庭",
+      "government": "首相 桂木亮介",
+      "foreign": "外相 三浦千夏",
+      "currency": "星元 SGY"
+    },
+    {
+      "id": "EU",
+      "zh": "欧罗巴联盟",
+      "capital": "十字城/铁环城",
+      "head": "理事会主席 安娜·费舍尔",
+      "government": "委员会主席 洛朗·德维尔",
+      "foreign": "高级代表 玛尔塔·科瓦奇",
+      "currency": "联盟克朗 EUK"
+    },
+    {
+      "id": "SA",
+      "zh": "南亚共和国",
+      "capital": "摩诃城",
+      "head": "总统 阿迪蒂亚·拉奥",
+      "government": "总理 苏尼尔·瓦尔玛",
+      "foreign": "外长 米拉·夏尔马",
+      "currency": "卢卡 SRA"
+    },
+    {
+      "id": "CL",
+      "zh": "新月联盟",
+      "capital": "月港",
+      "head": "轮值主席 阿卜杜拉·哈米德",
+      "government": "秘书长 莱拉·纳赛尔",
+      "foreign": "能源部长 法赫德·本·萨利姆",
+      "currency": "月币 CLD"
+    },
+    {
+      "id": "NC",
+      "zh": "南洋共同体",
+      "capital": "海屿",
+      "head": "轮值主席 黄文彬",
+      "government": "秘书长 阿里夫·拉赫曼",
+      "foreign": "海事局长 拉赫曼·伊斯梅尔",
+      "currency": "海币 NCD"
+    },
+    {
+      "id": "AU",
+      "zh": "阿非利加联盟",
+      "capital": "湖畔城",
+      "head": "轮值主席 约瑟夫·姆贝基",
+      "government": "委员会主席 阿米娜·奥孔科沃",
+      "foreign": "—",
+      "currency": "非盟单位 AUU"
+    },
+    {
+      "id": "SN",
+      "zh": "南新大陆国家",
+      "capital": "银港/铁山城",
+      "head": "银港总统 卡洛斯·门多萨",
+      "government": "铁山总统 伊莎贝尔·罗哈斯",
+      "foreign": "外长 迭戈·费尔南德斯",
+      "currency": "银元 SNP"
+    }
+  ],
+  "cities": [
+    {
+      "id": "EH-LJ",
+      "zh": "澜京",
+      "en": "Lanjing",
+      "ja": "ランキン",
+      "ru": "Ланьцзин",
+      "country": "EH"
+    },
+    {
+      "id": "EH-JD",
+      "zh": "津渡",
+      "en": "Jindu",
+      "ja": "ジンドゥ",
+      "ru": "Цзиньду",
+      "country": "EH"
+    },
+    {
+      "id": "EH-RC",
+      "zh": "榕川",
+      "en": "Rongchuan",
+      "ja": "ロンチュアン",
+      "ru": "Жунчуань",
+      "country": "EH"
+    },
+    {
+      "id": "EH-LT",
+      "zh": "鹭汀",
+      "en": "Luting",
+      "ja": "ルーティン",
+      "ru": "Лутин",
+      "country": "EH"
+    },
+    {
+      "id": "EH-SY",
+      "zh": "朔原",
+      "en": "Shuoyuan",
+      "ja": "シュオユエン",
+      "ru": "Шоюань",
+      "country": "EH"
+    },
+    {
+      "id": "EH-CC",
+      "zh": "苍城",
+      "en": "Cangcheng",
+      "ja": "ツァンチェン",
+      "ru": "Цанчэн",
+      "country": "EH"
+    },
+    {
+      "id": "EH-DZ",
+      "zh": "岱州",
+      "en": "Daizhou",
+      "ja": "ダイジョウ",
+      "ru": "Дайчжоу",
+      "country": "EH"
+    },
+    {
+      "id": "EH-MG",
+      "zh": "明港",
+      "en": "Minggang",
+      "ja": "ミンの港",
+      "ru": "Минган",
+      "country": "EH"
+    },
+    {
+      "id": "IG-ND",
+      "zh": "诺德港",
+      "en": "Nordport",
+      "ja": "ノルドポート",
+      "ru": "Нордпорт",
+      "country": "IG"
+    },
+    {
+      "id": "IG-IB",
+      "zh": "铁桥城",
+      "en": "Ironbridge",
+      "ja": "アイアンブリッジ",
+      "ru": "Айронбридж",
+      "country": "IG"
+    },
+    {
+      "id": "IG-SB",
+      "zh": "银湾",
+      "en": "Silver Bay",
+      "ja": "シルバーベイ",
+      "ru": "Сильвер-Бей",
+      "country": "IG"
+    },
+    {
+      "id": "IG-WP",
+      "zh": "西港",
+      "en": "Westport",
+      "ja": "ウェストポート",
+      "ru": "Уэстпорт",
+      "country": "IG"
+    },
+    {
+      "id": "IG-CR",
+      "zh": "卡林顿",
+      "en": "Carrington",
+      "ja": "カリントン",
+      "ru": "Каррингтон",
+      "country": "IG"
+    },
+    {
+      "id": "IG-HV",
+      "zh": "赫文",
+      "en": "Haven",
+      "ja": "ヘイヴン",
+      "ru": "Хейвен",
+      "country": "IG"
+    },
+    {
+      "id": "RS-BS",
+      "zh": "白石城",
+      "en": "Belokamensk",
+      "ja": "ベロカメンスク",
+      "ru": "Белокаменск",
+      "country": "RS"
+    },
+    {
+      "id": "RS-IP",
+      "zh": "冰港",
+      "en": "Ledograd",
+      "ja": "レドグラード",
+      "ru": "Ледоград",
+      "country": "RS"
+    },
+    {
+      "id": "RS-TL",
+      "zh": "铁林斯克",
+      "en": "Zheleznolesk",
+      "ja": "ジェレズノレスク",
+      "ru": "Железнолеск",
+      "country": "RS"
+    },
+    {
+      "id": "RS-EB",
+      "zh": "东湾",
+      "en": "Vostok Bay",
+      "ja": "ヴォストーク湾",
+      "ru": "Восточный залив",
+      "country": "RS"
+    },
+    {
+      "id": "RS-BP",
+      "zh": "北松城",
+      "en": "Severososk",
+      "ja": "セヴェロソスク",
+      "ru": "Северососск",
+      "country": "RS"
+    },
+    {
+      "id": "SR-KS",
+      "zh": "霞见",
+      "en": "Kasumi",
+      "ja": "霞見",
+      "ru": "Касуми",
+      "country": "SR"
+    },
+    {
+      "id": "SR-SM",
+      "zh": "汐见",
+      "en": "Shiomi",
+      "ja": "汐見",
+      "ru": "Сиоми",
+      "country": "SR"
+    },
+    {
+      "id": "SR-MK",
+      "zh": "松风",
+      "en": "Matsukaze",
+      "ja": "松風",
+      "ru": "Мацукадзэ",
+      "country": "SR"
+    },
+    {
+      "id": "SR-HR",
+      "zh": "白岭",
+      "en": "Shirare",
+      "ja": "白嶺",
+      "ru": "Сирарэ",
+      "country": "SR"
+    },
+    {
+      "id": "SR-UM",
+      "zh": "海鸣",
+      "en": "Uminari",
+      "ja": "海鳴",
+      "ru": "Уминари",
+      "country": "SR"
+    },
+    {
+      "id": "EU-CR",
+      "zh": "十字城",
+      "en": "Croisée",
+      "ja": "クロワゼ",
+      "ru": "Круазе",
+      "country": "EU"
+    },
+    {
+      "id": "EU-IR",
+      "zh": "铁环城",
+      "en": "Eisenring",
+      "ja": "アイゼンリング",
+      "ru": "Айзенринг",
+      "country": "EU"
+    },
+    {
+      "id": "EU-RV",
+      "zh": "里瓦港",
+      "en": "Riva",
+      "ja": "リーヴァ",
+      "ru": "Рива",
+      "country": "EU"
+    },
+    {
+      "id": "EU-MT",
+      "zh": "蒙塔涅",
+      "en": "Montagne",
+      "ja": "モンターニュ",
+      "ru": "Монтань",
+      "country": "EU"
+    },
+    {
+      "id": "EU-NB",
+      "zh": "北岸城",
+      "en": "Nordhavn",
+      "ja": "ノルハウン",
+      "ru": "Норхавн",
+      "country": "EU"
+    },
+    {
+      "id": "EU-AQ",
+      "zh": "阿奎拉",
+      "en": "Aquila",
+      "ja": "アクイラ",
+      "ru": "Аквила",
+      "country": "EU"
+    },
+    {
+      "id": "SA-MH",
+      "zh": "摩诃城",
+      "en": "Mahapur",
+      "ja": "マハプル",
+      "ru": "Махапур",
+      "country": "SA"
+    },
+    {
+      "id": "SA-NG",
+      "zh": "那伽尔",
+      "en": "Nagar",
+      "ja": "ナガル",
+      "ru": "Нагар",
+      "country": "SA"
+    },
+    {
+      "id": "SA-KV",
+      "zh": "卡维港",
+      "en": "Kaviport",
+      "ja": "カヴィポート",
+      "ru": "Кавипорт",
+      "country": "SA"
+    },
+    {
+      "id": "SA-SU",
+      "zh": "苏拉",
+      "en": "Sural",
+      "ja": "スラル",
+      "ru": "Сурал",
+      "country": "SA"
+    },
+    {
+      "id": "CL-MP",
+      "zh": "月港",
+      "en": "Moonport",
+      "ja": "月港（ムーンポート）",
+      "ru": "Мунпорт",
+      "country": "CL"
+    },
+    {
+      "id": "CL-SH",
+      "zh": "沙姆拉",
+      "en": "Shamra",
+      "ja": "シャムラ",
+      "ru": "Шамра",
+      "country": "CL"
+    },
+    {
+      "id": "CL-AY",
+      "zh": "阿因",
+      "en": "Ain",
+      "ja": "アイン",
+      "ru": "Айн",
+      "country": "CL"
+    },
+    {
+      "id": "CL-TR",
+      "zh": "双河城",
+      "en": "Twin Rivers",
+      "ja": "ツインリバーズ",
+      "ru": "Двуречье",
+      "country": "CL"
+    },
+    {
+      "id": "NC-HY",
+      "zh": "海屿",
+      "en": "Haiyu",
+      "ja": "ハイユー",
+      "ru": "Хайюй",
+      "country": "NC"
+    },
+    {
+      "id": "NC-NW",
+      "zh": "南湾",
+      "en": "Nanwan",
+      "ja": "ナンワン",
+      "ru": "Наньвань",
+      "country": "NC"
+    },
+    {
+      "id": "NC-CP",
+      "zh": "珊瑚港",
+      "en": "Coral Port",
+      "ja": "コーラルポート",
+      "ru": "Коралловый порт",
+      "country": "NC"
+    },
+    {
+      "id": "NC-RY",
+      "zh": "榕屿",
+      "en": "Rongyu",
+      "ja": "ロンユー",
+      "ru": "Жунъюй",
+      "country": "NC"
+    },
+    {
+      "id": "AU-LK",
+      "zh": "湖畔城",
+      "en": "Lakeside",
+      "ja": "レイクサイド",
+      "ru": "Лейксайд",
+      "country": "AU"
+    },
+    {
+      "id": "AU-CB",
+      "zh": "铜带城",
+      "en": "Copperbelt",
+      "ja": "コッパーベルト",
+      "ru": "Коппербелт",
+      "country": "AU"
+    },
+    {
+      "id": "AU-SP",
+      "zh": "盐港",
+      "en": "Saltport",
+      "ja": "ソルトポート",
+      "ru": "Солтпорт",
+      "country": "AU"
+    },
+    {
+      "id": "SN-SP",
+      "zh": "银港",
+      "en": "Silverport",
+      "ja": "シルバーポート",
+      "ru": "Сильверпорт",
+      "country": "SN"
+    },
+    {
+      "id": "SN-IM",
+      "zh": "铁山城",
+      "en": "Iron Mountain",
+      "ja": "アイアンマウンテン",
+      "ru": "Айрон-Маунтин",
+      "country": "SN"
+    },
+    {
+      "id": "SN-SC",
+      "zh": "南十字港",
+      "en": "South Cross",
+      "ja": "サウスクロス",
+      "ru": "Саут-Кросс",
+      "country": "SN"
+    }
+  ],
+  "people": [
+    {
+      "id": "EH-P1",
+      "zh": "韩牧川",
+      "role": "总统",
+      "country": "EH"
+    },
+    {
+      "id": "EH-P2",
+      "zh": "叶承熙",
+      "role": "总理",
+      "country": "EH"
+    },
+    {
+      "id": "EH-P3",
+      "zh": "周砚",
+      "role": "外长",
+      "country": "EH"
+    },
+    {
+      "id": "EH-P4",
+      "zh": "陆明远",
+      "role": "国防与救援部长",
+      "country": "EH"
+    },
+    {
+      "id": "EH-P5",
+      "zh": "沈清源",
+      "role": "央行行长",
+      "country": "EH"
+    },
+    {
+      "id": "EH-P6",
+      "zh": "顾维桢",
+      "role": "华广台长",
+      "country": "EH"
+    },
+    {
+      "id": "IG-P1",
+      "zh": "塞西莉亚二世",
+      "role": "女王",
+      "country": "IG"
+    },
+    {
+      "id": "IG-P2",
+      "zh": "埃莉诺·黑尔",
+      "role": "首相",
+      "country": "IG"
+    },
+    {
+      "id": "IG-P3",
+      "zh": "詹姆斯·科尔特",
+      "role": "外交大臣",
+      "country": "IG"
+    },
+    {
+      "id": "IG-P4",
+      "zh": "理查德·斯通",
+      "role": "财政大臣",
+      "country": "IG"
+    },
+    {
+      "id": "IG-P5",
+      "zh": "彼得·肖",
+      "role": "央行行长",
+      "country": "IG"
+    },
+    {
+      "id": "RS-P1",
+      "zh": "维克托·萨维林",
+      "role": "总统",
+      "country": "RS"
+    },
+    {
+      "id": "RS-P2",
+      "zh": "伊琳娜·沃洛娃",
+      "role": "总理",
+      "country": "RS"
+    },
+    {
+      "id": "RS-P3",
+      "zh": "安德烈·莫罗佐夫",
+      "role": "外长",
+      "country": "RS"
+    },
+    {
+      "id": "RS-P4",
+      "zh": "德米特里·沃尔科夫",
+      "role": "能源部长",
+      "country": "RS"
+    },
+    {
+      "id": "RS-P5",
+      "zh": "娜塔莉亚·索科洛娃",
+      "role": "央行行长",
+      "country": "RS"
+    },
+    {
+      "id": "SR-P1",
+      "zh": "春庭",
+      "role": "天皇",
+      "country": "SR"
+    },
+    {
+      "id": "SR-P2",
+      "zh": "桂木亮介",
+      "role": "首相",
+      "country": "SR"
+    },
+    {
+      "id": "SR-P3",
+      "zh": "三浦千夏",
+      "role": "外相",
+      "country": "SR"
+    },
+    {
+      "id": "SR-P4",
+      "zh": "佐藤健一",
+      "role": "防卫与救援大臣",
+      "country": "SR"
+    },
+    {
+      "id": "SR-P5",
+      "zh": "小林惠",
+      "role": "央行总裁",
+      "country": "SR"
+    },
+    {
+      "id": "EU-P1",
+      "zh": "洛朗·德维尔",
+      "role": "委员会主席",
+      "country": "EU"
+    },
+    {
+      "id": "EU-P2",
+      "zh": "安娜·费舍尔",
+      "role": "理事会主席",
+      "country": "EU"
+    },
+    {
+      "id": "EU-P3",
+      "zh": "玛尔塔·科瓦奇",
+      "role": "外交与气候高级代表",
+      "country": "EU"
+    },
+    {
+      "id": "EU-P4",
+      "zh": "保罗·里维埃",
+      "role": "央行行长",
+      "country": "EU"
+    },
+    {
+      "id": "SA-P1",
+      "zh": "阿迪蒂亚·拉奥",
+      "role": "总统",
+      "country": "SA"
+    },
+    {
+      "id": "SA-P2",
+      "zh": "苏尼尔·瓦尔玛",
+      "role": "总理",
+      "country": "SA"
+    },
+    {
+      "id": "SA-P3",
+      "zh": "米拉·夏尔马",
+      "role": "外长",
+      "country": "SA"
+    },
+    {
+      "id": "SA-P4",
+      "zh": "拉杰什·库马尔",
+      "role": "国防与救援部长",
+      "country": "SA"
+    },
+    {
+      "id": "SA-P5",
+      "zh": "普里娅·辛格",
+      "role": "央行行长",
+      "country": "SA"
+    },
+    {
+      "id": "CL-P1",
+      "zh": "阿卜杜拉·哈米德",
+      "role": "轮值主席",
+      "country": "CL"
+    },
+    {
+      "id": "CL-P2",
+      "zh": "莱拉·纳赛尔",
+      "role": "秘书长",
+      "country": "CL"
+    },
+    {
+      "id": "CL-P3",
+      "zh": "法赫德·本·萨利姆",
+      "role": "能源部长",
+      "country": "CL"
+    },
+    {
+      "id": "NC-P1",
+      "zh": "阿里夫·拉赫曼",
+      "role": "秘书长",
+      "country": "NC"
+    },
+    {
+      "id": "NC-P2",
+      "zh": "黄文彬",
+      "role": "轮值主席",
+      "country": "NC"
+    },
+    {
+      "id": "AU-P1",
+      "zh": "阿米娜·奥孔科沃",
+      "role": "委员会主席",
+      "country": "AU"
+    },
+    {
+      "id": "AU-P2",
+      "zh": "约瑟夫·姆贝基",
+      "role": "轮值主席",
+      "country": "AU"
+    },
+    {
+      "id": "SN-P1",
+      "zh": "卡洛斯·门多萨",
+      "role": "银港总统",
+      "country": "SN"
+    },
+    {
+      "id": "SN-P2",
+      "zh": "伊莎贝尔·罗哈斯",
+      "role": "铁山总统",
+      "country": "SN"
+    },
+    {
+      "id": "UNO-P1",
+      "zh": "英格丽·索伦森",
+      "role": "秘书长",
+      "country": "UNO"
+    }
+  ],
+  "places": [
+    {
+      "zh": "南洋海峡",
+      "type": "strait"
+    },
+    {
+      "zh": "珊瑚海峡",
+      "type": "strait"
+    },
+    {
+      "zh": "新月运河",
+      "type": "canal"
+    },
+    {
+      "zh": "新大陆地峡运河",
+      "type": "canal"
+    },
+    {
+      "zh": "北寒航道",
+      "type": "route"
+    },
+    {
+      "zh": "东沧海洋保护区",
+      "type": "marine_area"
+    },
+    {
+      "zh": "卡瓦火山",
+      "type": "volcano"
+    },
+    {
+      "zh": "高岭山口",
+      "type": "pass"
+    },
+    {
+      "zh": "镜湖",
+      "type": "lake"
+    },
+    {
+      "zh": "银湖",
+      "type": "lake"
+    },
+    {
+      "zh": "澜江",
+      "type": "river"
+    },
+    {
+      "zh": "大罗河",
+      "type": "river"
+    },
+    {
+      "zh": "维尔河",
+      "type": "river"
+    },
+    {
+      "zh": "摩诃河",
+      "type": "river"
+    },
+    {
+      "zh": "绿河",
+      "type": "river"
+    },
+    {
+      "zh": "银原",
+      "type": "plain"
+    },
+    {
+      "zh": "大沙海",
+      "type": "desert"
+    },
+    {
+      "zh": "铜带高原",
+      "type": "plateau"
+    },
+    {
+      "zh": "白城",
+      "type": "holy_city"
+    },
+    {
+      "zh": "米纳",
+      "type": "holy_city"
+    },
+    {
+      "zh": "萨法",
+      "type": "holy_city"
+    }
+  ],
+  "stations": [
+    {
+      "id": "FB-101",
+      "name": "东华之声（VOE）",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "澜京、明港、榕川",
+      "power": "300",
+      "frequencies": "5985, 7215, 9580, 11640, 15180, 17560",
+      "languages": "中文/英语/日语/俄语",
+      "utc": "0000–0200, 0600–1000, 1100–1700, 2200–2400",
+      "focus": "新闻、财经、文化、语言教学"
+    },
+    {
+      "id": "FB-102",
+      "name": "华广一台",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "澜京",
+      "power": "100",
+      "frequencies": "6030, 7280, 9685",
+      "languages": "中文",
+      "utc": "2200–0200, 0600–1000",
+      "focus": "国内新闻、议会、天气"
+    },
+    {
+      "id": "FB-103",
+      "name": "华广二台",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "澜京",
+      "power": "50",
+      "frequencies": "6110, 7355, 9850",
+      "languages": "中文",
+      "utc": "1000–1600, 2000–2400",
+      "focus": "文化、音乐、戏曲、生活"
+    },
+    {
+      "id": "FB-104",
+      "name": "华广经济台",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "澜京、津渡",
+      "power": "50",
+      "frequencies": "9410, 11820",
+      "languages": "中文/英语",
+      "utc": "0100–0400, 0900–1200",
+      "focus": "财经、市场、航运"
+    },
+    {
+      "id": "FB-105",
+      "name": "澜京广播",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "澜京",
+      "power": "10",
+      "frequencies": "6180, 7285",
+      "languages": "中文",
+      "utc": "2200–1600（分段）",
+      "focus": "城市新闻、交通、天气"
+    },
+    {
+      "id": "FB-106",
+      "name": "榕川地方台",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "榕川",
+      "power": "10",
+      "frequencies": "5990, 7115",
+      "languages": "中文（粤语）",
+      "utc": "2200–0200, 0600–1000",
+      "focus": "地方新闻、粤语文化"
+    },
+    {
+      "id": "FB-107",
+      "name": "鹭汀渔业台",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "鹭汀",
+      "power": "5",
+      "frequencies": "5265, 5915",
+      "languages": "中文",
+      "utc": "2000–2400, 0400–0600",
+      "focus": "海况、渔汛、澜母诞"
+    },
+    {
+      "id": "FB-108",
+      "name": "东华应急广播",
+      "type": "broadcast",
+      "country": "东华",
+      "city": "全国",
+      "power": "100",
+      "frequencies": "5985, 7215, 9410",
+      "languages": "中文",
+      "utc": "24h（灾害时）",
+      "focus": "预警、避难、寻人"
+    },
+    {
+      "id": "FB-201",
+      "name": "IBC World Service",
+      "type": "broadcast",
+      "country": "英格利亚",
+      "city": "诺德港、西港、银湾",
+      "power": "300",
+      "frequencies": "6005, 7210, 9410, 12095, 15310, 17830",
+      "languages": "英语/中文/日语/俄语",
+      "utc": "0000–0600, 0900–1100, 1200–1800",
+      "focus": "新闻、航运、金融、文化"
+    },
+    {
+      "id": "FB-202",
+      "name": "Crown Radio",
+      "type": "broadcast",
+      "country": "英格利亚",
+      "city": "诺德港",
+      "power": "50",
+      "frequencies": "6085, 7290",
+      "languages": "英语",
+      "utc": "0500–0900, 1700–2100",
+      "focus": "国内新闻、议会、体育"
+    },
+    {
+      "id": "FB-203",
+      "name": "银湾财经台",
+      "type": "broadcast",
+      "country": "英格利亚",
+      "city": "银湾",
+      "power": "50",
+      "frequencies": "9585, 11975",
+      "languages": "英语",
+      "utc": "1200–1600, 2200–2400",
+      "focus": "市场、科技、创业"
+    },
+    {
+      "id": "FB-204",
+      "name": "西港海事台",
+      "type": "broadcast",
+      "country": "英格利亚",
+      "city": "西港",
+      "power": "10",
+      "frequencies": "5320, 6055",
+      "languages": "英语",
+      "utc": "24h（分段）",
+      "focus": "海况、航行警告、搜救"
+    },
+    {
+      "id": "FB-301",
+      "name": "罗西亚之声（VOR）",
+      "type": "broadcast",
+      "country": "罗西亚",
+      "city": "白石城、东湾、北松城",
+      "power": "300",
+      "frequencies": "5900, 7300, 9840, 12050, 15460",
+      "languages": "俄语/英语/中文/日语",
+      "utc": "0300–0700, 1000–1300, 1300–1700",
+      "focus": "新闻、能源、北陆、文化"
+    },
+    {
+      "id": "FB-302",
+      "name": "罗广一台",
+      "type": "broadcast",
+      "country": "罗西亚",
+      "city": "白石城",
+      "power": "100",
+      "frequencies": "5940, 7235, 9610",
+      "languages": "俄语",
+      "utc": "0300–0700, 1300–1700",
+      "focus": "国内新闻、议会、天气"
+    },
+    {
+      "id": "FB-303",
+      "name": "北陆音乐台",
+      "type": "broadcast",
+      "country": "罗西亚",
+      "city": "白石城",
+      "power": "50",
+      "frequencies": "7320, 9865",
+      "languages": "俄语",
+      "utc": "1000–1600, 1900–2400",
+      "focus": "古典、合唱、民谣"
+    },
+    {
+      "id": "FB-304",
+      "name": "冰港救援台",
+      "type": "broadcast",
+      "country": "罗西亚",
+      "city": "冰港",
+      "power": "10",
+      "frequencies": "5290, 5935",
+      "languages": "俄语/英语",
+      "utc": "24h（分段）",
+      "focus": "北极救援、冰情、航道"
+    },
+    {
+      "id": "FB-401",
+      "name": "JBA World",
+      "type": "broadcast",
+      "country": "日升",
+      "city": "霞见、汐见",
+      "power": "300",
+      "frequencies": "6055, 9560, 11800, 15440, 17860",
+      "languages": "日语/英语/中文/俄语",
+      "utc": "0000–0300, 0600–0800, 0900–1200, 1200–1600",
+      "focus": "新闻、灾害、科技、文化"
+    },
+    {
+      "id": "FB-402",
+      "name": "JBA 一台",
+      "type": "broadcast",
+      "country": "日升",
+      "city": "霞见",
+      "power": "50",
+      "frequencies": "6120, 7340",
+      "languages": "日语",
+      "utc": "2100–0100, 0300–0700",
+      "focus": "国内新闻、天气、体育"
+    },
+    {
+      "id": "FB-403",
+      "name": "JBA 教育台",
+      "type": "broadcast",
+      "country": "日升",
+      "city": "霞见",
+      "power": "50",
+      "frequencies": "9455, 11900",
+      "languages": "日语",
+      "utc": "0400–0800, 1000–1200",
+      "focus": "语言、考试、科学"
+    },
+    {
+      "id": "FB-404",
+      "name": "汐见商业台",
+      "type": "broadcast",
+      "country": "日升",
+      "city": "汐见",
+      "power": "10",
+      "frequencies": "6170, 7295",
+      "languages": "日语",
+      "utc": "2200–0200, 0600–1000",
+      "focus": "商业、音乐、生活"
+    },
+    {
+      "id": "FB-501",
+      "name": "EBA World",
+      "type": "broadcast",
+      "country": "欧罗巴",
+      "city": "十字城、铁环城、里瓦港",
+      "power": "300",
+      "frequencies": "5960, 7315, 9650, 11925, 15580",
+      "languages": "英语（+ 法语/德语/西语）",
+      "utc": "0600–1000, 1600–2000",
+      "focus": "联盟、气候、能源、文化"
+    },
+    {
+      "id": "FB-502",
+      "name": "法兰维亚国际（FVI）",
+      "type": "broadcast",
+      "country": "欧罗巴",
+      "city": "十字城",
+      "power": "50",
+      "frequencies": "6035, 7205",
+      "languages": "法语",
+      "utc": "0500–0900, 1700–2100",
+      "focus": "法语文化、农业、新闻"
+    },
+    {
+      "id": "FB-503",
+      "name": "铁环之声",
+      "type": "broadcast",
+      "country": "欧罗巴",
+      "city": "铁环城",
+      "power": "50",
+      "frequencies": "6075, 7345",
+      "languages": "德语",
+      "utc": "0500–0900, 1600–2000",
+      "focus": "工业、能源、新闻"
+    },
+    {
+      "id": "FB-504",
+      "name": "里瓦广播",
+      "type": "broadcast",
+      "country": "欧罗巴",
+      "city": "里瓦港",
+      "power": "10",
+      "frequencies": "6115, 7245",
+      "languages": "里瓦语",
+      "utc": "0600–1000, 1800–2200",
+      "focus": "地中海、旅游、文化"
+    },
+    {
+      "id": "FB-505",
+      "name": "北岸广播",
+      "type": "broadcast",
+      "country": "欧罗巴",
+      "city": "北岸城",
+      "power": "10",
+      "frequencies": "5975, 7265",
+      "languages": "诺德兰语",
+      "utc": "0600–1000, 1700–2100",
+      "focus": "风电、福利、新闻"
+    },
+    {
+      "id": "FB-601",
+      "name": "SBN World",
+      "type": "broadcast",
+      "country": "南亚",
+      "city": "摩诃城、卡维港",
+      "power": "300",
+      "frequencies": "6035, 7410, 9690, 11720, 15030",
+      "languages": "印地语/英语",
+      "utc": "0100–0800, 1200–1800",
+      "focus": "新闻、发展、电影、板球"
+    },
+    {
+      "id": "FB-602",
+      "name": "SBN English",
+      "type": "broadcast",
+      "country": "南亚",
+      "city": "摩诃城",
+      "power": "50",
+      "frequencies": "9470, 11890",
+      "languages": "英语",
+      "utc": "0200–0400, 1300–1500",
+      "focus": "英语新闻、商业、侨民"
+    },
+    {
+      "id": "FB-603",
+      "name": "卡维渔业台",
+      "type": "broadcast",
+      "country": "南亚",
+      "city": "卡维港",
+      "power": "10",
+      "frequencies": "5310, 6015",
+      "languages": "印地语/英语",
+      "utc": "2000–2400, 0400–0600",
+      "focus": "海况、渔汛、气旋"
+    },
+    {
+      "id": "FB-701",
+      "name": "MBU World",
+      "type": "broadcast",
+      "country": "新月",
+      "city": "月港、沙姆拉",
+      "power": "300",
+      "frequencies": "5910, 7240, 9635, 11860, 15480",
+      "languages": "阿拉伯语/英语/法语",
+      "utc": "0400–1100, 1700–2100",
+      "focus": "能源、运河、访圣、文化"
+    },
+    {
+      "id": "FB-702",
+      "name": "Voice of the Crescent",
+      "type": "broadcast",
+      "country": "新月",
+      "city": "月港",
+      "power": "100",
+      "frequencies": "5980, 7270",
+      "languages": "阿拉伯语/英语",
+      "utc": "0400–0800, 1600–2000",
+      "focus": "新闻、信仰、青年"
+    },
+    {
+      "id": "FB-703",
+      "name": "米纳访圣台",
+      "type": "broadcast",
+      "country": "新月",
+      "city": "阿因",
+      "power": "50",
+      "frequencies": "6010, 7310",
+      "languages": "阿拉伯语/英语",
+      "utc": "24h（访圣季）",
+      "focus": "访圣指引、交通、医疗"
+    },
+    {
+      "id": "FB-801",
+      "name": "ANA World",
+      "type": "broadcast",
+      "country": "南洋",
+      "city": "海屿、南湾",
+      "power": "100",
+      "frequencies": "6010, 7290, 9625, 11980",
+      "languages": "马来语/英语/中文",
+      "utc": "0000–0600, 1100–1400",
+      "focus": "航运、灾害、多元文化"
+    },
+    {
+      "id": "FB-802",
+      "name": "海屿海事台",
+      "type": "broadcast",
+      "country": "南洋",
+      "city": "海屿",
+      "power": "10",
+      "frequencies": "5340, 6045",
+      "languages": "英语/马来语/中文",
+      "utc": "24h（分段）",
+      "focus": "航行警告、海况、搜救"
+    },
+    {
+      "id": "FB-803",
+      "name": "珊瑚应急台",
+      "type": "broadcast",
+      "country": "南洋",
+      "city": "珊瑚港",
+      "power": "5",
+      "frequencies": "5285, 6070",
+      "languages": "英语/马来语",
+      "utc": "24h（灾害时）",
+      "focus": "火山灰、避难、航班"
+    },
+    {
+      "id": "FB-901",
+      "name": "ABU World",
+      "type": "broadcast",
+      "country": "阿非利加",
+      "city": "湖畔城、盐港",
+      "power": "100",
+      "frequencies": "5930, 7280, 9610, 11810",
+      "languages": "英语/法语/斯瓦希里语",
+      "utc": "0500–0900, 1100–1300, 1600–1900",
+      "focus": "矿产、债务、青年、音乐"
+    },
+    {
+      "id": "FB-902",
+      "name": "铜带广播",
+      "type": "broadcast",
+      "country": "阿非利加",
+      "city": "铜带城",
+      "power": "10",
+      "frequencies": "5955, 7255",
+      "languages": "英语",
+      "utc": "0400–0800, 1600–2000",
+      "focus": "矿业、劳工、社区"
+    },
+    {
+      "id": "FB-903",
+      "name": "湖畔青年台",
+      "type": "broadcast",
+      "country": "阿非利加",
+      "city": "湖畔城",
+      "power": "10",
+      "frequencies": "6095, 7330",
+      "languages": "英语/斯瓦希里语",
+      "utc": "0600–0900, 1700–2100",
+      "focus": "青年、就业、音乐"
+    },
+    {
+      "id": "FB-951",
+      "name": "NSBA World",
+      "type": "broadcast",
+      "country": "南新",
+      "city": "银港、铁山城",
+      "power": "100",
+      "frequencies": "5970, 7355, 9720, 11940",
+      "languages": "西班牙语/葡萄牙语/英语",
+      "utc": "0000–0600, 1200–1600, 1600–1800",
+      "focus": "农业、矿产、文化、足球"
+    },
+    {
+      "id": "FB-952",
+      "name": "银原农业台",
+      "type": "broadcast",
+      "country": "南新",
+      "city": "银原",
+      "power": "10",
+      "frequencies": "5330, 5995",
+      "languages": "西班牙语",
+      "utc": "0900–1200, 2000–2300",
+      "focus": "天气、价格、农技"
+    },
+    {
+      "id": "FB-953",
+      "name": "南十字矿业台",
+      "type": "broadcast",
+      "country": "南新",
+      "city": "南十字港",
+      "power": "10",
+      "frequencies": "6065, 7260",
+      "languages": "西班牙语",
+      "utc": "1000–1300, 1900–2200",
+      "focus": "铜/锂、安全、社区"
+    },
+    {
+      "id": "FB-121",
+      "name": "华语教室",
+      "type": "teaching",
+      "country": "东华",
+      "city": "澜京",
+      "power": "50",
+      "frequencies": "5995, 7225, 9575",
+      "languages": "中文/英语/俄语/日语",
+      "utc": "0100–0200, 0900–1000, 1400–1500",
+      "focus": "target=中文; medium=英语/俄语/日语"
+    },
+    {
+      "id": "FB-221",
+      "name": "English by Radio",
+      "type": "teaching",
+      "country": "英格利亚",
+      "city": "诺德港",
+      "power": "100",
+      "frequencies": "6015, 7250, 9605, 11850",
+      "languages": "英语/中文/日语/俄语",
+      "utc": "0000–0100, 0800–0900, 1300–1400",
+      "focus": "target=英语; medium=中文/日语/俄语"
+    },
+    {
+      "id": "FB-421",
+      "name": "日语教室",
+      "type": "teaching",
+      "country": "日升",
+      "city": "霞见",
+      "power": "50",
+      "frequencies": "6060, 7305, 9555",
+      "languages": "日语/中文/英语/俄语",
+      "utc": "0200–0300, 1000–1100, 1500–1600",
+      "focus": "target=日语; medium=中文/英语/俄语"
+    },
+    {
+      "id": "FB-321",
+      "name": "俄语广播课",
+      "type": "teaching",
+      "country": "罗西亚",
+      "city": "白石城",
+      "power": "50",
+      "frequencies": "5925, 7265, 9645",
+      "languages": "俄语/中文/英语",
+      "utc": "0300–0400, 1100–1200, 1600–1700",
+      "focus": "target=俄语; medium=中文/英语"
+    },
+    {
+      "id": "FB-521",
+      "name": "Parlez avec nous",
+      "type": "teaching",
+      "country": "欧罗巴",
+      "city": "十字城",
+      "power": "50",
+      "frequencies": "6045, 7325, 9665",
+      "languages": "法语/英语",
+      "utc": "0500–0600, 1200–1300",
+      "focus": "target=法语; medium=英语"
+    },
+    {
+      "id": "FB-522",
+      "name": "Español con nosotros",
+      "type": "teaching",
+      "country": "南新",
+      "city": "银港",
+      "power": "50",
+      "frequencies": "6005, 7215, 9725",
+      "languages": "西班牙语/英语",
+      "utc": "0000–0100, 1300–1400",
+      "focus": "target=西班牙语; medium=英语"
+    },
+    {
+      "id": "FB-721",
+      "name": "Arabic in 30 Days",
+      "type": "teaching",
+      "country": "新月",
+      "city": "月港",
+      "power": "50",
+      "frequencies": "6050, 7285, 9680",
+      "languages": "阿拉伯语/英语",
+      "utc": "0400–0500, 1100–1200",
+      "focus": "target=阿拉伯语; medium=英语"
+    },
+    {
+      "id": "FB-621",
+      "name": "Hindi for All",
+      "type": "teaching",
+      "country": "南亚",
+      "city": "摩诃城",
+      "power": "50",
+      "frequencies": "6025, 7245, 9710",
+      "languages": "印地语/英语",
+      "utc": "0100–0200, 1200–1300",
+      "focus": "target=印地语; medium=英语"
+    },
+    {
+      "id": "FB-821",
+      "name": "Bahasa Mudah",
+      "type": "teaching",
+      "country": "南洋",
+      "city": "海屿",
+      "power": "50",
+      "frequencies": "6090, 7300, 9695",
+      "languages": "马来语/英语",
+      "utc": "0000–0100, 1100–1200",
+      "focus": "target=马来语; medium=英语"
+    },
+    {
+      "id": "FB-911",
+      "name": "Kiswahili Leo",
+      "type": "teaching",
+      "country": "阿非利加",
+      "city": "湖畔城",
+      "power": "50",
+      "frequencies": "5945, 7220, 9585",
+      "languages": "斯瓦希里语/英语",
+      "utc": "0500–0600, 1200–1300",
+      "focus": "target=斯瓦希里语; medium=英语"
+    },
+    {
+      "id": "FB-711",
+      "name": "明光台",
+      "type": "religion",
+      "country": "欧罗巴",
+      "city": "白城、十字城",
+      "power": "50",
+      "frequencies": "5905, 7245, 9615",
+      "languages": "中文/英语/日语/俄语",
+      "utc": "0500–0600, 1200–1300, 1900–2000",
+      "focus": "明光教"
+    },
+    {
+      "id": "FB-712",
+      "name": "正信台",
+      "type": "religion",
+      "country": "罗西亚",
+      "city": "白石城",
+      "power": "50",
+      "frequencies": "5935, 7255, 9625",
+      "languages": "俄语/英语",
+      "utc": "0300–0400, 1500–1600",
+      "focus": "正信教"
+    },
+    {
+      "id": "FB-713",
+      "name": "顺教台",
+      "type": "religion",
+      "country": "新月",
+      "city": "月港",
+      "power": "100",
+      "frequencies": "5965, 7295, 9645",
+      "languages": "阿拉伯语/英语",
+      "utc": "0400–0600, 1600–1800",
+      "focus": "顺教"
+    },
+    {
+      "id": "FB-714",
+      "name": "觉行台",
+      "type": "religion",
+      "country": "东华",
+      "city": "苍城、日升",
+      "power": "50",
+      "frequencies": "6020, 7210, 9600",
+      "languages": "中文/英语/日语",
+      "utc": "2000–2200, 0900–1000",
+      "focus": "觉行教"
+    },
+    {
+      "id": "FB-715",
+      "name": "霞道台",
+      "type": "religion",
+      "country": "日升",
+      "city": "霞见",
+      "power": "50",
+      "frequencies": "6155, 7335",
+      "languages": "日语",
+      "utc": "2000–2100, 0600–0700",
+      "focus": "霞道"
+    },
+    {
+      "id": "FB-716",
+      "name": "恩光台",
+      "type": "religion",
+      "country": "英格利亚",
+      "city": "诺德港、银湾",
+      "power": "50",
+      "frequencies": "6030, 7260, 9630",
+      "languages": "英语",
+      "utc": "0500–0700, 1700–1900",
+      "focus": "恩光教"
+    },
+    {
+      "id": "FB-717",
+      "name": "约信台",
+      "type": "religion",
+      "country": "新月",
+      "city": "月港",
+      "power": "10",
+      "frequencies": "6085, 7345",
+      "languages": "英语",
+      "utc": "0400–0500, 1700–1800",
+      "focus": "约信教"
+    },
+    {
+      "id": "FB-718",
+      "name": "同心台",
+      "type": "religion",
+      "country": "南洋",
+      "city": "海屿",
+      "power": "10",
+      "frequencies": "6105, 7315",
+      "languages": "英语",
+      "utc": "0600–0700, 1800–1900",
+      "focus": "同心会"
+    },
+    {
+      "id": "FB-881",
+      "name": "南洋海事台",
+      "type": "utility",
+      "country": "南洋",
+      "city": "海屿",
+      "power": "10",
+      "frequencies": "5320, 6055",
+      "languages": "英语/中文/马来语",
+      "utc": "24h（分段）",
+      "focus": "航行警告、海况、搜救"
+    },
+    {
+      "id": "FB-882",
+      "name": "寰球气象台",
+      "type": "utility",
+      "country": "东华",
+      "city": "澜京、南洋",
+      "power": "10",
+      "frequencies": "5960, 7220",
+      "languages": "英语/中文",
+      "utc": "每 3 小时",
+      "focus": "天气、海况、空间天气"
+    },
+    {
+      "id": "FB-883",
+      "name": "标准时间台",
+      "type": "utility",
+      "country": "东华",
+      "city": "岱州",
+      "power": "5",
+      "frequencies": "5000, 10000, 15000",
+      "languages": "英语/中文",
+      "utc": "24h",
+      "focus": "报时、频率标准"
+    },
+    {
+      "id": "FB-884",
+      "name": "农业信息台",
+      "type": "utility",
+      "country": "南亚",
+      "city": "摩诃城、南新",
+      "power": "10",
+      "frequencies": "5975, 7215",
+      "languages": "英语/中文",
+      "utc": "0900–1200, 2000–2300",
+      "focus": "价格、天气、农技"
+    },
+    {
+      "id": "FB-885",
+      "name": "交通信息台",
+      "type": "utility",
+      "country": "英格利亚",
+      "city": "诺德港、东华",
+      "power": "10",
+      "frequencies": "6000, 7250",
+      "languages": "英语/中文",
+      "utc": "24h（分段）",
+      "focus": "公路、铁路、港口"
+    },
+    {
+      "id": "FB-886",
+      "name": "寰球应急广播",
+      "type": "utility",
+      "country": "全球（轮换）",
+      "city": "",
+      "power": "100",
+      "frequencies": "5985, 7215, 9410, 11640",
+      "languages": "多语",
+      "utc": "24h（灾害时）",
+      "focus": "灾害、避难、寻人"
+    }
+  ],
+  "arcs": [
+    {
+      "id": "ARC-ASH",
+      "name": "火山灰与南洋海峡",
+      "start": "2026-03-09",
+      "end": "2026-03-31"
+    },
+    {
+      "id": "ARC-REEF",
+      "name": "东沧海洋保护区渔业与科研",
+      "start": "2026-03-05",
+      "end": "2026-03-18"
+    },
+    {
+      "id": "ARC-LAKE",
+      "name": "高岭冰川湖溃决洪水",
+      "start": "2026-03-17",
+      "end": "2026-03-25"
+    },
+    {
+      "id": "ARC-GRID",
+      "name": "北陆电网频率事件",
+      "start": "2026-03-10",
+      "end": "2026-03-27"
+    },
+    {
+      "id": "ARC-RATE",
+      "name": "日升央行加息",
+      "start": "2026-03-19",
+      "end": "2026-03-31"
+    },
+    {
+      "id": "ARC-COPPER",
+      "name": "铜带矿罢工",
+      "start": "2026-03-09",
+      "end": "2026-03-26"
+    },
+    {
+      "id": "ARC-DROUGHT",
+      "name": "南新银原干旱",
+      "start": "2026-03-01",
+      "end": "2026-03-31"
+    },
+    {
+      "id": "ARC-WATER",
+      "name": "新月供水与运河收入",
+      "start": "2026-03-20",
+      "end": "2026-03-25"
+    }
+  ]
+}

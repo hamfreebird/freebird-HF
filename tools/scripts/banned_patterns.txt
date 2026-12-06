@@ -1,0 +1,10 @@
+# Regex denylist patterns for P3 scripts.
+# One pattern per line. Lines starting with # are ignored.
+# The current validator does not load this file yet; it is used by manual/CI review.
+
+https?://
+www\.
+[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}
+\b(BG|BH|BD|JA|JE|JG|DL|DK|K|W|VE|VK|KH|ZL|PY|LU|UA|RA|RZ)\d[A-Z]{1,4}\b
+\b\d{3}[- ]\d{3}[- ]\d{4}\b
+\b\d{1,3}(\.\d{1,3}){3}\b

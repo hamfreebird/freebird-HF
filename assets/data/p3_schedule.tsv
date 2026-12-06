@@ -23,103 +23,103 @@ date	weekday	station	language	service	start_utc	start_min	end_min	duration_min	f
 2026-03-06	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260306-1300	assets/scripts/p3/en/news-FB101-en-20260306-1300.md	written	ARC-REEF
 2026-03-06	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260306-1400	assets/scripts/p3/ja/news-FB101-ja-20260306-1400.md	written	ARC-REEF
 2026-03-06	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260306-1500	assets/scripts/p3/ru/news-FB101-ru-20260306-1500.md	written	ARC-REEF
-2026-03-07	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260307-1200	assets/scripts/p3/zh/news-FB101-zh-20260307-1200.md	planned	ARC-REEF
-2026-03-07	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260307-1300	assets/scripts/p3/en/news-FB101-en-20260307-1300.md	planned	ARC-REEF
-2026-03-07	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260307-1400	assets/scripts/p3/ja/news-FB101-ja-20260307-1400.md	planned	ARC-REEF
-2026-03-07	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260307-1500	assets/scripts/p3/ru/news-FB101-ru-20260307-1500.md	planned	ARC-REEF
-2026-03-08	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260308-1200	assets/scripts/p3/zh/news-FB101-zh-20260308-1200.md	planned	ARC-REEF
-2026-03-08	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260308-1300	assets/scripts/p3/en/news-FB101-en-20260308-1300.md	planned	ARC-REEF
-2026-03-08	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260308-1400	assets/scripts/p3/ja/news-FB101-ja-20260308-1400.md	planned	ARC-REEF
-2026-03-08	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260308-1500	assets/scripts/p3/ru/news-FB101-ru-20260308-1500.md	planned	ARC-REEF
-2026-03-09	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260309-1200	assets/scripts/p3/zh/news-FB101-zh-20260309-1200.md	planned	ARC-COPPER,ARC-ASH
-2026-03-09	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260309-1300	assets/scripts/p3/en/news-FB101-en-20260309-1300.md	planned	ARC-COPPER,ARC-ASH
-2026-03-09	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260309-1400	assets/scripts/p3/ja/news-FB101-ja-20260309-1400.md	planned	ARC-COPPER,ARC-ASH
-2026-03-09	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260309-1500	assets/scripts/p3/ru/news-FB101-ru-20260309-1500.md	planned	ARC-COPPER,ARC-ASH
-2026-03-10	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260310-1200	assets/scripts/p3/zh/news-FB101-zh-20260310-1200.md	planned	ARC-GRID,ARC-ASH
-2026-03-10	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260310-1300	assets/scripts/p3/en/news-FB101-en-20260310-1300.md	planned	ARC-GRID,ARC-ASH
-2026-03-10	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260310-1400	assets/scripts/p3/ja/news-FB101-ja-20260310-1400.md	planned	ARC-GRID,ARC-ASH
-2026-03-10	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260310-1500	assets/scripts/p3/ru/news-FB101-ru-20260310-1500.md	planned	ARC-GRID,ARC-ASH
-2026-03-11	Wednesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260311-1200	assets/scripts/p3/zh/news-FB101-zh-20260311-1200.md	planned	ARC-GRID,ARC-ASH
-2026-03-11	Wednesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260311-1300	assets/scripts/p3/en/news-FB101-en-20260311-1300.md	planned	ARC-GRID,ARC-ASH
-2026-03-11	Wednesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260311-1400	assets/scripts/p3/ja/news-FB101-ja-20260311-1400.md	planned	ARC-GRID,ARC-ASH
-2026-03-11	Wednesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260311-1500	assets/scripts/p3/ru/news-FB101-ru-20260311-1500.md	planned	ARC-GRID,ARC-ASH
-2026-03-12	Thursday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260312-1200	assets/scripts/p3/zh/news-FB101-zh-20260312-1200.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-12	Thursday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260312-1300	assets/scripts/p3/en/news-FB101-en-20260312-1300.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-12	Thursday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260312-1400	assets/scripts/p3/ja/news-FB101-ja-20260312-1400.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-12	Thursday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260312-1500	assets/scripts/p3/ru/news-FB101-ru-20260312-1500.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-13	Friday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260313-1200	assets/scripts/p3/zh/news-FB101-zh-20260313-1200.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-13	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260313-1300	assets/scripts/p3/en/news-FB101-en-20260313-1300.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-13	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260313-1400	assets/scripts/p3/ja/news-FB101-ja-20260313-1400.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-13	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260313-1500	assets/scripts/p3/ru/news-FB101-ru-20260313-1500.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-14	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260314-1200	assets/scripts/p3/zh/news-FB101-zh-20260314-1200.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-14	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260314-1300	assets/scripts/p3/en/news-FB101-en-20260314-1300.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-14	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260314-1400	assets/scripts/p3/ja/news-FB101-ja-20260314-1400.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-14	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260314-1500	assets/scripts/p3/ru/news-FB101-ru-20260314-1500.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-15	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260315-1200	assets/scripts/p3/zh/news-FB101-zh-20260315-1200.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-15	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260315-1300	assets/scripts/p3/en/news-FB101-en-20260315-1300.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-15	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260315-1400	assets/scripts/p3/ja/news-FB101-ja-20260315-1400.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-15	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260315-1500	assets/scripts/p3/ru/news-FB101-ru-20260315-1500.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-16	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260316-1200	assets/scripts/p3/zh/news-FB101-zh-20260316-1200.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-16	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260316-1300	assets/scripts/p3/en/news-FB101-en-20260316-1300.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-16	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260316-1400	assets/scripts/p3/ja/news-FB101-ja-20260316-1400.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-16	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260316-1500	assets/scripts/p3/ru/news-FB101-ru-20260316-1500.md	planned	ARC-ASH,ARC-REEF,ARC-GRID
-2026-03-17	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260317-1200	assets/scripts/p3/zh/news-FB101-zh-20260317-1200.md	planned	ARC-LAKE,ARC-ASH,ARC-GRID
-2026-03-17	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260317-1300	assets/scripts/p3/en/news-FB101-en-20260317-1300.md	planned	ARC-LAKE,ARC-ASH,ARC-GRID
-2026-03-17	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260317-1400	assets/scripts/p3/ja/news-FB101-ja-20260317-1400.md	planned	ARC-LAKE,ARC-ASH,ARC-GRID
-2026-03-17	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260317-1500	assets/scripts/p3/ru/news-FB101-ru-20260317-1500.md	planned	ARC-LAKE,ARC-ASH,ARC-GRID
-2026-03-18	Wednesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260318-1200	assets/scripts/p3/zh/news-FB101-zh-20260318-1200.md	planned	ARC-LAKE,ARC-ASH
-2026-03-18	Wednesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260318-1300	assets/scripts/p3/en/news-FB101-en-20260318-1300.md	planned	ARC-LAKE,ARC-ASH
-2026-03-18	Wednesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260318-1400	assets/scripts/p3/ja/news-FB101-ja-20260318-1400.md	planned	ARC-LAKE,ARC-ASH
-2026-03-18	Wednesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260318-1500	assets/scripts/p3/ru/news-FB101-ru-20260318-1500.md	planned	ARC-LAKE,ARC-ASH
-2026-03-19	Thursday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260319-1200	assets/scripts/p3/zh/news-FB101-zh-20260319-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-19	Thursday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260319-1300	assets/scripts/p3/en/news-FB101-en-20260319-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-19	Thursday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260319-1400	assets/scripts/p3/ja/news-FB101-ja-20260319-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-19	Thursday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260319-1500	assets/scripts/p3/ru/news-FB101-ru-20260319-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-20	Friday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260320-1200	assets/scripts/p3/zh/news-FB101-zh-20260320-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-20	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260320-1300	assets/scripts/p3/en/news-FB101-en-20260320-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-20	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260320-1400	assets/scripts/p3/ja/news-FB101-ja-20260320-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-20	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260320-1500	assets/scripts/p3/ru/news-FB101-ru-20260320-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-21	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260321-1200	assets/scripts/p3/zh/news-FB101-zh-20260321-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-21	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260321-1300	assets/scripts/p3/en/news-FB101-en-20260321-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-21	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260321-1400	assets/scripts/p3/ja/news-FB101-ja-20260321-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-21	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260321-1500	assets/scripts/p3/ru/news-FB101-ru-20260321-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-22	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260322-1200	assets/scripts/p3/zh/news-FB101-zh-20260322-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-22	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260322-1300	assets/scripts/p3/en/news-FB101-en-20260322-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-22	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260322-1400	assets/scripts/p3/ja/news-FB101-ja-20260322-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-22	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260322-1500	assets/scripts/p3/ru/news-FB101-ru-20260322-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-23	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260323-1200	assets/scripts/p3/zh/news-FB101-zh-20260323-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-23	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260323-1300	assets/scripts/p3/en/news-FB101-en-20260323-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-23	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260323-1400	assets/scripts/p3/ja/news-FB101-ja-20260323-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-23	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260323-1500	assets/scripts/p3/ru/news-FB101-ru-20260323-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-24	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260324-1200	assets/scripts/p3/zh/news-FB101-zh-20260324-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-24	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260324-1300	assets/scripts/p3/en/news-FB101-en-20260324-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-24	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260324-1400	assets/scripts/p3/ja/news-FB101-ja-20260324-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-24	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260324-1500	assets/scripts/p3/ru/news-FB101-ru-20260324-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-25	Wednesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260325-1200	assets/scripts/p3/zh/news-FB101-zh-20260325-1200.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-25	Wednesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260325-1300	assets/scripts/p3/en/news-FB101-en-20260325-1300.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-25	Wednesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260325-1400	assets/scripts/p3/ja/news-FB101-ja-20260325-1400.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-25	Wednesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260325-1500	assets/scripts/p3/ru/news-FB101-ru-20260325-1500.md	planned	ARC-LAKE,ARC-RATE,ARC-WATER
-2026-03-26	Thursday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260326-1200	assets/scripts/p3/zh/news-FB101-zh-20260326-1200.md	planned	ARC-RATE,ARC-GRID
-2026-03-26	Thursday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260326-1300	assets/scripts/p3/en/news-FB101-en-20260326-1300.md	planned	ARC-RATE,ARC-GRID
-2026-03-26	Thursday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260326-1400	assets/scripts/p3/ja/news-FB101-ja-20260326-1400.md	planned	ARC-RATE,ARC-GRID
-2026-03-26	Thursday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260326-1500	assets/scripts/p3/ru/news-FB101-ru-20260326-1500.md	planned	ARC-RATE,ARC-GRID
-2026-03-27	Friday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260327-1200	assets/scripts/p3/zh/news-FB101-zh-20260327-1200.md	planned	ARC-RATE,ARC-GRID
-2026-03-27	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260327-1300	assets/scripts/p3/en/news-FB101-en-20260327-1300.md	planned	ARC-RATE,ARC-GRID
-2026-03-27	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260327-1400	assets/scripts/p3/ja/news-FB101-ja-20260327-1400.md	planned	ARC-RATE,ARC-GRID
-2026-03-27	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260327-1500	assets/scripts/p3/ru/news-FB101-ru-20260327-1500.md	planned	ARC-RATE,ARC-GRID
-2026-03-28	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260328-1200	assets/scripts/p3/zh/news-FB101-zh-20260328-1200.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-28	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260328-1300	assets/scripts/p3/en/news-FB101-en-20260328-1300.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-28	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260328-1400	assets/scripts/p3/ja/news-FB101-ja-20260328-1400.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-28	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260328-1500	assets/scripts/p3/ru/news-FB101-ru-20260328-1500.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-29	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260329-1200	assets/scripts/p3/zh/news-FB101-zh-20260329-1200.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-29	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260329-1300	assets/scripts/p3/en/news-FB101-en-20260329-1300.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-29	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260329-1400	assets/scripts/p3/ja/news-FB101-ja-20260329-1400.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-29	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260329-1500	assets/scripts/p3/ru/news-FB101-ru-20260329-1500.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-30	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260330-1200	assets/scripts/p3/zh/news-FB101-zh-20260330-1200.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-30	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260330-1300	assets/scripts/p3/en/news-FB101-en-20260330-1300.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-30	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260330-1400	assets/scripts/p3/ja/news-FB101-ja-20260330-1400.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-30	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260330-1500	assets/scripts/p3/ru/news-FB101-ru-20260330-1500.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-31	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260331-1200	assets/scripts/p3/zh/news-FB101-zh-20260331-1200.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-31	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260331-1300	assets/scripts/p3/en/news-FB101-en-20260331-1300.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-31	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260331-1400	assets/scripts/p3/ja/news-FB101-ja-20260331-1400.md	planned	ARC-RATE,ARC-DROUGHT
-2026-03-31	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260331-1500	assets/scripts/p3/ru/news-FB101-ru-20260331-1500.md	planned	ARC-RATE,ARC-DROUGHT
+2026-03-07	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260307-1200	assets/scripts/p3/zh/news-FB101-zh-20260307-1200.md	written	ARC-REEF
+2026-03-07	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260307-1300	assets/scripts/p3/en/news-FB101-en-20260307-1300.md	written	ARC-REEF
+2026-03-07	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260307-1400	assets/scripts/p3/ja/news-FB101-ja-20260307-1400.md	written	ARC-REEF
+2026-03-07	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260307-1500	assets/scripts/p3/ru/news-FB101-ru-20260307-1500.md	written	ARC-REEF
+2026-03-08	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260308-1200	assets/scripts/p3/zh/news-FB101-zh-20260308-1200.md	written	ARC-REEF
+2026-03-08	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260308-1300	assets/scripts/p3/en/news-FB101-en-20260308-1300.md	written	ARC-REEF
+2026-03-08	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260308-1400	assets/scripts/p3/ja/news-FB101-ja-20260308-1400.md	written	ARC-REEF
+2026-03-08	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260308-1500	assets/scripts/p3/ru/news-FB101-ru-20260308-1500.md	written	ARC-REEF
+2026-03-09	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260309-1200	assets/scripts/p3/zh/news-FB101-zh-20260309-1200.md	written	ARC-COPPER,ARC-ASH
+2026-03-09	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260309-1300	assets/scripts/p3/en/news-FB101-en-20260309-1300.md	written	ARC-COPPER,ARC-ASH
+2026-03-09	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260309-1400	assets/scripts/p3/ja/news-FB101-ja-20260309-1400.md	written	ARC-COPPER,ARC-ASH
+2026-03-09	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260309-1500	assets/scripts/p3/ru/news-FB101-ru-20260309-1500.md	written	ARC-COPPER,ARC-ASH
+2026-03-10	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260310-1200	assets/scripts/p3/zh/news-FB101-zh-20260310-1200.md	written	ARC-GRID,ARC-ASH
+2026-03-10	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260310-1300	assets/scripts/p3/en/news-FB101-en-20260310-1300.md	written	ARC-GRID,ARC-ASH
+2026-03-10	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260310-1400	assets/scripts/p3/ja/news-FB101-ja-20260310-1400.md	written	ARC-GRID,ARC-ASH
+2026-03-10	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260310-1500	assets/scripts/p3/ru/news-FB101-ru-20260310-1500.md	written	ARC-GRID,ARC-ASH
+2026-03-11	Wednesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260311-1200	assets/scripts/p3/zh/news-FB101-zh-20260311-1200.md	written	ARC-GRID,ARC-ASH
+2026-03-11	Wednesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260311-1300	assets/scripts/p3/en/news-FB101-en-20260311-1300.md	written	ARC-GRID,ARC-ASH
+2026-03-11	Wednesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260311-1400	assets/scripts/p3/ja/news-FB101-ja-20260311-1400.md	written	ARC-GRID,ARC-ASH
+2026-03-11	Wednesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260311-1500	assets/scripts/p3/ru/news-FB101-ru-20260311-1500.md	written	ARC-GRID,ARC-ASH
+2026-03-12	Thursday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260312-1200	assets/scripts/p3/zh/news-FB101-zh-20260312-1200.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-12	Thursday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260312-1300	assets/scripts/p3/en/news-FB101-en-20260312-1300.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-12	Thursday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260312-1400	assets/scripts/p3/ja/news-FB101-ja-20260312-1400.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-12	Thursday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260312-1500	assets/scripts/p3/ru/news-FB101-ru-20260312-1500.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-13	Friday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260313-1200	assets/scripts/p3/zh/news-FB101-zh-20260313-1200.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-13	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260313-1300	assets/scripts/p3/en/news-FB101-en-20260313-1300.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-13	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260313-1400	assets/scripts/p3/ja/news-FB101-ja-20260313-1400.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-13	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260313-1500	assets/scripts/p3/ru/news-FB101-ru-20260313-1500.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-14	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260314-1200	assets/scripts/p3/zh/news-FB101-zh-20260314-1200.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-14	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260314-1300	assets/scripts/p3/en/news-FB101-en-20260314-1300.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-14	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260314-1400	assets/scripts/p3/ja/news-FB101-ja-20260314-1400.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-14	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260314-1500	assets/scripts/p3/ru/news-FB101-ru-20260314-1500.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-15	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260315-1200	assets/scripts/p3/zh/news-FB101-zh-20260315-1200.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-15	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260315-1300	assets/scripts/p3/en/news-FB101-en-20260315-1300.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-15	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260315-1400	assets/scripts/p3/ja/news-FB101-ja-20260315-1400.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-15	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260315-1500	assets/scripts/p3/ru/news-FB101-ru-20260315-1500.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-16	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260316-1200	assets/scripts/p3/zh/news-FB101-zh-20260316-1200.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-16	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260316-1300	assets/scripts/p3/en/news-FB101-en-20260316-1300.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-16	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260316-1400	assets/scripts/p3/ja/news-FB101-ja-20260316-1400.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-16	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260316-1500	assets/scripts/p3/ru/news-FB101-ru-20260316-1500.md	written	ARC-ASH,ARC-REEF,ARC-GRID
+2026-03-17	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260317-1200	assets/scripts/p3/zh/news-FB101-zh-20260317-1200.md	written	ARC-LAKE,ARC-ASH,ARC-GRID
+2026-03-17	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260317-1300	assets/scripts/p3/en/news-FB101-en-20260317-1300.md	written	ARC-LAKE,ARC-ASH,ARC-GRID
+2026-03-17	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260317-1400	assets/scripts/p3/ja/news-FB101-ja-20260317-1400.md	written	ARC-LAKE,ARC-ASH,ARC-GRID
+2026-03-17	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260317-1500	assets/scripts/p3/ru/news-FB101-ru-20260317-1500.md	written	ARC-LAKE,ARC-ASH,ARC-GRID
+2026-03-18	Wednesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260318-1200	assets/scripts/p3/zh/news-FB101-zh-20260318-1200.md	written	ARC-LAKE,ARC-ASH
+2026-03-18	Wednesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260318-1300	assets/scripts/p3/en/news-FB101-en-20260318-1300.md	written	ARC-LAKE,ARC-ASH
+2026-03-18	Wednesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260318-1400	assets/scripts/p3/ja/news-FB101-ja-20260318-1400.md	written	ARC-LAKE,ARC-ASH
+2026-03-18	Wednesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260318-1500	assets/scripts/p3/ru/news-FB101-ru-20260318-1500.md	written	ARC-LAKE,ARC-ASH
+2026-03-19	Thursday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260319-1200	assets/scripts/p3/zh/news-FB101-zh-20260319-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-19	Thursday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260319-1300	assets/scripts/p3/en/news-FB101-en-20260319-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-19	Thursday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260319-1400	assets/scripts/p3/ja/news-FB101-ja-20260319-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-19	Thursday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260319-1500	assets/scripts/p3/ru/news-FB101-ru-20260319-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-20	Friday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260320-1200	assets/scripts/p3/zh/news-FB101-zh-20260320-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-20	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260320-1300	assets/scripts/p3/en/news-FB101-en-20260320-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-20	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260320-1400	assets/scripts/p3/ja/news-FB101-ja-20260320-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-20	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260320-1500	assets/scripts/p3/ru/news-FB101-ru-20260320-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-21	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260321-1200	assets/scripts/p3/zh/news-FB101-zh-20260321-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-21	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260321-1300	assets/scripts/p3/en/news-FB101-en-20260321-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-21	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260321-1400	assets/scripts/p3/ja/news-FB101-ja-20260321-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-21	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260321-1500	assets/scripts/p3/ru/news-FB101-ru-20260321-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-22	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260322-1200	assets/scripts/p3/zh/news-FB101-zh-20260322-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-22	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260322-1300	assets/scripts/p3/en/news-FB101-en-20260322-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-22	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260322-1400	assets/scripts/p3/ja/news-FB101-ja-20260322-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-22	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260322-1500	assets/scripts/p3/ru/news-FB101-ru-20260322-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-23	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260323-1200	assets/scripts/p3/zh/news-FB101-zh-20260323-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-23	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260323-1300	assets/scripts/p3/en/news-FB101-en-20260323-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-23	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260323-1400	assets/scripts/p3/ja/news-FB101-ja-20260323-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-23	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260323-1500	assets/scripts/p3/ru/news-FB101-ru-20260323-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-24	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260324-1200	assets/scripts/p3/zh/news-FB101-zh-20260324-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-24	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260324-1300	assets/scripts/p3/en/news-FB101-en-20260324-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-24	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260324-1400	assets/scripts/p3/ja/news-FB101-ja-20260324-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-24	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260324-1500	assets/scripts/p3/ru/news-FB101-ru-20260324-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-25	Wednesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260325-1200	assets/scripts/p3/zh/news-FB101-zh-20260325-1200.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-25	Wednesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260325-1300	assets/scripts/p3/en/news-FB101-en-20260325-1300.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-25	Wednesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260325-1400	assets/scripts/p3/ja/news-FB101-ja-20260325-1400.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-25	Wednesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260325-1500	assets/scripts/p3/ru/news-FB101-ru-20260325-1500.md	written	ARC-LAKE,ARC-RATE,ARC-WATER
+2026-03-26	Thursday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260326-1200	assets/scripts/p3/zh/news-FB101-zh-20260326-1200.md	written	ARC-RATE,ARC-GRID
+2026-03-26	Thursday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260326-1300	assets/scripts/p3/en/news-FB101-en-20260326-1300.md	written	ARC-RATE,ARC-GRID
+2026-03-26	Thursday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260326-1400	assets/scripts/p3/ja/news-FB101-ja-20260326-1400.md	written	ARC-RATE,ARC-GRID
+2026-03-26	Thursday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260326-1500	assets/scripts/p3/ru/news-FB101-ru-20260326-1500.md	written	ARC-RATE,ARC-GRID
+2026-03-27	Friday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260327-1200	assets/scripts/p3/zh/news-FB101-zh-20260327-1200.md	written	ARC-RATE,ARC-GRID
+2026-03-27	Friday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260327-1300	assets/scripts/p3/en/news-FB101-en-20260327-1300.md	written	ARC-RATE,ARC-GRID
+2026-03-27	Friday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260327-1400	assets/scripts/p3/ja/news-FB101-ja-20260327-1400.md	written	ARC-RATE,ARC-GRID
+2026-03-27	Friday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260327-1500	assets/scripts/p3/ru/news-FB101-ru-20260327-1500.md	written	ARC-RATE,ARC-GRID
+2026-03-28	Saturday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260328-1200	assets/scripts/p3/zh/news-FB101-zh-20260328-1200.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-28	Saturday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260328-1300	assets/scripts/p3/en/news-FB101-en-20260328-1300.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-28	Saturday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260328-1400	assets/scripts/p3/ja/news-FB101-ja-20260328-1400.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-28	Saturday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260328-1500	assets/scripts/p3/ru/news-FB101-ru-20260328-1500.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-29	Sunday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260329-1200	assets/scripts/p3/zh/news-FB101-zh-20260329-1200.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-29	Sunday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260329-1300	assets/scripts/p3/en/news-FB101-en-20260329-1300.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-29	Sunday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260329-1400	assets/scripts/p3/ja/news-FB101-ja-20260329-1400.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-29	Sunday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260329-1500	assets/scripts/p3/ru/news-FB101-ru-20260329-1500.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-30	Monday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260330-1200	assets/scripts/p3/zh/news-FB101-zh-20260330-1200.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-30	Monday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260330-1300	assets/scripts/p3/en/news-FB101-en-20260330-1300.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-30	Monday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260330-1400	assets/scripts/p3/ja/news-FB101-ja-20260330-1400.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-30	Monday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260330-1500	assets/scripts/p3/ru/news-FB101-ru-20260330-1500.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-31	Tuesday	FB-101	zh	zh	1200	720	725	5	7215	49m	五点简报	news-FB101-zh-20260331-1200	assets/scripts/p3/zh/news-FB101-zh-20260331-1200.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-31	Tuesday	FB-101	en	en	1300	780	785	5	9580	31m	Five-Minute Brief	news-FB101-en-20260331-1300	assets/scripts/p3/en/news-FB101-en-20260331-1300.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-31	Tuesday	FB-101	ja	ja	1400	840	845	5	11640	25m	五分間ニュース	news-FB101-ja-20260331-1400	assets/scripts/p3/ja/news-FB101-ja-20260331-1400.md	written	ARC-RATE,ARC-DROUGHT
+2026-03-31	Tuesday	FB-101	ru	ru	1500	900	905	5	15180	19m	Пятиминутный выпуск	news-FB101-ru-20260331-1500	assets/scripts/p3/ru/news-FB101-ru-20260331-1500.md	written	ARC-RATE,ARC-DROUGHT

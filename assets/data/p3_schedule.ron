@@ -446,7 +446,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260307-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260307-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -464,7 +464,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260307-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260307-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -482,7 +482,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260307-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260307-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -500,7 +500,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260307-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260307-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -518,7 +518,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260308-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260308-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -536,7 +536,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260308-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260308-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -554,7 +554,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260308-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260308-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -572,7 +572,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260308-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260308-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-REEF"],
   ),
   (
@@ -590,7 +590,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260309-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260309-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-COPPER", "ARC-ASH"],
   ),
   (
@@ -608,7 +608,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260309-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260309-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-COPPER", "ARC-ASH"],
   ),
   (
@@ -626,7 +626,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260309-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260309-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-COPPER", "ARC-ASH"],
   ),
   (
@@ -644,7 +644,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260309-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260309-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-COPPER", "ARC-ASH"],
   ),
   (
@@ -662,7 +662,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260310-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260310-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -680,7 +680,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260310-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260310-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -698,7 +698,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260310-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260310-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -716,7 +716,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260310-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260310-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -734,7 +734,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260311-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260311-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -752,7 +752,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260311-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260311-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -770,7 +770,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260311-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260311-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -788,7 +788,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260311-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260311-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-GRID", "ARC-ASH"],
   ),
   (
@@ -806,7 +806,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260312-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260312-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -824,7 +824,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260312-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260312-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -842,7 +842,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260312-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260312-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -860,7 +860,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260312-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260312-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -878,7 +878,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260313-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260313-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -896,7 +896,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260313-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260313-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -914,7 +914,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260313-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260313-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -932,7 +932,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260313-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260313-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -950,7 +950,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260314-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260314-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -968,7 +968,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260314-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260314-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -986,7 +986,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260314-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260314-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1004,7 +1004,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260314-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260314-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1022,7 +1022,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260315-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260315-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1040,7 +1040,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260315-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260315-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1058,7 +1058,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260315-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260315-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1076,7 +1076,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260315-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260315-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1094,7 +1094,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260316-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260316-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1112,7 +1112,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260316-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260316-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1130,7 +1130,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260316-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260316-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1148,7 +1148,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260316-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260316-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-ASH", "ARC-REEF", "ARC-GRID"],
   ),
   (
@@ -1166,7 +1166,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260317-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260317-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH", "ARC-GRID"],
   ),
   (
@@ -1184,7 +1184,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260317-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260317-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH", "ARC-GRID"],
   ),
   (
@@ -1202,7 +1202,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260317-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260317-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH", "ARC-GRID"],
   ),
   (
@@ -1220,7 +1220,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260317-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260317-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH", "ARC-GRID"],
   ),
   (
@@ -1238,7 +1238,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260318-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260318-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH"],
   ),
   (
@@ -1256,7 +1256,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260318-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260318-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH"],
   ),
   (
@@ -1274,7 +1274,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260318-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260318-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH"],
   ),
   (
@@ -1292,7 +1292,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260318-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260318-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-ASH"],
   ),
   (
@@ -1310,7 +1310,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260319-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260319-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1328,7 +1328,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260319-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260319-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1346,7 +1346,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260319-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260319-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1364,7 +1364,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260319-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260319-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1382,7 +1382,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260320-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260320-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1400,7 +1400,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260320-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260320-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1418,7 +1418,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260320-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260320-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1436,7 +1436,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260320-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260320-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1454,7 +1454,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260321-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260321-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1472,7 +1472,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260321-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260321-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1490,7 +1490,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260321-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260321-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1508,7 +1508,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260321-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260321-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1526,7 +1526,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260322-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260322-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1544,7 +1544,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260322-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260322-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1562,7 +1562,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260322-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260322-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1580,7 +1580,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260322-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260322-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1598,7 +1598,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260323-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260323-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1616,7 +1616,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260323-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260323-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1634,7 +1634,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260323-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260323-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1652,7 +1652,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260323-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260323-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1670,7 +1670,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260324-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260324-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1688,7 +1688,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260324-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260324-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1706,7 +1706,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260324-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260324-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1724,7 +1724,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260324-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260324-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1742,7 +1742,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260325-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260325-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1760,7 +1760,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260325-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260325-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1778,7 +1778,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260325-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260325-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1796,7 +1796,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260325-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260325-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-LAKE", "ARC-RATE", "ARC-WATER"],
   ),
   (
@@ -1814,7 +1814,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260326-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260326-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1832,7 +1832,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260326-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260326-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1850,7 +1850,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260326-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260326-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1868,7 +1868,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260326-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260326-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1886,7 +1886,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260327-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260327-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1904,7 +1904,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260327-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260327-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1922,7 +1922,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260327-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260327-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1940,7 +1940,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260327-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260327-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-GRID"],
   ),
   (
@@ -1958,7 +1958,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260328-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260328-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -1976,7 +1976,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260328-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260328-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -1994,7 +1994,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260328-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260328-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2012,7 +2012,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260328-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260328-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2030,7 +2030,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260329-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260329-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2048,7 +2048,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260329-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260329-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2066,7 +2066,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260329-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260329-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2084,7 +2084,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260329-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260329-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2102,7 +2102,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260330-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260330-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2120,7 +2120,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260330-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260330-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2138,7 +2138,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260330-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260330-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2156,7 +2156,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260330-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260330-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2174,7 +2174,7 @@
     program: "五点简报",
     script_id: "news-FB101-zh-20260331-1200",
     script_path: "assets/scripts/p3/zh/news-FB101-zh-20260331-1200.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2192,7 +2192,7 @@
     program: "Five-Minute Brief",
     script_id: "news-FB101-en-20260331-1300",
     script_path: "assets/scripts/p3/en/news-FB101-en-20260331-1300.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2210,7 +2210,7 @@
     program: "五分間ニュース",
     script_id: "news-FB101-ja-20260331-1400",
     script_path: "assets/scripts/p3/ja/news-FB101-ja-20260331-1400.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
   (
@@ -2228,7 +2228,7 @@
     program: "Пятиминутный выпуск",
     script_id: "news-FB101-ru-20260331-1500",
     script_path: "assets/scripts/p3/ru/news-FB101-ru-20260331-1500.md",
-    status: "planned",
+    status: "written",
     arcs: ["ARC-RATE", "ARC-DROUGHT"],
   ),
 ]
