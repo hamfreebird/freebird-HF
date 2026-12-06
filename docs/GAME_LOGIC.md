@@ -507,6 +507,7 @@ QSL 申请分三步：**填写校验 → 审核概率 → 邮路延迟到货**�
 对每个波段：
 
 - 生成至少 **240 个事件**（建议 260–300 个，留余量）。
+- P3 `p3_stations.tsv` 的 authored 台站作为覆盖层接入；只接已有 `written` 稿的服务语言，`planned` 不当作已播出、不加载文本。
 - 事件类型：
   - 广播节目块（AM）
   - SSB 通联（USB/LSB）
@@ -729,6 +730,8 @@ QSL 申请分三步：**填写校验 → 审核概率 → 邮路延迟到货**�
 - [`ROADMAP.md`](ROADMAP.md)：里程碑与验收。
 - [`../assets/images/README.md`](../assets/images/README.md)：房间/QSL 素材规格。
 - [`../assets/ATTRIBUTION.md`](../assets/ATTRIBUTION.md)：素材与 AI 生成说明。
+
+
 
 
 

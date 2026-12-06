@@ -1,0 +1,5 @@
+station_id	station_name	name_en	country	country_code	city	power_kw	language	frequency_khz	band	start_utc	start_min	end_min	duration_min	target	program	program_en	host	interval_signal	qsl	script_id_template
+FB-101	东华之声	Voice of Eastland	东华联邦	EH	澜京	300.0	zh	7215	49m	1200	720	725	5	东华、南洋、全球华人	五点简报	Five-Minute Brief	林晚舟	三声钟 + 澜江号子 8 秒	澜京邮政 101 信箱	news-FB101-zh-{date}-1200
+FB-101	东华之声	Voice of Eastland	东华联邦	EH	澜京	300.0	en	9580	31m	1300	780	785	5	全球	Five-Minute Brief	Five-Minute Brief	Daniel Fox	三声钟 + 澜江号子 8 秒	澜京邮政 101 信箱	news-FB101-en-{date}-1300
+FB-101	东华之声	Voice of Eastland	东华联邦	EH	澜京	300.0	ja	11640	25m	1400	840	845	5	日升、日侨	五分間ニュース	Five-Minute News	森川葵	三声钟 + 澜江号子 8 秒	澜京邮政 101 信箱	news-FB101-ja-{date}-1400
+FB-101	东华之声	Voice of Eastland	东华联邦	EH	澜京	300.0	ru	15180	19m	1500	900	905	5	罗西亚、北陆	Пятиминутный выпуск	Five-Minute Bulletin	Ольга Петрова	三声钟 + 澜江号子 8 秒	澜京邮政 101 信箱	news-FB101-ru-{date}-1500

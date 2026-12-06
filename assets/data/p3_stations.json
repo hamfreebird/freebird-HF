@@ -1,0 +1,103 @@
+{
+  "id": "FB-101",
+  "name": "东华之声",
+  "name_en": "Voice of Eastland",
+  "callsign": "FB-101",
+  "kind": "Broadcast",
+  "kind_id": "broadcast",
+  "country": "东华联邦",
+  "country_code": "EH",
+  "city": "澜京",
+  "tx_sites": [
+    {
+      "name": "澜京",
+      "lat": 34.5,
+      "lon": 118.2
+    },
+    {
+      "name": "明港",
+      "lat": 38.9,
+      "lon": 121.6
+    },
+    {
+      "name": "榕川",
+      "lat": 23.1,
+      "lon": 113.3
+    }
+  ],
+  "power_kw": 300.0,
+  "antenna_gain_db": 12.0,
+  "modulation": "Am",
+  "bandwidth_hz": 9000.0,
+  "languages": [
+    "zh",
+    "en",
+    "ja",
+    "ru"
+  ],
+  "interval_signal": "三声钟 + 澜江号子 8 秒",
+  "qsl": "澜京邮政 101 信箱",
+  "tags": [
+    "news",
+    "public_service",
+    "international"
+  ],
+  "services": [
+    {
+      "language": "zh",
+      "service": "zh",
+      "frequency_khz": 7215,
+      "band": "49m",
+      "start_utc": "1200",
+      "start_min": 720,
+      "end_min": 725,
+      "duration_min": 5,
+      "target": "东华、南洋、全球华人",
+      "program": "五点简报",
+      "program_en": "Five-Minute Brief",
+      "host": "林晚舟"
+    },
+    {
+      "language": "en",
+      "service": "en",
+      "frequency_khz": 9580,
+      "band": "31m",
+      "start_utc": "1300",
+      "start_min": 780,
+      "end_min": 785,
+      "duration_min": 5,
+      "target": "全球",
+      "program": "Five-Minute Brief",
+      "program_en": "Five-Minute Brief",
+      "host": "Daniel Fox"
+    },
+    {
+      "language": "ja",
+      "service": "ja",
+      "frequency_khz": 11640,
+      "band": "25m",
+      "start_utc": "1400",
+      "start_min": 840,
+      "end_min": 845,
+      "duration_min": 5,
+      "target": "日升、日侨",
+      "program": "五分間ニュース",
+      "program_en": "Five-Minute News",
+      "host": "森川葵"
+    },
+    {
+      "language": "ru",
+      "service": "ru",
+      "frequency_khz": 15180,
+      "band": "19m",
+      "start_utc": "1500",
+      "start_min": 900,
+      "end_min": 905,
+      "duration_min": 5,
+      "target": "罗西亚、北陆",
+      "program": "Пятиминутный выпуск",
+      "program_en": "Five-Minute Bulletin",
+      "host": "Ольга Петрова"
+    }
+  ]
+}

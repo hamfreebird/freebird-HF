@@ -4,8 +4,9 @@
 //! 24-hour cycle. Frequencies and propagation are physically plausible, but
 //! every station, region, call sign and programme is invented.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::f32::consts::TAU;
+use std::fs;
 use std::sync::Arc;
 
 use num_complex::Complex32;
@@ -585,7 +586,94 @@ fn generate_world(content: &ContentLibrary) -> Vec<WorldStation> {
             ));
         }
     }
+    stations.extend(load_p3_stations(content, &mut cache));
     stations
+}
+
+fn load_p3_stations(content: &ContentLibrary, cache: &mut ProgramCache) -> Vec<WorldStation> {
+    let Ok(text) = fs::read_to_string("assets/data/p3_stations.tsv") else {
+        return Vec::new();
+    };
+    let written = written_p3_languages();
+    let mut stations = Vec::new();
+    for (index, line) in text.lines().enumerate() {
+        if index == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let fields: Vec<&str> = line.split('\t').collect();
+        if fields.len() < 16 {
+            continue;
+        }
+        if !written.is_empty() && !written.contains(fields[7]) {
+            continue;
+        }
+        let Ok(freq) = fields[8].parse::<u64>() else {
+            continue;
+        };
+        let Ok(power) = fields[6].parse::<f32>() else {
+            continue;
+        };
+        let Ok(start) = fields[11].parse::<u16>() else {
+            continue;
+        };
+        let Ok(end) = fields[12].parse::<u16>() else {
+            continue;
+        };
+        let language = fields[7];
+        let program = fields[15];
+        stations.push(WorldStation::new(
+            format!("{} · {}", fields[1], program),
+            fields[3].to_string(),
+            fields[5].to_string(),
+            34.5,
+            118.2,
+            language.to_string(),
+            freq * 1_000,
+            Mode::Am,
+            power,
+            Schedule {
+                start_min: start,
+                end_min: end.max(start + 1),
+            },
+            ProgramKind::News,
+            0x5033_0000 + index as u32,
+            content,
+            cache,
+            false,
+        ));
+    }
+    stations
+}
+
+fn written_p3_languages() -> HashSet<&'static str> {
+    let Ok(text) = fs::read_to_string("assets/data/p3_schedule.tsv") else {
+        return HashSet::new();
+    };
+    let mut languages = HashSet::new();
+    for (index, line) in text.lines().enumerate() {
+        if index == 0 {
+            continue;
+        }
+        let fields: Vec<&str> = line.split('\t').collect();
+        if fields.len() > 14 && fields[14] == "written" {
+            match fields[3] {
+                "zh" => {
+                    languages.insert("zh");
+                }
+                "en" => {
+                    languages.insert("en");
+                }
+                "ja" => {
+                    languages.insert("ja");
+                }
+                "ru" => {
+                    languages.insert("ru");
+                }
+                _ => {}
+            }
+        }
+    }
+    languages
 }
 
 fn noise_dbfs(freq_hz: f32) -> f32 {
@@ -692,6 +780,17 @@ mod tests {
                 .count();
             assert!(count >= EVENTS_PER_BAND, "{} has {count} events", band.name);
         }
+    }
+
+    #[test]
+    fn p3_authored_station_is_present() {
+        let world = World::new();
+        assert!(
+            world
+                .stations
+                .iter()
+                .any(|station| station.name.contains("东华之声"))
+        );
     }
 
     #[test]
