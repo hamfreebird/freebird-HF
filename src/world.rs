@@ -16,7 +16,7 @@ use time::OffsetDateTime;
 
 use crate::calendar;
 use crate::content::ContentLibrary;
-use crate::radio::{BANDS, IQ_SAMPLE_RATE, Mode};
+use crate::radio::{BANDS, IQ_SAMPLE_RATE, Mode, band_for_freq};
 use crate::station::StationView;
 
 const PROGRAM_RATE: f32 = 12_000.0;
@@ -200,6 +200,7 @@ struct WorldStation {
     power_kw: f32,
     schedule: Schedule,
     program_kind: ProgramKind,
+    band: String,
     jammed: bool,
     day: Option<u8>,
     qso_seed: u64,
@@ -232,6 +233,7 @@ impl WorldStation {
         power_kw: f32,
         schedule: Schedule,
         program_kind: ProgramKind,
+        band: String,
         day: Option<u8>,
         qso_seed: u64,
         qso_duration: u16,
@@ -257,6 +259,7 @@ impl WorldStation {
             power_kw,
             schedule,
             program_kind,
+            band,
             jammed,
             day,
             qso_seed,
@@ -470,10 +473,7 @@ impl World {
                     let count = self
                         .stations
                         .iter()
-                        .filter(|station| {
-                            station.frequency_hz >= band.start_hz
-                                && station.frequency_hz < band.end_hz
-                        })
+                        .filter(|station| station.band == band.name)
                         .count();
                     (band.name.to_string(), count)
                 })
@@ -681,6 +681,7 @@ fn generate_world(content: &ContentLibrary) -> Vec<WorldStation> {
                 power_kw,
                 Schedule { start_min, end_min },
                 program_kind,
+                band.name.to_string(),
                 None,
                 if is_qso { seed as u64 } else { 0 },
                 if is_qso { duration } else { 0 },
@@ -757,6 +758,9 @@ fn load_p3_stations(content: &ContentLibrary, cache: &mut ProgramCache) -> Vec<W
                 end_min: end.max(start + 1),
             },
             ProgramKind::News,
+            band_for_freq(freq * 1_000)
+                .map(|band| band.name.to_string())
+                .unwrap_or_else(|| "OUT".into()),
             Some(day),
             0,
             0,
@@ -869,9 +873,7 @@ mod tests {
             let count = world
                 .stations
                 .iter()
-                .filter(|station| {
-                    station.frequency_hz >= band.start_hz && station.frequency_hz < band.end_hz
-                })
+                .filter(|station| station.band == band.name)
                 .count();
             assert!(count >= EVENTS_PER_BAND, "{} has {count} events", band.name);
         }
