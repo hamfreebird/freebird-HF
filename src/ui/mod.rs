@@ -83,6 +83,7 @@ pub struct UiState {
     pub radio: Arc<RadioState>,
     pub snapshot: Arc<Mutex<Snapshot>>,
     pub audio: OutputInfo,
+    cat_sfx: Option<crate::audio::SfxPlayer>,
     panadapter: Panadapter,
     room_texture: Option<egui::TextureHandle>,
     cjk_loaded: bool,
@@ -117,15 +118,22 @@ pub struct UiState {
 }
 
 impl UiState {
-    pub fn new(radio: Arc<RadioState>, snapshot: Arc<Mutex<Snapshot>>, audio: OutputInfo) -> Self {
+    pub fn new(
+        radio: Arc<RadioState>,
+        snapshot: Arc<Mutex<Snapshot>>,
+        audio: OutputInfo,
+        cat_sfx: Option<crate::audio::SfxPlayer>,
+    ) -> Self {
         let game = Game::new();
         let show_tutorial = false;
         radio.set_paused(true);
-        audio.set_muted(true);
+        audio.set_receiver_muted(true);
+        audio.set_pause_muted(true);
         Self {
             radio,
             snapshot,
             audio,
+            cat_sfx,
             panadapter: Panadapter::default(),
             room_texture: None,
             cjk_loaded: false,
@@ -244,9 +252,8 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
 
     let io_active = state.screen == Screen::Playing;
     state.radio.set_paused(!io_active);
-    state
-        .audio
-        .set_muted(!io_active || !state.game.audio_enabled());
+    state.audio.set_receiver_muted(!state.game.audio_enabled());
+    state.audio.set_pause_muted(!io_active);
 
     let radio = state.radio.clone();
     let snap = state.snapshot.lock().unwrap().clone();
@@ -267,12 +274,15 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
     }
 
     state.game.tick(time.delta_secs());
+    if let Some(sfx) = state.cat_sfx.as_mut() {
+        sfx.tick();
+    }
     state.game.update_from_snapshot(&snap);
 
     if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
         state.screen = Screen::Pause;
         state.radio.set_paused(true);
-        state.audio.set_muted(true);
+        state.audio.set_pause_muted(true);
         screens::draw(ctx, &mut state, &snap, &radio);
         return;
     }
@@ -818,7 +828,12 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
         state.screen = Screen::Tasks;
     }
     if room_action.cat {
-        state.transient_message = "喵～（猫叫素材待接入）".into();
+        if let Some(sfx) = state.cat_sfx.as_mut() {
+            sfx.play();
+            state.transient_message = "喵～".into();
+        } else {
+            state.transient_message = "猫叫素材未加载".into();
+        }
     }
     if room_action.prev_page {
         state.qsl_page = state.qsl_page.saturating_sub(1);

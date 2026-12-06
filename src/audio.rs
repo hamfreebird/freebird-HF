@@ -119,7 +119,8 @@ pub struct OutputInfo {
     pub channels: u16,
     pub ok: bool,
     pub stats: Arc<AudioStats>,
-    muted: Arc<AtomicBool>,
+    receiver_muted: Arc<AtomicBool>,
+    pause_muted: Arc<AtomicBool>,
 }
 
 impl OutputInfo {
@@ -130,16 +131,23 @@ impl OutputInfo {
             channels: 2,
             ok: false,
             stats: Arc::new(AudioStats::default()),
-            muted: Arc::new(AtomicBool::new(false)),
+            receiver_muted: Arc::new(AtomicBool::new(false)),
+            pause_muted: Arc::new(AtomicBool::new(false)),
         }
     }
 
-    pub fn set_muted(&self, muted: bool) {
-        self.muted.store(muted, Ordering::Relaxed);
+    /// Mute only the receiver, leaving one-shot SFX (cat meow) audible.
+    pub fn set_receiver_muted(&self, muted: bool) {
+        self.receiver_muted.store(muted, Ordering::Relaxed);
+    }
+
+    /// Mute everything, including SFX; used by the pause screen.
+    pub fn set_pause_muted(&self, muted: bool) {
+        self.pause_muted.store(muted, Ordering::Relaxed);
     }
 
     pub fn is_muted(&self) -> bool {
-        self.muted.load(Ordering::Relaxed)
+        self.receiver_muted.load(Ordering::Relaxed) || self.pause_muted.load(Ordering::Relaxed)
     }
 }
 
@@ -158,13 +166,13 @@ impl Output {
 
 /// Open the default output device on a dedicated thread and keep the stream
 /// alive for the lifetime of the process.
-pub fn start_output(consumer: Consumer) -> Output {
+pub fn start_output(consumer: Consumer, sfx: Consumer) -> Output {
     let (tx, rx) = mpsc::channel();
     let (start_tx, start_rx) = mpsc::channel();
     thread::Builder::new()
         .name("freebird-audio".into())
         .spawn(move || {
-            match open_stream(consumer) {
+            match open_stream(consumer, sfx) {
                 Ok((info, stream)) => {
                     let _ = tx.send(info);
                     // Wait for the DSP thread to prefill the ring, then start audio.
@@ -189,7 +197,10 @@ pub fn start_output(consumer: Consumer) -> Output {
     Output { info, start_tx }
 }
 
-fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stream)> {
+fn open_stream(
+    mut consumer: Consumer,
+    mut sfx: Consumer,
+) -> anyhow::Result<(OutputInfo, cpal::Stream)> {
     let host = cpal::default_host();
     let device = host
         .default_output_device()
@@ -205,7 +216,8 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
     let config: StreamConfig = chosen.config();
     let channels = config.channels as usize;
     let stats = Arc::new(AudioStats::default());
-    let muted = Arc::new(AtomicBool::new(false));
+    let receiver_muted = Arc::new(AtomicBool::new(false));
+    let pause_muted = Arc::new(AtomicBool::new(false));
 
     let err_stats = stats.clone();
     let err_fn = move |err| {
@@ -214,12 +226,21 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
     };
 
     let data_stats = stats.clone();
-    let data_muted = muted.clone();
+    let data_receiver_muted = receiver_muted.clone();
+    let data_pause_muted = pause_muted.clone();
     let stream = match sample_format {
         SampleFormat::F32 => device.build_output_stream::<f32, _, _>(
             &config,
             move |data: &mut [f32], _| {
-                fill_f32(data, &mut consumer, &data_stats, &data_muted, channels);
+                fill_f32(
+                    data,
+                    &mut consumer,
+                    &mut sfx,
+                    &data_stats,
+                    &data_receiver_muted,
+                    &data_pause_muted,
+                    channels,
+                );
             },
             err_fn,
             None,
@@ -227,7 +248,15 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
         SampleFormat::I16 => device.build_output_stream::<i16, _, _>(
             &config,
             move |data: &mut [i16], _| {
-                fill_i16(data, &mut consumer, &data_stats, &data_muted, channels);
+                fill_i16(
+                    data,
+                    &mut consumer,
+                    &mut sfx,
+                    &data_stats,
+                    &data_receiver_muted,
+                    &data_pause_muted,
+                    channels,
+                );
             },
             err_fn,
             None,
@@ -241,7 +270,8 @@ fn open_stream(mut consumer: Consumer) -> anyhow::Result<(OutputInfo, cpal::Stre
         channels: config.channels,
         ok: true,
         stats,
-        muted,
+        receiver_muted,
+        pause_muted,
     };
 
     Ok((info, stream))
@@ -276,22 +306,35 @@ fn pick_config(
 
 fn fill_f32(
     data: &mut [f32],
-    consumer: &mut Consumer,
+    receiver: &mut Consumer,
+    sfx: &mut Consumer,
     stats: &AudioStats,
-    muted: &AtomicBool,
+    receiver_muted: &AtomicBool,
+    pause_muted: &AtomicBool,
     channels: usize,
 ) {
     stats
         .frames
         .fetch_add((data.len() / channels.max(1)) as u64, Ordering::Relaxed);
-    let silent = muted.load(Ordering::Relaxed);
+    let receiver_silent = receiver_muted.load(Ordering::Relaxed);
+    let all_silent = pause_muted.load(Ordering::Relaxed);
     let mut peak = 0.0f32;
     for frame in data.chunks_mut(channels.max(1)) {
-        let sample = consumer.pop().unwrap_or_else(|| {
-            stats.underruns.fetch_add(1, Ordering::Relaxed);
+        let rx = match receiver.pop() {
+            Some(sample) => sample,
+            None => {
+                if !all_silent && !receiver_silent {
+                    stats.underruns.fetch_add(1, Ordering::Relaxed);
+                }
+                0.0
+            }
+        };
+        let fx = sfx.pop().unwrap_or(0.0);
+        let sample = if all_silent {
             0.0
-        });
-        let sample = if silent { 0.0 } else { sample };
+        } else {
+            (if receiver_silent { 0.0 } else { rx } + fx).clamp(-1.0, 1.0)
+        };
         peak = peak.max(sample.abs());
         for out in frame.iter_mut() {
             *out = sample;
@@ -302,22 +345,35 @@ fn fill_f32(
 
 fn fill_i16(
     data: &mut [i16],
-    consumer: &mut Consumer,
+    receiver: &mut Consumer,
+    sfx: &mut Consumer,
     stats: &AudioStats,
-    muted: &AtomicBool,
+    receiver_muted: &AtomicBool,
+    pause_muted: &AtomicBool,
     channels: usize,
 ) {
     stats
         .frames
         .fetch_add((data.len() / channels.max(1)) as u64, Ordering::Relaxed);
-    let silent = muted.load(Ordering::Relaxed);
+    let receiver_silent = receiver_muted.load(Ordering::Relaxed);
+    let all_silent = pause_muted.load(Ordering::Relaxed);
     let mut peak = 0.0f32;
     for frame in data.chunks_mut(channels.max(1)) {
-        let sample = consumer.pop().unwrap_or_else(|| {
-            stats.underruns.fetch_add(1, Ordering::Relaxed);
+        let rx = match receiver.pop() {
+            Some(sample) => sample,
+            None => {
+                if !all_silent && !receiver_silent {
+                    stats.underruns.fetch_add(1, Ordering::Relaxed);
+                }
+                0.0
+            }
+        };
+        let fx = sfx.pop().unwrap_or(0.0);
+        let sample = if all_silent {
             0.0
-        });
-        let sample = if silent { 0.0 } else { sample };
+        } else {
+            (if receiver_silent { 0.0 } else { rx } + fx).clamp(-1.0, 1.0)
+        };
         peak = peak.max(sample.abs());
         let value = (sample.clamp(-1.0, 1.0) * i16::MAX as f32) as i16;
         for out in frame.iter_mut() {
@@ -325,4 +381,90 @@ fn fill_i16(
         }
     }
     stats.peak.fetch_max(peak.to_bits(), Ordering::Relaxed);
+}
+
+/// One-shot SFX player feeding the independent SFX ring. The UI pushes a
+/// small chunk each frame so the ring never overflows.
+pub struct SfxPlayer {
+    producer: Producer,
+    samples: Vec<f32>,
+    offset: usize,
+    active: bool,
+}
+
+impl SfxPlayer {
+    pub fn load(producer: Producer, path: &str, out_rate: u32) -> Option<Self> {
+        let bytes = std::fs::read(path).ok()?;
+        let mut source = Vec::with_capacity(bytes.len() / 4);
+        for chunk in bytes.as_chunks::<4>().0 {
+            source.push(f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]));
+        }
+        if source.len() < 2 {
+            return None;
+        }
+        let rms =
+            (source.iter().map(|sample| sample * sample).sum::<f32>() / source.len() as f32).sqrt();
+        let gain = if rms > 1e-6 { 0.16 / rms } else { 1.0 };
+        for sample in &mut source {
+            *sample = (*sample * gain).clamp(-0.8, 0.8);
+        }
+        let samples = if out_rate == 12_000 {
+            source
+        } else {
+            let ratio = out_rate as f64 / 12_000.0;
+            let length = (source.len() as f64 * ratio).round() as usize;
+            let mut resampled = Vec::with_capacity(length);
+            for index in 0..length {
+                let pos = index as f64 / ratio;
+                let base = pos.floor() as usize;
+                let frac = (pos - base as f64) as f32;
+                let a = source[base.min(source.len() - 1)];
+                let b = source[(base + 1).min(source.len() - 1)];
+                resampled.push(a + (b - a) * frac);
+            }
+            resampled
+        };
+        // Keep the one-shot short enough for the SPSC ring.
+        let max_len = (out_rate as usize / 2).max(1);
+        let samples = samples.into_iter().take(max_len).collect();
+        Some(Self {
+            producer,
+            samples,
+            offset: 0,
+            active: false,
+        })
+    }
+
+    pub fn play(&mut self) {
+        self.offset = 0;
+        self.active = true;
+    }
+
+    pub fn tick(&mut self) -> usize {
+        if !self.active {
+            return 0;
+        }
+        let end = (self.offset + 1024).min(self.samples.len());
+        let pushed = self.producer.push_slice(&self.samples[self.offset..end]);
+        self.offset += pushed;
+        if self.offset >= self.samples.len() {
+            self.active = false;
+        }
+        pushed
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cc0_cat_meow_loads_and_plays() {
+        let (producer, _consumer) = ring();
+        let mut player = SfxPlayer::load(producer, "assets/sfx/cat_meow_12k.pcm", 48_000)
+            .expect("CC0 cat meow PCM");
+        assert!(player.samples.len() > 1_000);
+        player.play();
+        assert!(player.active);
+        assert!(player.tick() > 0);
+    }
 }

@@ -26,6 +26,10 @@
 | `m65_playing.png` | M6.5 主页面：棕色任务框、放大时钟、可翻页 QSL 墙 |
 | `m65_pause.png` | M6.5 暂停菜单：继续/创建存档/读取存档/设置/退出主菜单 |
 | `m65_qsl.png` | M6.5 嵌入 QSL 申请页：类型标签、日志选择、在途列表 |
+| `m65_world.png` | M6.5 程序化世界：3600 事件、每波段 240/日 |
+| `m65_qsl_wall.png` | M6.5 QSL 墙：到货卡、棕色任务框、页码 |
+| `m65_qsl_detail.png` | M6.5 QSL 详情页（嵌入） |
+| `m65_cat.png` | M6.5 猫点击（CC0 音效通道） |
 | `bevy_probe_ui.png` | Bevy 0.20.1 + bevy_egui 环境探针（中文 + 动态纹理） |
 | `solar_sample.xml` | hamqsl/N0NBH 太阳能数据快照（SFI 108 / A3 / K2 / SSN 80） |
 
@@ -38,6 +42,8 @@ ffmpeg -t 15 -i "<cnr-m3u8>" ...   # 央广采样到 assets/test_news/（gitigno
 ```
 
 > 时间：2026-12-03。音频版权归原权利人，仅本地验证使用。
+
+
 
 
 

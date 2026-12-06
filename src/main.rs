@@ -28,8 +28,10 @@ fn main() -> anyhow::Result<()> {
     let station = station::StationWorld::new();
     let world = world::World::new();
     let (producer, consumer) = audio::ring();
-    let output = audio::start_output(consumer);
+    let (sfx_producer, sfx_consumer) = audio::ring();
+    let output = audio::start_output(consumer, sfx_consumer);
     let out_rate = output.info.sample_rate;
+    let cat_sfx = audio::SfxPlayer::load(sfx_producer, "assets/sfx/cat_meow_12k.pcm", out_rate);
     dsp::spawn(
         radio_state.clone(),
         snapshot.clone(),
@@ -56,7 +58,12 @@ fn main() -> anyhow::Result<()> {
         .add_plugins(DefaultPlugins.set(window).set(render_plugin()))
         .insert_resource(ClearColor(Color::srgb(0.008, 0.012, 0.02)))
         .add_plugins(EguiPlugin::default())
-        .insert_resource(ui::UiState::new(radio_state, snapshot, output.info))
+        .insert_resource(ui::UiState::new(
+            radio_state,
+            snapshot,
+            output.info,
+            cat_sfx,
+        ))
         .add_systems(Startup, ui::setup)
         .add_systems(EguiPrimaryContextPass, ui::ui_system)
         .run();

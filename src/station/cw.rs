@@ -9,7 +9,7 @@ use crate::radio::Mode;
 use super::{CW_FREQ_HZ, IQ_RATE, StationInfo, StationView, view_for};
 
 const WPM: f32 = 18.0;
-const MESSAGE: &str = "CQ CQ DE BG1ABC K";
+const MESSAGE: &str = "CQ CQ DE FB-101 K";
 
 pub struct CwStation {
     info: StationInfo,

@@ -6,6 +6,7 @@
 |---|---|---|---|
 | `assets/images/windows.png` | Freebird HF 项目作者（手绘） | Apache-2.0 | 备用窗户/八木天线插画（当前房间不显示） |
 | `assets/images/room_base.png` | FLUX.3 Image Klein 本地生成，项目作者筛选/裁切 | FLUX Kommunity License（Output）；项目内 Apache-2.0 | 4:1 房间背景；AI 生成，详见下方说明 |
+| `assets/sfx/cat_meow_cc0.mp3` / `cat_meow_12k.pcm` | skymary（Freesound 412017） | CC0 1.0 | 猫叫 UI 音效；原始 mp3 + 12 kHz PCM |
 
 第三方素材必须兼容 Apache-2.0 并在此登记；仓库不接受来源不明、需要署名但未署名或禁止商用的素材。
 

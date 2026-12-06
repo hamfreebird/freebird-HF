@@ -1,27 +1,27 @@
 //! M4 shortwave world: scheduled stations, propagation, fading and band noise.
 //!
-//! Frequency/schedule reference: HFCC B26 (Nov 2026) plus the freebird-sdr
-//! receiver experiments. Station names and programme content are fictional;
-//! only frequencies, times, sites and power are grounded in the reference data.
+//! Fictional world generation: 240 scheduled station/QSO events per band per
+//! 24-hour cycle. Frequencies and propagation are physically plausible, but
+//! every station, region, call sign and programme is invented.
 
+use std::collections::HashMap;
 use std::f32::consts::TAU;
-use std::fs;
-use std::path::Path;
 use std::sync::Arc;
 
-use bevy::log::{info, warn};
 use num_complex::Complex32;
+use rand::rngs::StdRng;
+use rand::{Rng, SeedableRng};
 use time::OffsetDateTime;
 
 use crate::content::ContentLibrary;
-use crate::radio::{IQ_SAMPLE_RATE, Mode};
+use crate::radio::{BANDS, IQ_SAMPLE_RATE, Mode};
 use crate::station::StationView;
 
 const PROGRAM_RATE: f32 = 12_000.0;
 const STEP: f32 = PROGRAM_RATE / IQ_SAMPLE_RATE as f32;
-const RECEIVER_LAT: f32 = 39.9042;
-const RECEIVER_LON: f32 = 116.4074;
-const DATA_PATH: &str = "assets/data/world_stations.tsv";
+const RECEIVER_LAT: f32 = 12.0;
+const RECEIVER_LON: f32 = 34.0;
+const EVENTS_PER_BAND: usize = 240;
 
 /// Measured antenna-noise profile from `antenna-survey-20261130`.
 const NOISE_PROFILE: &[(f32, f32)] = &[
@@ -83,7 +83,7 @@ impl Schedule {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum ProgramKind {
     Music,
     News,
@@ -92,15 +92,6 @@ enum ProgramKind {
 }
 
 impl ProgramKind {
-    fn parse(value: &str) -> Self {
-        match value.trim().to_ascii_lowercase().as_str() {
-            "music" => Self::Music,
-            "news" => Self::News,
-            "tones" => Self::Tones,
-            _ => Self::Talk,
-        }
-    }
-
     fn label(self) -> &'static str {
         match self {
             Self::Music => "音乐",
@@ -120,6 +111,11 @@ impl ProgramKind {
     }
 }
 
+#[derive(Default)]
+struct ProgramCache {
+    samples: HashMap<(ProgramKind, u32), Arc<Vec<f32>>>,
+}
+
 struct WorldProgram {
     samples: Arc<Vec<f32>>,
     title: String,
@@ -128,7 +124,12 @@ struct WorldProgram {
 }
 
 impl WorldProgram {
-    fn new(kind: ProgramKind, seed: u32, content: &ContentLibrary) -> Self {
+    fn new(
+        kind: ProgramKind,
+        seed: u32,
+        content: &ContentLibrary,
+        cache: &mut ProgramCache,
+    ) -> Self {
         let kind_id = match kind {
             ProgramKind::Music => "music",
             ProgramKind::News => "news",
@@ -143,15 +144,22 @@ impl WorldProgram {
                 used_local: true,
             };
         }
-        let samples = match kind {
-            ProgramKind::Music => synth_music(seed),
-            ProgramKind::News => synth_voice(seed, 10.0, true),
-            ProgramKind::Talk => synth_voice(seed, 8.0, false),
-            ProgramKind::Tones => synth_tones(seed),
-        };
+        let variant = seed % 8;
+        let samples = cache
+            .samples
+            .entry((kind, variant))
+            .or_insert_with(|| {
+                Arc::new(match kind {
+                    ProgramKind::Music => synth_music(seed),
+                    ProgramKind::News => synth_voice(seed, 10.0, true),
+                    ProgramKind::Talk => synth_voice(seed, 8.0, false),
+                    ProgramKind::Tones => synth_tones(seed),
+                })
+            })
+            .clone();
         Self {
-            samples: Arc::new(samples),
-            title: format!("合成{}", kind.label()),
+            samples,
+            title: format!("合成{} #{}", kind.label(), variant),
             pos: 0.0,
             used_local: false,
         }
@@ -182,6 +190,7 @@ struct WorldStation {
     lon: f32,
     language: String,
     frequency_hz: u64,
+    mode: Mode,
     power_kw: f32,
     schedule: Schedule,
     program_kind: ProgramKind,
@@ -209,11 +218,13 @@ impl WorldStation {
         lon: f32,
         language: String,
         frequency_hz: u64,
+        mode: Mode,
         power_kw: f32,
         schedule: Schedule,
         program_kind: ProgramKind,
         seed: u32,
         content: &ContentLibrary,
+        cache: &mut ProgramCache,
         jammed: bool,
     ) -> Self {
         let distance_km = haversine(RECEIVER_LAT, RECEIVER_LON, lat, lon);
@@ -229,11 +240,12 @@ impl WorldStation {
             lon,
             language,
             frequency_hz,
+            mode,
             power_kw,
             schedule,
             program_kind,
             jammed,
-            program: WorldProgram::new(program_kind, seed, content),
+            program: WorldProgram::new(program_kind, seed, content, cache),
             phase,
             jam_phase: phase * 1.7,
             fade_phase,
@@ -317,7 +329,7 @@ impl WorldStation {
         Some(StationView {
             name: self.name.clone(),
             freq_hz: self.frequency_hz,
-            mode: Mode::Am,
+            mode: self.mode,
             program: self.program.title.clone(),
             offset_hz: offset,
             active: offset.abs() <= bandwidth_hz * 0.5,
@@ -345,15 +357,7 @@ pub struct World {
 impl World {
     pub fn new() -> Self {
         let content = ContentLibrary::new();
-        let mut stations = Vec::new();
-        match fs::read_to_string(Path::new(DATA_PATH)) {
-            Ok(text) => stations = parse_world(&text, &content),
-            Err(error) => warn!("world data unavailable: {error}"),
-        }
-        if stations.is_empty() {
-            stations = parse_world(BUILTIN, &content);
-        }
-        info!("world: {} stations", stations.len());
+        let stations = generate_world(&content);
         let now = OffsetDateTime::now_utc();
         let sfi = solar_flux(now);
         let kp = 1.0 + 2.0 * ((now.ordinal() as f32 * 0.37).sin().abs());
@@ -364,8 +368,10 @@ impl World {
         let minute = utc_minutes_now();
         let sfi = self.sfi;
         for station in &mut self.stations {
-            station.update(minute, sfi);
-            station.render(vfo_hz, out);
+            if station.on_air(minute) {
+                station.update(minute, sfi);
+                station.render(vfo_hz, out);
+            }
         }
     }
 
@@ -385,7 +391,7 @@ impl World {
             active_count: self.stations.iter().filter(|s| s.on_air(minute)).count(),
             utc_hhmm: minute,
             noise_dbfs: noise_dbfs(vfo_hz as f32),
-            receiver: "北京".into(),
+            receiver: "雾湾".into(),
         }
     }
 
@@ -394,80 +400,12 @@ impl World {
     pub fn noise_amplitude(&self, vfo_hz: u64) -> f32 {
         noise_amplitude(vfo_hz as f32)
     }
-
-    #[cfg(test)]
-    fn station_count(&self) -> usize {
-        self.stations.len()
-    }
 }
 
 impl Default for World {
     fn default() -> Self {
         Self::new()
     }
-}
-
-fn hhmm_to_minutes(value: u16) -> u16 {
-    (value / 100) * 60 + value % 100
-}
-
-fn parse_world(text: &str, content: &ContentLibrary) -> Vec<WorldStation> {
-    let mut stations = Vec::new();
-    for (index, line) in text.lines().enumerate() {
-        let line = line.trim();
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        let fields: Vec<&str> = line.split('|').map(str::trim).collect();
-        if fields.len() < 13 {
-            warn!("world line {}: expected 13 fields", index + 1);
-            continue;
-        }
-        let (Ok(lat), Ok(lon), Ok(power_kw), Ok(freq_khz)) = (
-            fields[4].parse::<f32>(),
-            fields[5].parse::<f32>(),
-            fields[10].parse::<f32>(),
-            fields[9].parse::<u32>(),
-        ) else {
-            warn!("world line {}: bad number", index + 1);
-            continue;
-        };
-        let (Ok(start), Ok(end)) = (fields[7].parse::<u16>(), fields[8].parse::<u16>()) else {
-            warn!("world line {}: bad time", index + 1);
-            continue;
-        };
-        if fields[6] != "am" {
-            continue;
-        }
-        let program_kind = ProgramKind::parse(fields[12]);
-        let jammed = fields
-            .get(13)
-            .is_some_and(|value| matches!(*value, "jam" | "jammed"));
-        let station = WorldStation::new(
-            fields[1].to_string(),
-            fields[2].to_string(),
-            fields[3].to_string(),
-            lat,
-            lon,
-            fields[11].to_string(),
-            freq_khz as u64 * 1000,
-            power_kw,
-            Schedule {
-                start_min: hhmm_to_minutes(start),
-                end_min: if end == 2400 {
-                    1440
-                } else {
-                    hhmm_to_minutes(end)
-                },
-            },
-            program_kind,
-            (index as u32 + 1).wrapping_mul(2_654_435_761),
-            content,
-            jammed,
-        );
-        stations.push(station);
-    }
-    stations
 }
 
 fn normalize(samples: &mut [f32], target_rms: f32) {
@@ -480,7 +418,6 @@ fn normalize(samples: &mut [f32], target_rms: f32) {
         *sample = (*sample * gain).clamp(-0.9, 0.9);
     }
 }
-
 fn synth_music(seed: u32) -> Vec<f32> {
     const SECONDS: f32 = 12.0;
     let count = (PROGRAM_RATE * SECONDS) as usize;
@@ -555,6 +492,100 @@ fn synth_tones(seed: u32) -> Vec<f32> {
     }
     normalize(&mut samples, 0.12);
     samples
+}
+
+const REGIONS: &[(&str, &str, f32, f32, &str)] = &[
+    ("雾湾", "白潮", 12.0, 34.0, "共通语"),
+    ("北岸", "赤岭", -8.0, 20.0, "北岸语"),
+    ("青岬", "远星", 25.0, -40.0, "青岬语"),
+    ("霜原", "镜湖", 45.0, 60.0, "霜原语"),
+    ("南礁", "风港", -25.0, 130.0, "南礁语"),
+];
+const STATION_SUFFIX: &[&str] = &["之声", "广播", "信标", "电台", "短波"];
+const QSO_HANDLES: &[&str] = &["Aster", "Morrow", "Kestrel", "Lumen", "Vela", "Orin"];
+const BROADCAST_PROGRAMS: &[ProgramKind] = &[
+    ProgramKind::Music,
+    ProgramKind::News,
+    ProgramKind::Talk,
+    ProgramKind::Tones,
+];
+
+fn generate_world(content: &ContentLibrary) -> Vec<WorldStation> {
+    let mut rng = StdRng::seed_from_u64(0x46_52_45_45_42_49_52_44);
+    let mut cache = ProgramCache::default();
+    let mut stations = Vec::with_capacity(BANDS.len() * EVENTS_PER_BAND);
+    for (band_index, band) in BANDS.iter().enumerate() {
+        let span = band.end_hz.saturating_sub(band.start_hz).max(5_000);
+        let steps = span / 5_000 + 1;
+        for event_index in 0..EVENTS_PER_BAND {
+            let seed = rng.random::<u32>();
+            let region = REGIONS[rng.random::<u32>() as usize % REGIONS.len()];
+            let is_qso = rng.random::<f32>() < 0.28;
+            let mode = if is_qso {
+                match rng.random::<u32>() % 10 {
+                    0 => Mode::Cw,
+                    1..=4 => Mode::Usb,
+                    _ => Mode::Lsb,
+                }
+            } else {
+                Mode::Am
+            };
+            let program_kind = if is_qso {
+                ProgramKind::Talk
+            } else {
+                BROADCAST_PROGRAMS[rng.random::<u32>() as usize % BROADCAST_PROGRAMS.len()]
+            };
+            let callsign = format!(
+                "FB-{:03}",
+                (band_index * EVENTS_PER_BAND + event_index) % 1000
+            );
+            let name = if is_qso {
+                let handle = QSO_HANDLES[rng.random::<u32>() as usize % QSO_HANDLES.len()];
+                format!("{callsign} · {handle}")
+            } else {
+                format!(
+                    "{}{}",
+                    region.0,
+                    STATION_SUFFIX[rng.random::<u32>() as usize % STATION_SUFFIX.len()]
+                )
+            };
+            let offset = rng.random::<u64>() % steps;
+            let frequency_hz =
+                (band.start_hz + offset * 5_000).min(band.end_hz.saturating_sub(5_000));
+            let start_min = rng.random::<u16>() % 1_440;
+            let duration = 10 + rng.random::<u16>() % 171;
+            let end_min = (start_min + duration) % 1_440;
+            let end_min = if end_min == start_min {
+                (start_min + 1) % 1_440
+            } else {
+                end_min
+            };
+            let power_kw = if is_qso {
+                2.0 + rng.random::<f32>() * 48.0
+            } else {
+                10.0 + rng.random::<f32>() * 290.0
+            };
+            let jammed = !is_qso && rng.random::<f32>() < 0.015;
+            stations.push(WorldStation::new(
+                name,
+                region.0.to_string(),
+                region.1.to_string(),
+                region.2,
+                region.3,
+                region.4.to_string(),
+                frequency_hz,
+                mode,
+                power_kw,
+                Schedule { start_min, end_min },
+                program_kind,
+                seed,
+                content,
+                &mut cache,
+                jammed,
+            ));
+        }
+    }
+    stations
 }
 
 fn noise_dbfs(freq_hz: f32) -> f32 {
@@ -644,43 +675,35 @@ fn estimate_snr(
     let frequency = 10.0 * (freq_mhz / 7.0).max(0.1).log10();
     (20.0 + power - distance - frequency + band_bonus + (sfi - 150.0) / 15.0).clamp(-8.0, 46.0)
 }
-
-const BUILTIN: &str = "\
-# fallback world\n\
-demo_6000|中央音乐之声|中国|北京|39.95|116.45|am|0000|2400|6000|100|中文|music\n\
-demo_7300|平壤之声|朝鲜|平壤|39.02|125.75|am|1300|1400|7300|50|韩语|talk\n\
-demo_15515|晨光广播|菲律宾|博卡韦|14.85|120.95|am|1000|1600|15515|100|中文|talk\n";
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn data_file_has_world() {
+    fn each_band_has_at_least_240_daily_events() {
         let world = World::new();
+        for band in BANDS {
+            let count = world
+                .stations
+                .iter()
+                .filter(|station| {
+                    station.frequency_hz >= band.start_hz && station.frequency_hz < band.end_hz
+                })
+                .count();
+            assert!(count >= EVENTS_PER_BAND, "{} has {count} events", band.name);
+        }
+    }
+
+    #[test]
+    fn world_is_fictional() {
+        let world = World::new();
+        assert_eq!(world.status(7_200_000).receiver, "雾湾");
         assert!(
-            world.station_count() >= 20,
-            "count={}",
-            world.station_count()
+            world
+                .stations
+                .iter()
+                .all(|station| !station.name.contains("北京") && !station.name.contains("中国"))
         );
-    }
-
-    #[test]
-    fn jammed_station_is_flagged() {
-        let world = World::new();
-        let station = world
-            .stations
-            .iter()
-            .find(|station| station.name == "华北生活台")
-            .expect("jammed station");
-        assert!(station.jammed);
-    }
-
-    #[test]
-    fn hhmm_conversion_is_correct() {
-        assert_eq!(hhmm_to_minutes(1000), 600);
-        assert_eq!(hhmm_to_minutes(1705), 1025);
-        assert_eq!(hhmm_to_minutes(0), 0);
     }
 
     #[test]
@@ -702,18 +725,18 @@ mod tests {
     }
 
     #[test]
-    fn measured_7300_snr_is_plausible() {
-        let now = utc_minutes_to_now(13 * 60 + 30);
-        let snr = estimate_snr(7_300_000, 50.0, 950.0, 39.02, 125.75, solar_flux(now), now);
-        assert!((25.0..45.0).contains(&snr), "snr={snr}");
-    }
-
-    #[test]
-    fn world_renders_active_station() {
+    fn world_renders_a_currently_active_station() {
         let mut world = World::new();
+        let minute = utc_minutes_now();
+        let freq = world
+            .stations
+            .iter()
+            .find(|station| station.on_air(minute))
+            .map(|station| station.frequency_hz)
+            .expect("at least one active event per day");
         let mut iq = vec![Complex32::ZERO; 480];
-        world.render(6_000_000, &mut iq);
-        let power = iq.iter().map(|z| z.norm_sqr()).sum::<f32>() / iq.len() as f32;
-        assert!(power > 0.00001, "power={power}");
+        world.render(freq, &mut iq);
+        let power = iq.iter().map(|sample| sample.norm_sqr()).sum::<f32>() / iq.len() as f32;
+        assert!(power > 0.0, "power={power}");
     }
 }

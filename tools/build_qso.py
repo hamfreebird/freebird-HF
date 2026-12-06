@@ -23,18 +23,18 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "local_assets" / "audio" / "ssb"
 MANIFEST = ROOT / "local_assets" / "content" / "manifest.tsv"
 ENDPOINT = "http://127.0.0.1:3900/v1/audio/speech"
-TITLE = "BG1ABC × BY4RSA 测试通联（本地 TTS）"
+TITLE = "FB-101 × FB-202 测试通联（本地 TTS）"
 
 LINES = [
-    ("A", "CQ CQ CQ，这里是 BG1ABC，Bravo Golf One Alpha Bravo Charlie，呼叫并等待。"),
-    ("B", "BG1ABC，这里是 BY4RSA，Bravo Yankee Four Romeo Sierra Alpha，收到你的信号，五九。"),
-    ("A", "收到，五九。我在北京，使用倒 V 天线，功率一百瓦。"),
-    ("B", "我在上海，使用偶极天线，功率五十瓦。今天二十米波段传播不错。"),
+    ("A", "CQ CQ CQ，这里是 FB-101，Foxtrot Bravo One Zero One，呼叫并等待。"),
+    ("B", "FB-101，这里是 FB-202，Foxtrot Bravo Two Zero Two，收到你的信号，五九。"),
+    ("A", "收到，五九。我在雾湾，使用倒 V 天线，功率一百瓦。"),
+    ("B", "我在白潮，使用偶极天线，功率五十瓦。今天二十米波段传播不错。"),
     ("A", "是的，白天很稳定。我的设备是自制短波电台，接收带宽两万四千赫兹。"),
     ("B", "明白。我这边天气晴朗，温度十二度，风力三级。"),
-    ("A", "北京今晚有轻雾，温度五度。请注意保暖。"),
-    ("B", "谢谢。时间不早了，我们下次再通联。七十三，BG1ABC。"),
-    ("A", "七十三，BY4RSA，再见。"),
+    ("A", "雾湾今晚有轻雾，温度五度。请注意保暖。"),
+    ("B", "谢谢。时间不早了，我们下次再通联。七十三，FB-101。"),
+    ("A", "七十三，FB-202，再见。"),
 ]
 
 
@@ -69,7 +69,7 @@ def main() -> int:
     parser.add_argument("--voice", default="alloy")
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--title", default=TITLE)
-    parser.add_argument("--name", default="qso_bg1abc")
+    parser.add_argument("--name", default="qso_fb101")
     args = parser.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     work = OUT_DIR / "qso_parts"
@@ -170,3 +170,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

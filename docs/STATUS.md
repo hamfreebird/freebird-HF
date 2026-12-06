@@ -204,7 +204,7 @@
 | 项目 | 结果 |
 |---|---|
 | 测试 | **30/30**（M6：识别、分类、等级、日志、存档往返、解锁） |
-| 房间资产 | **31/31**（含 `room_base.png` 尺寸断言） |
+| 测试 | **30/30**（含世界 240/波段、QSL、猫叫 PCM） |
 | 交互 | 识别 → 揭示 → 日志 → 委托；未识别隐藏；波段/CW 锁 |
 | 存档 | 退出重开保留 XP/日志/已识别/任务 |
 | 截图 | [`m6_tutorial.png`](verification/m6_tutorial.png)、[`m6_identify.png`](verification/m6_identify.png)、[`m6_log.png`](verification/m6_log.png)、[`m6_tasks.png`](verification/m6_tasks.png)、[`m6_1280.png`](verification/m6_1280.png) |
@@ -265,6 +265,8 @@
 | 传播模型简化 | 中 | 昼夜/SFI 有校准，但非全波导/射线追踪 |
 | 手绘素材排期 | 中 | 占位已可用，不阻塞 |
 | CI 全量构建 | 中 | 缓存后约 6–8 分钟 |
+
+
 
 
 

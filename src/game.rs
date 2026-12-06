@@ -1206,7 +1206,7 @@ mod tests {
     #[test]
     fn approved_qsl_arrives_after_delay_and_unlocks_cw() {
         let mut game = Game::new();
-        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        game.identify(&station(6_000_000, "雾湾之声"), SignalKind::Broadcast);
         let log_id = game.log[0].id;
         let outcome = game.submit_qsl_with_roll(log_id, QslType::Broadcast, 0.0, &mut rng());
         assert_eq!(outcome.status, ApplicationStatus::Approved);
@@ -1222,8 +1222,8 @@ mod tests {
     #[test]
     fn two_arrived_qsl_unlock_49m() {
         let mut game = Game::new();
-        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
-        game.identify(&station(5_925_000, "东亚福音广播"), SignalKind::Broadcast);
+        game.identify(&station(6_000_000, "雾湾之声"), SignalKind::Broadcast);
+        game.identify(&station(5_925_000, "北岸信标"), SignalKind::Broadcast);
         for index in 0..2 {
             let id = game.log[index].id;
             let outcome = game.submit_qsl_with_roll(id, QslType::Broadcast, 0.0, &mut rng());
@@ -1238,7 +1238,7 @@ mod tests {
     #[test]
     fn rejection_has_no_penalty_and_can_retry() {
         let mut game = Game::new();
-        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        game.identify(&station(6_000_000, "雾湾之声"), SignalKind::Broadcast);
         let xp = game.xp;
         let id = game.log[0].id;
         let rejected = game.submit_qsl_with_roll(id, QslType::Broadcast, 100.0, &mut rng());
@@ -1253,7 +1253,7 @@ mod tests {
     #[test]
     fn duplicate_log_cannot_have_two_qsl() {
         let mut game = Game::new();
-        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
+        game.identify(&station(6_000_000, "雾湾之声"), SignalKind::Broadcast);
         let id = game.log[0].id;
         assert_eq!(
             game.submit_qsl_with_roll(id, QslType::Broadcast, 0.0, &mut rng())
@@ -1275,8 +1275,8 @@ mod tests {
             OffsetDateTime::now_utc().unix_timestamp()
         ));
         let mut game = Game::new();
-        game.identify(&station(6_000_000, "中央音乐之声"), SignalKind::Broadcast);
-        game.identify(&station(5_925_000, "东亚福音广播"), SignalKind::Broadcast);
+        game.identify(&station(6_000_000, "雾湾之声"), SignalKind::Broadcast);
+        game.identify(&station(5_925_000, "北岸信标"), SignalKind::Broadcast);
         let first = game.log[0].id;
         let second = game.log[1].id;
         let outcome = game.submit_qsl_with_roll(first, QslType::Broadcast, 0.0, &mut rng());
