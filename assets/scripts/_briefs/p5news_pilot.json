@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pilot-001",
+    "date": "2026-03-01",
+    "start_utc": "0000",
+    "station": "FB-101",
+    "station_name": "Voice of Eastland",
+    "frequency": "5985 kHz",
+    "title": "Shirare earthquake first night",
+    "synopsis": "白岭地震后的第一个夜晚：救援队进入山区，气温降到零下，部分公路中断；澜京派出工程队抢修，医院接收伤者但无人死亡。用现场、救援和天气三条线写一则冷静的十五分钟新闻。"
+  },
+  {
+    "id": "pilot-002",
+    "date": "2026-03-01",
+    "start_utc": "0300",
+    "station": "FB-301",
+    "station_name": "Voice of Rosia",
+    "frequency": "5900 kHz",
+    "title": "Copperbelt talks near deadline",
+    "synopsis": "铜带高原劳资谈判接近最后期限：工会要求提高安全预算和工资，公司说铜价下跌压缩空间；铜价在每吨九千三百寰元附近波动。写谈判、市场和矿区生活三条线。"
+  },
+  {
+    "id": "pilot-003",
+    "date": "2026-03-01",
+    "start_utc": "0600",
+    "station": "FB-401",
+    "station_name": "JBA World",
+    "frequency": "6055 kHz",
+    "title": "Kava alert level raised",
+    "synopsis": "卡瓦火山警戒升到四级：日升扩大撤离范围，珊瑚港机场取消部分航班，学校停课；气象部门说灰云可能向东南移动。写火山、交通和居民准备。"
+  },
+  {
+    "id": "pilot-004",
+    "date": "2026-03-01",
+    "start_utc": "0900",
+    "station": "FB-711",
+    "station_name": "Mingguang Radio",
+    "frequency": "5905 kHz",
+    "title": "Europa floods and insurance",
+    "synopsis": "欧罗巴西部洪水进入第三周：十字城部分街区仍停电，保险理赔排队，农民要求补贴；政府说重建资金下月到位。写灾情、理赔和农业三条线。"
+  }
+]

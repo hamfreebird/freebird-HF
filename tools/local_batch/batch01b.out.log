@@ -1,0 +1,1120 @@
+coding=started
+en news01-001 reuse ok=True
+en news01-002 existing invalid, regenerating
+en news01-002 attempt=0 ok=False words=450 ratio=0.50
+en news01-002 attempt=1 ok=True words=970 ratio=0.54
+en news01-003 reuse ok=True
+en news01-004 reuse ok=True
+en news01-005 reuse ok=True
+en news01-006 reuse ok=True
+en news01-007 reuse ok=True
+en news01-008 reuse ok=True
+en news01-009 reuse ok=True
+en news01-010 reuse ok=True
+en news01-011 reuse ok=True
+en news01-012 reuse ok=True
+en news01-013 reuse ok=True
+en news01-014 reuse ok=True
+en news01-015 reuse ok=True
+en news01-016 reuse ok=True
+en news01-017 reuse ok=True
+en news01-018 reuse ok=True
+en news01-019 reuse ok=True
+en news01-020 reuse ok=True
+en news01-021 reuse ok=True
+en news01-022 reuse ok=True
+en news01-023 reuse ok=True
+en news01-024 reuse ok=True
+en news01-025 reuse ok=True
+en news01-026 reuse ok=True
+en news01-027 reuse ok=True
+en news01-028 reuse ok=True
+en news01-029 reuse ok=True
+en news01-030 reuse ok=True
+en news01-031 reuse ok=True
+en news01-032 reuse ok=True
+en news01-033 reuse ok=True
+en news01-034 reuse ok=True
+en news01-035 reuse ok=True
+en news01-036 reuse ok=True
+en news01-037 reuse ok=True
+en news01-038 reuse ok=True
+en news01-039 reuse ok=True
+en news01-040 reuse ok=True
+en news01-041 reuse ok=True
+en news01-042 reuse ok=True
+en news01-043 reuse ok=True
+en news01-044 reuse ok=True
+en news01-045 reuse ok=True
+en news01-046 reuse ok=True
+en news01-047 reuse ok=True
+en news01-048 reuse ok=True
+en news01-049 reuse ok=True
+en news01-050 reuse ok=True
+en news01-051 reuse ok=True
+en news01-052 reuse ok=True
+en news01-053 reuse ok=True
+en news01-054 reuse ok=True
+en news01-055 reuse ok=True
+en news01-056 reuse ok=True
+en news01-057 reuse ok=True
+en news01-058 reuse ok=True
+en news01-059 reuse ok=True
+en news01-060 reuse ok=True
+en news01-061 reuse ok=True
+en news01-062 reuse ok=True
+en news01-063 reuse ok=True
+en news01-064 existing invalid, regenerating
+en news01-064 attempt=0 ok=False words=497 ratio=0.50
+en news01-064 attempt=1 ok=False words=564 ratio=0.50
+en news01-064 FAILED, skip translations
+en news01-065 reuse ok=True
+en news01-066 existing invalid, regenerating
+en news01-066 attempt=0 ok=True words=845 ratio=0.50
+en news01-067 reuse ok=True
+en news01-068 reuse ok=True
+en news01-069 reuse ok=True
+en news01-070 reuse ok=True
+en news01-071 reuse ok=True
+en news01-072 reuse ok=True
+en news01-073 reuse ok=True
+en news01-074 reuse ok=True
+en news01-075 reuse ok=True
+en news01-076 existing invalid, regenerating
+en news01-076 attempt=0 ok=False words=745 ratio=0.50
+en news01-076 attempt=1 ok=False words=764 ratio=0.50
+en news01-076 FAILED, skip translations
+en news01-077 reuse ok=True
+en news01-078 reuse ok=True
+en news01-079 reuse ok=True
+en news01-080 reuse ok=True
+en news01-081 reuse ok=True
+en news01-082 reuse ok=True
+en news01-083 reuse ok=True
+en news01-084 reuse ok=True
+en news01-085 reuse ok=True
+en news01-086 reuse ok=True
+en news01-087 reuse ok=True
+en news01-088 reuse ok=True
+en news01-089 reuse ok=True
+en news01-090 reuse ok=True
+en news01-091 reuse ok=True
+en news01-092 reuse ok=True
+en news01-093 reuse ok=True
+en news01-094 reuse ok=True
+en news01-095 reuse ok=True
+en news01-096 reuse ok=True
+en news01-097 reuse ok=True
+en news01-098 reuse ok=True
+en news01-099 reuse ok=True
+en news01-100 reuse ok=True
+en news01-101 reuse ok=True
+en news01-102 existing invalid, regenerating
+en news01-102 attempt=0 ok=False words=553 ratio=0.50
+en news01-102 attempt=1 ok=False words=708 ratio=0.50
+en news01-102 FAILED, skip translations
+en news01-103 reuse ok=True
+en news01-104 reuse ok=True
+en news01-105 reuse ok=True
+en news01-106 reuse ok=True
+en news01-107 reuse ok=True
+en news01-108 existing invalid, regenerating
+en news01-108 attempt=0 ok=False words=781 ratio=0.50
+en news01-108 attempt=1 ok=True words=836 ratio=0.50
+en news01-109 reuse ok=True
+en news01-110 reuse ok=True
+en news01-111 reuse ok=True
+en news01-112 reuse ok=True
+en news01-113 reuse ok=True
+en news01-114 existing invalid, regenerating
+en news01-114 attempt=0 ok=False words=682 ratio=0.50
+en news01-114 attempt=1 ok=False words=668 ratio=0.50
+en news01-114 FAILED, skip translations
+en news01-115 reuse ok=True
+en news01-116 reuse ok=True
+en news01-117 reuse ok=True
+en news01-118 reuse ok=True
+en news01-119 reuse ok=True
+en news01-120 reuse ok=True
+en news01-121 reuse ok=True
+en news01-122 reuse ok=True
+en news01-123 reuse ok=True
+en news01-124 reuse ok=True
+en news01-125 reuse ok=True
+en news01-126 reuse ok=True
+en news01-127 reuse ok=True
+en news01-128 reuse ok=True
+en news01-129 reuse ok=True
+en news01-130 reuse ok=True
+en news01-131 reuse ok=True
+en news01-132 reuse ok=True
+en news01-133 reuse ok=True
+en news01-134 reuse ok=True
+en news01-135 reuse ok=True
+en news01-136 reuse ok=True
+en news01-137 reuse ok=True
+en news01-138 reuse ok=True
+en news01-139 reuse ok=True
+en news01-140 reuse ok=True
+en news01-141 reuse ok=True
+en news01-142 reuse ok=True
+en news01-143 reuse ok=True
+en news01-144 reuse ok=True
+en news01-145 reuse ok=True
+en news01-146 reuse ok=True
+en news01-147 reuse ok=True
+en news01-148 reuse ok=True
+en news01-149 reuse ok=True
+en news01-150 reuse ok=True
+en news01-151 reuse ok=True
+en news01-152 reuse ok=True
+en news01-153 reuse ok=True
+en news01-154 reuse ok=True
+en news01-155 reuse ok=True
+en news01-156 reuse ok=True
+en news01-157 reuse ok=True
+en news01-158 reuse ok=True
+en news01-159 reuse ok=True
+en news01-160 reuse ok=True
+en news01-161 reuse ok=True
+en news01-162 reuse ok=True
+en news01-163 reuse ok=True
+en news01-164 reuse ok=True
+en news01-165 reuse ok=True
+en news01-166 reuse ok=True
+en news01-167 reuse ok=True
+en news01-168 reuse ok=True
+en news01-169 reuse ok=True
+en news01-170 reuse ok=True
+en news01-171 reuse ok=True
+en news01-172 reuse ok=True
+en news01-173 reuse ok=True
+en news01-174 reuse ok=True
+en news01-175 reuse ok=True
+en news01-176 reuse ok=True
+en news01-177 reuse ok=True
+en news01-178 reuse ok=True
+en news01-179 reuse ok=True
+en news01-180 reuse ok=True
+en news01-181 reuse ok=True
+en news01-182 reuse ok=True
+en news01-183 reuse ok=True
+en news01-184 reuse ok=True
+en news01-185 reuse ok=True
+en news01-186 reuse ok=True
+en news01-187 reuse ok=True
+en news01-188 reuse ok=True
+en news01-189 reuse ok=True
+en news01-190 reuse ok=True
+en news01-191 reuse ok=True
+en news01-192 reuse ok=True
+en news01-193 reuse ok=True
+en news01-194 reuse ok=True
+en news01-195 reuse ok=True
+en news01-196 reuse ok=True
+en news01-197 reuse ok=True
+en news01-198 reuse ok=True
+en news01-199 reuse ok=True
+en news01-200 reuse ok=True
+en news01-201 reuse ok=True
+en news01-202 existing invalid, regenerating
+en news01-202 attempt=0 ok=False words=702 ratio=0.50
+en news01-202 attempt=1 ok=True words=824 ratio=0.50
+en news01-203 reuse ok=True
+en news01-204 reuse ok=True
+en news01-205 reuse ok=True
+en news01-206 reuse ok=True
+en news01-207 reuse ok=True
+en news01-208 reuse ok=True
+en news01-209 reuse ok=True
+en news01-210 reuse ok=True
+en news01-211 reuse ok=True
+en news01-212 reuse ok=True
+en news01-213 reuse ok=True
+en news01-214 reuse ok=True
+en news01-215 reuse ok=True
+en news01-216 reuse ok=True
+en news01-217 reuse ok=True
+en news01-218 reuse ok=True
+en news01-219 reuse ok=True
+en news01-220 reuse ok=True
+en news01-221 reuse ok=True
+en news01-222 reuse ok=True
+en news01-223 reuse ok=True
+en news01-224 reuse ok=True
+en news01-225 reuse ok=True
+en news01-226 reuse ok=True
+en news01-227 reuse ok=True
+en news01-228 reuse ok=True
+en news01-229 reuse ok=True
+en news01-230 reuse ok=True
+en news01-231 reuse ok=True
+en news01-232 reuse ok=True
+en news01-233 reuse ok=True
+en news01-234 reuse ok=True
+en news01-235 reuse ok=True
+en news01-236 reuse ok=True
+en news01-237 reuse ok=True
+en news01-238 reuse ok=True
+en news01-239 reuse ok=True
+en news01-240 reuse ok=True
+en news01-241 reuse ok=True
+en news01-242 reuse ok=True
+en news01-243 reuse ok=True
+en news01-244 reuse ok=True
+en news01-245 reuse ok=True
+en news01-246 reuse ok=True
+en news01-247 reuse ok=True
+en news01-248 reuse ok=True
+en news01-249 reuse ok=True
+en news01-250 reuse ok=True
+translate=started
+zh news01-001 exists ok
+ja news01-001 exists ok
+ru news01-001 exists ok
+zh news01-002 exists ok
+ja news01-002 existing invalid, regenerating
+ja news01-002 ok=True units=2050 ratio=0.76
+ru news01-002 exists ok
+zh news01-003 exists ok
+ja news01-003 exists ok
+ru news01-003 exists ok
+zh news01-004 exists ok
+ja news01-004 exists ok
+ru news01-004 exists ok
+zh news01-005 exists ok
+ja news01-005 exists ok
+ru news01-005 exists ok
+zh news01-006 existing invalid, regenerating
+zh news01-006 ok=True units=1480 ratio=0.69
+ja news01-006 existing invalid, regenerating
+ja news01-006 ok=True units=2286 ratio=0.85
+ru news01-006 exists ok
+zh news01-007 existing invalid, regenerating
+zh news01-007 ok=True units=1416 ratio=0.66
+ja news01-007 existing invalid, regenerating
+ja news01-007 ok=False units=2050 ratio=0.76
+ru news01-007 exists ok
+zh news01-008 existing invalid, regenerating
+zh news01-008 ok=True units=1422 ratio=0.66
+ja news01-008 exists ok
+ru news01-008 exists ok
+zh news01-009 existing invalid, regenerating
+zh news01-009 ok=True units=1470 ratio=0.68
+ja news01-009 existing invalid, regenerating
+ja news01-009 ok=True units=2259 ratio=0.84
+ru news01-009 exists ok
+zh news01-010 existing invalid, regenerating
+zh news01-010 ok=True units=1407 ratio=0.65
+ja news01-010 exists ok
+ru news01-010 exists ok
+zh news01-011 existing invalid, regenerating
+zh news01-011 ok=True units=1476 ratio=0.68
+ja news01-011 existing invalid, regenerating
+ja news01-011 ok=True units=2293 ratio=0.85
+ru news01-011 exists ok
+zh news01-012 exists ok
+ja news01-012 exists ok
+ru news01-012 exists ok
+zh news01-013 existing invalid, regenerating
+zh news01-013 ok=True units=1509 ratio=0.70
+ja news01-013 existing invalid, regenerating
+ja news01-013 ok=True units=2398 ratio=0.85
+ru news01-013 exists ok
+zh news01-014 exists ok
+ja news01-014 exists ok
+ru news01-014 exists ok
+zh news01-015 exists ok
+ja news01-015 exists ok
+ru news01-015 exists ok
+zh news01-016 exists ok
+ja news01-016 existing invalid, regenerating
+ja news01-016 ok=True units=2401 ratio=0.85
+ru news01-016 exists ok
+zh news01-017 exists ok
+ja news01-017 existing invalid, regenerating
+ja news01-017 ok=True units=2286 ratio=0.85
+ru news01-017 exists ok
+zh news01-018 existing invalid, regenerating
+zh news01-018 ok=True units=1474 ratio=0.68
+ja news01-018 exists ok
+ru news01-018 exists ok
+zh news01-019 exists ok
+ja news01-019 exists ok
+ru news01-019 exists ok
+zh news01-020 exists ok
+ja news01-020 existing invalid, regenerating
+ja news01-020 ok=True units=2395 ratio=0.85
+ru news01-020 exists ok
+zh news01-021 exists ok
+ja news01-021 existing invalid, regenerating
+ja news01-021 ok=True units=2257 ratio=0.84
+ru news01-021 exists ok
+zh news01-022 exists ok
+ja news01-022 existing invalid, regenerating
+ja news01-022 ok=True units=2341 ratio=0.85
+ru news01-022 exists ok
+zh news01-023 existing invalid, regenerating
+zh news01-023 ok=True units=1392 ratio=0.64
+ja news01-023 existing invalid, regenerating
+ja news01-023 ok=True units=2151 ratio=0.80
+ru news01-023 exists ok
+zh news01-024 existing invalid, regenerating
+zh news01-024 ok=True units=1345 ratio=0.62
+ja news01-024 exists ok
+ru news01-024 exists ok
+zh news01-025 existing invalid, regenerating
+zh news01-025 ok=True units=1444 ratio=0.67
+ja news01-025 exists ok
+ru news01-025 exists ok
+zh news01-026 exists ok
+ja news01-026 exists ok
+ru news01-026 exists ok
+zh news01-027 exists ok
+ja news01-027 existing invalid, regenerating
+ja news01-027 ok=True units=2247 ratio=0.83
+ru news01-027 exists ok
+zh news01-028 existing invalid, regenerating
+zh news01-028 ok=True units=1494 ratio=0.69
+ja news01-028 exists ok
+ru news01-028 exists ok
+zh news01-029 exists ok
+ja news01-029 exists ok
+ru news01-029 exists ok
+zh news01-030 exists ok
+ja news01-030 exists ok
+ru news01-030 exists ok
+zh news01-031 exists ok
+ja news01-031 existing invalid, regenerating
+ja news01-031 ok=True units=2280 ratio=0.84
+ru news01-031 exists ok
+zh news01-032 existing invalid, regenerating
+zh news01-032 ok=True units=1548 ratio=0.72
+ja news01-032 existing invalid, regenerating
+ja news01-032 ok=True units=2220 ratio=0.82
+ru news01-032 exists ok
+zh news01-033 existing invalid, regenerating
+zh news01-033 ok=True units=1462 ratio=0.68
+ja news01-033 existing invalid, regenerating
+ja news01-033 ok=True units=2303 ratio=0.85
+ru news01-033 exists ok
+zh news01-034 existing invalid, regenerating
+zh news01-034 ok=True units=1467 ratio=0.68
+ja news01-034 exists ok
+ru news01-034 exists ok
+zh news01-035 existing invalid, regenerating
+zh news01-035 ok=True units=1424 ratio=0.66
+ja news01-035 exists ok
+ru news01-035 exists ok
+zh news01-036 existing invalid, regenerating
+zh news01-036 ok=True units=1561 ratio=0.72
+ja news01-036 existing invalid, regenerating
+ja news01-036 ok=True units=2306 ratio=0.85
+ru news01-036 exists ok
+zh news01-037 exists ok
+ja news01-037 exists ok
+ru news01-037 exists ok
+zh news01-038 existing invalid, regenerating
+zh news01-038 ok=True units=1479 ratio=0.68
+ja news01-038 existing invalid, regenerating
+ja news01-038 ok=True units=2259 ratio=0.84
+ru news01-038 exists ok
+zh news01-039 exists ok
+ja news01-039 exists ok
+ru news01-039 exists ok
+zh news01-040 exists ok
+ja news01-040 exists ok
+ru news01-040 exists ok
+zh news01-041 exists ok
+ja news01-041 exists ok
+ru news01-041 exists ok
+zh news01-042 existing invalid, regenerating
+zh news01-042 ok=False units=2169 ratio=0.85
+ja news01-042 existing invalid, regenerating
+ja news01-042 ok=False units=3235 ratio=0.85
+ru news01-042 exists ok
+zh news01-043 existing invalid, regenerating
+zh news01-043 ok=True units=1544 ratio=0.71
+ja news01-043 existing invalid, regenerating
+ja news01-043 ok=True units=2274 ratio=0.84
+ru news01-043 exists ok
+zh news01-044 exists ok
+ja news01-044 exists ok
+ru news01-044 exists ok
+zh news01-045 exists ok
+ja news01-045 existing invalid, regenerating
+ja news01-045 ok=True units=2311 ratio=0.85
+ru news01-045 exists ok
+zh news01-046 exists ok
+ja news01-046 exists ok
+ru news01-046 exists ok
+zh news01-047 exists ok
+ja news01-047 exists ok
+ru news01-047 exists ok
+zh news01-048 exists ok
+ja news01-048 existing invalid, regenerating
+ja news01-048 ok=True units=2386 ratio=0.85
+ru news01-048 exists ok
+zh news01-049 exists ok
+ja news01-049 exists ok
+ru news01-049 exists ok
+zh news01-050 exists ok
+ja news01-050 exists ok
+ru news01-050 exists ok
+zh news01-051 exists ok
+ja news01-051 exists ok
+ru news01-051 exists ok
+zh news01-052 exists ok
+ja news01-052 exists ok
+ru news01-052 exists ok
+zh news01-053 exists ok
+ja news01-053 exists ok
+ru news01-053 exists ok
+zh news01-054 exists ok
+ja news01-054 exists ok
+ru news01-054 exists ok
+zh news01-055 exists ok
+ja news01-055 existing invalid, regenerating
+ja news01-055 ok=True units=2256 ratio=0.84
+ru news01-055 exists ok
+zh news01-056 exists ok
+ja news01-056 exists ok
+ru news01-056 exists ok
+zh news01-057 existing invalid, regenerating
+zh news01-057 ok=True units=1487 ratio=0.69
+ja news01-057 existing invalid, regenerating
+ja news01-057 ok=True units=2054 ratio=0.76
+ru news01-057 exists ok
+zh news01-058 existing invalid, regenerating
+zh news01-058 ok=True units=1533 ratio=0.71
+ja news01-058 existing invalid, regenerating
+ja news01-058 ok=True units=2319 ratio=0.85
+ru news01-058 exists ok
+zh news01-059 exists ok
+ja news01-059 exists ok
+ru news01-059 exists ok
+zh news01-060 existing invalid, regenerating
+zh news01-060 ok=True units=1421 ratio=0.66
+ja news01-060 exists ok
+ru news01-060 exists ok
+zh news01-061 exists ok
+ja news01-061 existing invalid, regenerating
+ja news01-061 ok=True units=2250 ratio=0.83
+ru news01-061 exists ok
+zh news01-062 existing invalid, regenerating
+zh news01-062 ok=True units=1445 ratio=0.67
+ja news01-062 exists ok
+ru news01-062 exists ok
+zh news01-063 existing invalid, regenerating
+zh news01-063 ok=True units=1406 ratio=0.65
+ja news01-063 exists ok
+ru news01-063 exists ok
+zh news01-064 exists ok
+ja news01-064 exists ok
+ru news01-064 exists ok
+zh news01-065 exists ok
+ja news01-065 exists ok
+ru news01-065 exists ok
+zh news01-066 exists ok
+ja news01-066 exists ok
+ru news01-066 exists ok
+zh news01-067 exists ok
+ja news01-067 existing invalid, regenerating
+ja news01-067 ok=True units=2349 ratio=0.85
+ru news01-067 exists ok
+zh news01-068 existing invalid, regenerating
+zh news01-068 ok=True units=1373 ratio=0.64
+ja news01-068 exists ok
+ru news01-068 exists ok
+zh news01-069 exists ok
+ja news01-069 exists ok
+ru news01-069 exists ok
+zh news01-070 exists ok
+ja news01-070 exists ok
+ru news01-070 exists ok
+zh news01-071 existing invalid, regenerating
+zh news01-071 ok=True units=1386 ratio=0.64
+ja news01-071 exists ok
+ru news01-071 exists ok
+zh news01-072 exists ok
+ja news01-072 exists ok
+ru news01-072 exists ok
+zh news01-073 exists ok
+ja news01-073 existing invalid, regenerating
+ja news01-073 ok=True units=2333 ratio=0.85
+ru news01-073 exists ok
+zh news01-074 existing invalid, regenerating
+zh news01-074 ok=True units=1375 ratio=0.64
+ja news01-074 exists ok
+ru news01-074 exists ok
+zh news01-075 exists ok
+ja news01-075 exists ok
+ru news01-075 exists ok
+zh news01-076 exists ok
+ja news01-076 exists ok
+ru news01-076 exists ok
+zh news01-077 exists ok
+ja news01-077 exists ok
+ru news01-077 exists ok
+zh news01-078 exists ok
+ja news01-078 existing invalid, regenerating
+ja news01-078 ok=True units=2396 ratio=0.85
+ru news01-078 exists ok
+zh news01-079 exists ok
+ja news01-079 exists ok
+ru news01-079 exists ok
+zh news01-080 exists ok
+ja news01-080 exists ok
+ru news01-080 exists ok
+zh news01-081 existing invalid, regenerating
+zh news01-081 ok=True units=1446 ratio=0.67
+ja news01-081 exists ok
+ru news01-081 exists ok
+zh news01-082 existing invalid, regenerating
+zh news01-082 ok=True units=1442 ratio=0.67
+ja news01-082 existing invalid, regenerating
+ja news01-082 ok=True units=2016 ratio=0.75
+ru news01-082 exists ok
+zh news01-083 existing invalid, regenerating
+zh news01-083 ok=True units=1377 ratio=0.64
+ja news01-083 exists ok
+ru news01-083 exists ok
+zh news01-084 existing invalid, regenerating
+zh news01-084 ok=True units=1479 ratio=0.68
+ja news01-084 exists ok
+ru news01-084 exists ok
+zh news01-085 existing invalid, regenerating
+zh news01-085 ok=True units=1477 ratio=0.68
+ja news01-085 exists ok
+ru news01-085 exists ok
+zh news01-086 existing invalid, regenerating
+zh news01-086 ok=True units=1474 ratio=0.68
+ja news01-086 existing invalid, regenerating
+ja news01-086 ok=True units=2292 ratio=0.85
+ru news01-086 exists ok
+zh news01-087 exists ok
+ja news01-087 exists ok
+ru news01-087 existing invalid, regenerating
+ru news01-087 ok=True units=927 ratio=0.52
+zh news01-088 existing invalid, regenerating
+zh news01-088 ok=True units=1452 ratio=0.67
+ja news01-088 exists ok
+ru news01-088 exists ok
+zh news01-089 exists ok
+ja news01-089 existing invalid, regenerating
+ja news01-089 ok=True units=2332 ratio=0.85
+ru news01-089 exists ok
+zh news01-090 exists ok
+ja news01-090 exists ok
+ru news01-090 exists ok
+zh news01-091 exists ok
+ja news01-091 exists ok
+ru news01-091 exists ok
+zh news01-092 existing invalid, regenerating
+zh news01-092 ok=True units=1471 ratio=0.68
+ja news01-092 existing invalid, regenerating
+ja news01-092 ok=True units=2291 ratio=0.85
+ru news01-092 exists ok
+zh news01-093 existing invalid, regenerating
+zh news01-093 ok=True units=1513 ratio=0.70
+ja news01-093 existing invalid, regenerating
+ja news01-093 ok=True units=2209 ratio=0.82
+ru news01-093 exists ok
+zh news01-094 existing invalid, regenerating
+zh news01-094 ok=True units=1417 ratio=0.66
+ja news01-094 exists ok
+ru news01-094 exists ok
+zh news01-095 exists ok
+ja news01-095 exists ok
+ru news01-095 exists ok
+zh news01-096 exists ok
+ja news01-096 existing invalid, regenerating
+ja news01-096 ok=True units=2500 ratio=0.85
+ru news01-096 exists ok
+zh news01-097 exists ok
+ja news01-097 exists ok
+ru news01-097 exists ok
+zh news01-098 existing invalid, regenerating
+zh news01-098 ok=True units=1440 ratio=0.67
+ja news01-098 existing invalid, regenerating
+ja news01-098 ok=True units=2220 ratio=0.82
+ru news01-098 exists ok
+zh news01-099 exists ok
+ja news01-099 existing invalid, regenerating
+ja news01-099 ok=True units=2302 ratio=0.85
+ru news01-099 exists ok
+zh news01-100 exists ok
+ja news01-100 exists ok
+ru news01-100 exists ok
+zh news01-101 exists ok
+ja news01-101 exists ok
+ru news01-101 exists ok
+zh news01-102 exists ok
+ja news01-102 existing invalid, regenerating
+ja news01-102 ok=True units=2231 ratio=0.83
+ru news01-102 exists ok
+zh news01-103 exists ok
+ja news01-103 existing invalid, regenerating
+ja news01-103 ok=True units=2271 ratio=0.84
+ru news01-103 exists ok
+zh news01-104 exists ok
+ja news01-104 exists ok
+ru news01-104 exists ok
+zh news01-105 exists ok
+ja news01-105 existing invalid, regenerating
+ja news01-105 ok=True units=2283 ratio=0.85
+ru news01-105 exists ok
+zh news01-106 existing invalid, regenerating
+zh news01-106 ok=True units=1416 ratio=0.66
+ja news01-106 exists ok
+ru news01-106 exists ok
+zh news01-107 existing invalid, regenerating
+zh news01-107 ok=True units=1454 ratio=0.67
+ja news01-107 existing invalid, regenerating
+ja news01-107 ok=True units=2267 ratio=0.84
+ru news01-107 exists ok
+zh news01-108 existing invalid, regenerating
+zh news01-108 ok=True units=1364 ratio=0.63
+ja news01-108 existing invalid, regenerating
+ja news01-108 ok=True units=2188 ratio=0.81
+ru news01-108 exists ok
+zh news01-109 exists ok
+ja news01-109 exists ok
+ru news01-109 exists ok
+zh news01-110 existing invalid, regenerating
+zh news01-110 ok=True units=1402 ratio=0.65
+ja news01-110 exists ok
+ru news01-110 exists ok
+zh news01-111 exists ok
+ja news01-111 exists ok
+ru news01-111 exists ok
+zh news01-112 exists ok
+ja news01-112 existing invalid, regenerating
+ja news01-112 ok=False units=4449 ratio=0.85
+ru news01-112 exists ok
+zh news01-113 exists ok
+ja news01-113 exists ok
+ru news01-113 exists ok
+zh news01-114 existing invalid, regenerating
+zh news01-114 ok=True units=1387 ratio=0.64
+ja news01-114 exists ok
+ru news01-114 exists ok
+zh news01-115 existing invalid, regenerating
+zh news01-115 ok=True units=2051 ratio=0.85
+ja news01-115 existing invalid, regenerating
+ja news01-115 ok=False units=3139 ratio=0.85
+ru news01-115 exists ok
+zh news01-116 exists ok
+ja news01-116 exists ok
+ru news01-116 exists ok
+zh news01-117 exists ok
+ja news01-117 exists ok
+ru news01-117 exists ok
+zh news01-118 existing invalid, regenerating
+zh news01-118 ok=True units=1488 ratio=0.69
+ja news01-118 exists ok
+ru news01-118 exists ok
+zh news01-119 existing invalid, regenerating
+zh news01-119 ok=True units=1383 ratio=0.64
+ja news01-119 exists ok
+ru news01-119 exists ok
+zh news01-120 exists ok
+ja news01-120 exists ok
+ru news01-120 exists ok
+zh news01-121 exists ok
+ja news01-121 existing invalid, regenerating
+ja news01-121 ok=True units=2402 ratio=0.85
+ru news01-121 exists ok
+zh news01-122 existing invalid, regenerating
+zh news01-122 ok=True units=1576 ratio=0.73
+ja news01-122 existing invalid, regenerating
+ja news01-122 ok=True units=2345 ratio=0.85
+ru news01-122 exists ok
+zh news01-123 existing invalid, regenerating
+zh news01-123 ok=True units=1449 ratio=0.67
+ja news01-123 existing invalid, regenerating
+ja news01-123 ok=True units=2223 ratio=0.82
+ru news01-123 exists ok
+zh news01-124 exists ok
+ja news01-124 exists ok
+ru news01-124 exists ok
+zh news01-125 exists ok
+ja news01-125 exists ok
+ru news01-125 exists ok
+zh news01-126 exists ok
+ja news01-126 exists ok
+ru news01-126 exists ok
+zh news01-127 existing invalid, regenerating
+zh news01-127 ok=True units=1373 ratio=0.64
+ja news01-127 exists ok
+ru news01-127 exists ok
+zh news01-128 exists ok
+ja news01-128 existing invalid, regenerating
+ja news01-128 ok=False units=3186 ratio=0.85
+ru news01-128 ok=True units=1024 ratio=0.57
+zh news01-129 ok=True units=1267 ratio=0.59
+ja news01-129 ok=True units=1829 ratio=0.68
+ru news01-129 ok=True units=923 ratio=0.51
+zh news01-130 ok=True units=1331 ratio=0.62
+ja news01-130 ok=True units=2009 ratio=0.74
+ru news01-130 ok=True units=964 ratio=0.54
+zh news01-131 ok=True units=1411 ratio=0.65
+ja news01-131 ok=True units=2013 ratio=0.75
+ru news01-131 ok=True units=966 ratio=0.54
+zh news01-132 ok=True units=1458 ratio=0.68
+ja news01-132 ok=True units=2161 ratio=0.80
+ru news01-132 ok=True units=1022 ratio=0.57
+zh news01-133 ok=True units=1388 ratio=0.64
+ja news01-133 ok=True units=2129 ratio=0.79
+ru news01-133 ok=True units=971 ratio=0.54
+zh news01-134 ok=True units=1448 ratio=0.67
+ja news01-134 ok=True units=2082 ratio=0.77
+ru news01-134 ok=True units=979 ratio=0.54
+zh news01-135 ok=True units=1441 ratio=0.67
+ja news01-135 ok=True units=2282 ratio=0.85
+ru news01-135 ok=True units=993 ratio=0.55
+zh news01-136 ok=True units=1481 ratio=0.69
+ja news01-136 ok=True units=2334 ratio=0.85
+ru news01-136 ok=True units=1029 ratio=0.57
+zh news01-137 ok=True units=1447 ratio=0.67
+ja news01-137 ok=True units=1964 ratio=0.73
+ru news01-137 ok=True units=988 ratio=0.55
+zh news01-138 ok=True units=1484 ratio=0.69
+ja news01-138 ok=True units=2233 ratio=0.83
+ru news01-138 ok=True units=948 ratio=0.53
+zh news01-139 ok=True units=1434 ratio=0.66
+ja news01-139 ok=True units=2071 ratio=0.77
+ru news01-139 ok=True units=949 ratio=0.53
+zh news01-140 ok=True units=1313 ratio=0.61
+ja news01-140 ok=True units=1972 ratio=0.73
+ru news01-140 ok=True units=936 ratio=0.52
+zh news01-141 ok=True units=1377 ratio=0.64
+ja news01-141 ok=True units=2181 ratio=0.81
+ru news01-141 ok=True units=926 ratio=0.51
+zh news01-142 ok=True units=1446 ratio=0.67
+ja news01-142 ok=True units=2199 ratio=0.81
+ru news01-142 ok=True units=937 ratio=0.52
+zh news01-143 ok=True units=1505 ratio=0.70
+ja news01-143 ok=True units=2311 ratio=0.85
+ru news01-143 ok=True units=1017 ratio=0.56
+zh news01-144 ok=True units=1356 ratio=0.63
+ja news01-144 ok=True units=2094 ratio=0.78
+ru news01-144 ok=True units=934 ratio=0.52
+zh news01-145 ok=True units=1552 ratio=0.72
+ja news01-145 ok=True units=2321 ratio=0.85
+ru news01-145 ok=True units=1060 ratio=0.59
+zh news01-146 ok=True units=1516 ratio=0.70
+ja news01-146 ok=True units=2266 ratio=0.84
+ru news01-146 ok=True units=1036 ratio=0.58
+zh news01-147 ok=True units=1420 ratio=0.66
+ja news01-147 ok=True units=2183 ratio=0.81
+ru news01-147 ok=True units=977 ratio=0.54
+zh news01-148 ok=True units=1359 ratio=0.63
+ja news01-148 ok=True units=2188 ratio=0.81
+ru news01-148 ok=True units=936 ratio=0.52
+zh news01-149 ok=True units=1446 ratio=0.67
+ja news01-149 ok=True units=2326 ratio=0.85
+ru news01-149 ok=True units=985 ratio=0.55
+zh news01-150 ok=True units=1283 ratio=0.59
+ja news01-150 ok=True units=1891 ratio=0.70
+ru news01-150 ok=True units=937 ratio=0.52
+zh news01-151 ok=True units=1365 ratio=0.63
+ja news01-151 ok=True units=2110 ratio=0.78
+ru news01-151 ok=True units=971 ratio=0.54
+zh news01-152 ok=True units=1365 ratio=0.63
+ja news01-152 ok=True units=2165 ratio=0.80
+ru news01-152 ok=True units=1016 ratio=0.56
+zh news01-153 ok=True units=1586 ratio=0.73
+ja news01-153 ok=True units=2333 ratio=0.85
+ru news01-153 ok=True units=1049 ratio=0.58
+zh news01-154 ok=True units=1284 ratio=0.59
+ja news01-154 ok=True units=1918 ratio=0.71
+ru news01-154 ok=True units=904 ratio=0.50
+zh news01-155 ok=True units=1395 ratio=0.65
+ja news01-155 ok=True units=2126 ratio=0.79
+ru news01-155 ok=True units=962 ratio=0.53
+zh news01-156 ok=True units=1503 ratio=0.70
+ja news01-156 ok=True units=2106 ratio=0.78
+ru news01-156 ok=True units=1054 ratio=0.59
+zh news01-157 ok=True units=1446 ratio=0.67
+ja news01-157 ok=False units=2190 ratio=0.81
+ru news01-157 ok=True units=988 ratio=0.55
+zh news01-158 ok=True units=1520 ratio=0.70
+ja news01-158 ok=True units=2193 ratio=0.81
+ru news01-158 ok=True units=985 ratio=0.55
+zh news01-159 ok=True units=1394 ratio=0.65
+ja news01-159 ok=True units=2100 ratio=0.78
+ru news01-159 ok=True units=997 ratio=0.55
+zh news01-160 ok=True units=1419 ratio=0.66
+ja news01-160 ok=True units=2132 ratio=0.79
+ru news01-160 ok=True units=963 ratio=0.54
+zh news01-161 ok=True units=1517 ratio=0.70
+ja news01-161 ok=True units=2321 ratio=0.85
+ru news01-161 ok=True units=1012 ratio=0.56
+zh news01-162 ok=True units=1325 ratio=0.61
+ja news01-162 ok=True units=1885 ratio=0.70
+ru news01-162 ok=True units=923 ratio=0.51
+zh news01-163 ok=True units=1415 ratio=0.66
+ja news01-163 ok=True units=2092 ratio=0.77
+ru news01-163 ok=True units=975 ratio=0.54
+zh news01-164 ok=True units=1374 ratio=0.64
+ja news01-164 ok=True units=2077 ratio=0.77
+ru news01-164 ok=True units=1025 ratio=0.57
+zh news01-165 ok=True units=1387 ratio=0.64
+ja news01-165 ok=True units=2088 ratio=0.77
+ru news01-165 ok=True units=970 ratio=0.54
+zh news01-166 ok=True units=1536 ratio=0.71
+ja news01-166 ok=True units=2262 ratio=0.84
+ru news01-166 ok=True units=993 ratio=0.55
+zh news01-167 ok=True units=1577 ratio=0.73
+ja news01-167 ok=True units=2479 ratio=0.85
+ru news01-167 ok=True units=1038 ratio=0.58
+zh news01-168 ok=True units=1451 ratio=0.67
+ja news01-168 ok=True units=2160 ratio=0.80
+ru news01-168 ok=True units=956 ratio=0.53
+zh news01-169 ok=True units=1323 ratio=0.61
+ja news01-169 ok=True units=2081 ratio=0.77
+ru news01-169 ok=True units=977 ratio=0.54
+zh news01-170 ok=False units=1419 ratio=0.66
+ja news01-170 ok=True units=2203 ratio=0.82
+ru news01-170 ok=True units=999 ratio=0.56
+zh news01-171 ok=True units=1768 ratio=0.82
+ja news01-171 ok=False units=2756 ratio=0.85
+ru news01-171 ok=True units=1185 ratio=0.66
+zh news01-172 ok=True units=1438 ratio=0.67
+ja news01-172 ok=True units=2149 ratio=0.80
+ru news01-172 ok=True units=995 ratio=0.55
+zh news01-173 ok=True units=1392 ratio=0.64
+ja news01-173 ok=True units=2112 ratio=0.78
+ru news01-173 ok=True units=955 ratio=0.53
+zh news01-174 ok=True units=1414 ratio=0.65
+ja news01-174 ok=True units=2184 ratio=0.81
+ru news01-174 ok=True units=942 ratio=0.52
+zh news01-175 ok=True units=1426 ratio=0.66
+ja news01-175 ok=True units=2046 ratio=0.76
+ru news01-175 ok=True units=1001 ratio=0.56
+zh news01-176 ok=True units=1353 ratio=0.63
+ja news01-176 ok=True units=1980 ratio=0.73
+ru news01-176 ok=True units=1004 ratio=0.56
+zh news01-177 ok=True units=1477 ratio=0.68
+ja news01-177 ok=True units=2236 ratio=0.83
+ru news01-177 ok=True units=1063 ratio=0.59
+zh news01-178 ok=True units=1677 ratio=0.78
+ja news01-178 ok=True units=2488 ratio=0.85
+ru news01-178 ok=True units=1070 ratio=0.59
+zh news01-179 ok=True units=1454 ratio=0.67
+ja news01-179 ok=True units=2029 ratio=0.75
+ru news01-179 ok=True units=987 ratio=0.55
+zh news01-180 ok=True units=1431 ratio=0.66
+ja news01-180 ok=True units=2144 ratio=0.79
+ru news01-180 ok=True units=983 ratio=0.55
+zh news01-181 ok=True units=1447 ratio=0.67
+ja news01-181 ok=True units=2192 ratio=0.81
+ru news01-181 ok=True units=977 ratio=0.54
+zh news01-182 ok=True units=1495 ratio=0.69
+ja news01-182 ok=True units=2110 ratio=0.78
+ru news01-182 ok=True units=1017 ratio=0.56
+zh news01-183 ok=True units=1477 ratio=0.68
+ja news01-183 ok=True units=2183 ratio=0.81
+ru news01-183 ok=True units=971 ratio=0.54
+zh news01-184 ok=True units=1598 ratio=0.74
+ja news01-184 ok=True units=2350 ratio=0.85
+ru news01-184 ok=True units=1077 ratio=0.60
+zh news01-185 ok=True units=1389 ratio=0.64
+ja news01-185 ok=True units=2025 ratio=0.75
+ru news01-185 ok=True units=955 ratio=0.53
+zh news01-186 ok=True units=1429 ratio=0.66
+ja news01-186 ok=True units=2032 ratio=0.75
+ru news01-186 ok=True units=935 ratio=0.52
+zh news01-187 ok=True units=1404 ratio=0.65
+ja news01-187 ok=True units=2006 ratio=0.74
+ru news01-187 ok=True units=1010 ratio=0.56
+zh news01-188 ok=True units=1382 ratio=0.64
+ja news01-188 ok=True units=2121 ratio=0.79
+ru news01-188 ok=True units=931 ratio=0.52
+zh news01-189 ok=True units=1413 ratio=0.65
+ja news01-189 ok=True units=2102 ratio=0.78
+ru news01-189 ok=True units=1014 ratio=0.56
+zh news01-190 ok=True units=1424 ratio=0.66
+ja news01-190 ok=True units=2235 ratio=0.83
+ru news01-190 ok=True units=988 ratio=0.55
+zh news01-191 ok=True units=1525 ratio=0.71
+ja news01-191 ok=True units=2210 ratio=0.82
+ru news01-191 ok=True units=961 ratio=0.53
+zh news01-192 ok=True units=1494 ratio=0.69
+ja news01-192 ok=True units=2270 ratio=0.84
+ru news01-192 ok=True units=964 ratio=0.54
+zh news01-193 ok=True units=1449 ratio=0.67
+ja news01-193 ok=True units=2092 ratio=0.77
+ru news01-193 ok=True units=976 ratio=0.54
+zh news01-194 ok=True units=1451 ratio=0.67
+ja news01-194 ok=True units=2227 ratio=0.82
+ru news01-194 ok=True units=990 ratio=0.55
+zh news01-195 ok=True units=1394 ratio=0.65
+ja news01-195 ok=True units=2143 ratio=0.79
+ru news01-195 ok=True units=953 ratio=0.53
+zh news01-196 ok=True units=1543 ratio=0.71
+ja news01-196 ok=True units=2280 ratio=0.84
+ru news01-196 ok=True units=1045 ratio=0.58
+zh news01-197 ok=True units=1423 ratio=0.66
+ja news01-197 ok=True units=2126 ratio=0.79
+ru news01-197 ok=True units=940 ratio=0.52
+zh news01-198 ok=True units=1468 ratio=0.68
+ja news01-198 ok=True units=2075 ratio=0.77
+ru news01-198 ok=True units=1002 ratio=0.56
+zh news01-199 ok=True units=1461 ratio=0.68
+ja news01-199 ok=True units=2255 ratio=0.84
+ru news01-199 ok=True units=1004 ratio=0.56
+zh news01-200 ok=True units=1344 ratio=0.62
+ja news01-200 ok=True units=2029 ratio=0.75
+ru news01-200 ok=True units=954 ratio=0.53
+zh news01-201 ok=True units=1361 ratio=0.63
+ja news01-201 ok=True units=2066 ratio=0.77
+ru news01-201 ok=True units=960 ratio=0.53
+zh news01-202 ok=True units=1465 ratio=0.68
+ja news01-202 ok=True units=2231 ratio=0.83
+ru news01-202 ok=True units=1026 ratio=0.57
+zh news01-203 ok=True units=1524 ratio=0.71
+ja news01-203 ok=True units=2152 ratio=0.80
+ru news01-203 ok=True units=994 ratio=0.55
+zh news01-204 ok=True units=1420 ratio=0.66
+ja news01-204 ok=True units=2081 ratio=0.77
+ru news01-204 ok=True units=947 ratio=0.53
+zh news01-205 ok=True units=1322 ratio=0.61
+ja news01-205 ok=True units=1989 ratio=0.74
+ru news01-205 ok=True units=953 ratio=0.53
+zh news01-206 ok=True units=1446 ratio=0.67
+ja news01-206 ok=True units=2180 ratio=0.81
+ru news01-206 ok=True units=962 ratio=0.53
+zh news01-207 ok=False units=1440 ratio=0.67
+ja news01-207 ok=False units=2250 ratio=0.83
+ru news01-207 ok=True units=1014 ratio=0.56
+zh news01-208 ok=True units=1402 ratio=0.65
+ja news01-208 ok=True units=2065 ratio=0.76
+ru news01-208 ok=True units=966 ratio=0.54
+zh news01-209 ok=True units=1512 ratio=0.70
+ja news01-209 ok=True units=2232 ratio=0.83
+ru news01-209 ok=True units=1047 ratio=0.58
+zh news01-210 ok=True units=1383 ratio=0.64
+ja news01-210 ok=True units=2100 ratio=0.78
+ru news01-210 ok=True units=981 ratio=0.55
+zh news01-211 ok=True units=1502 ratio=0.70
+ja news01-211 ok=True units=2450 ratio=0.85
+ru news01-211 ok=True units=1056 ratio=0.59
+zh news01-212 ok=True units=1435 ratio=0.66
+ja news01-212 ok=True units=2095 ratio=0.78
+ru news01-212 ok=True units=1005 ratio=0.56
+zh news01-213 ok=True units=1445 ratio=0.67
+ja news01-213 ok=True units=2126 ratio=0.79
+ru news01-213 ok=True units=959 ratio=0.53
+zh news01-214 ok=True units=1405 ratio=0.65
+ja news01-214 ok=True units=1923 ratio=0.71
+ru news01-214 ok=True units=928 ratio=0.52
+zh news01-215 ok=True units=1776 ratio=0.82
+ja news01-215 ok=False units=2611 ratio=0.85
+ru news01-215 ok=True units=1176 ratio=0.65
+zh news01-216 ok=True units=1473 ratio=0.68
+ja news01-216 ok=True units=2211 ratio=0.82
+ru news01-216 ok=True units=954 ratio=0.53
+zh news01-217 ok=True units=1520 ratio=0.70
+ja news01-217 ok=True units=2537 ratio=0.85
+ru news01-217 ok=True units=1025 ratio=0.57
+zh news01-218 ok=True units=1370 ratio=0.63
+ja news01-218 ok=True units=2202 ratio=0.82
+ru news01-218 ok=True units=964 ratio=0.54
+zh news01-219 ok=True units=1352 ratio=0.63
+ja news01-219 ok=True units=2104 ratio=0.78
+ru news01-219 ok=True units=991 ratio=0.55
+zh news01-220 ok=True units=1441 ratio=0.67
+ja news01-220 ok=True units=2168 ratio=0.80
+ru news01-220 ok=True units=1032 ratio=0.57
+zh news01-221 ok=True units=1669 ratio=0.77
+ja news01-221 ok=True units=2486 ratio=0.85
+ru news01-221 ok=True units=1090 ratio=0.61
+zh news01-222 ok=True units=1476 ratio=0.68
+ja news01-222 ok=True units=2157 ratio=0.80
+ru news01-222 ok=True units=983 ratio=0.55
+zh news01-223 ok=True units=1480 ratio=0.69
+ja news01-223 ok=True units=2320 ratio=0.85
+ru news01-223 ok=True units=997 ratio=0.55
+zh news01-224 ok=True units=1385 ratio=0.64
+ja news01-224 ok=True units=2086 ratio=0.77
+ru news01-224 ok=True units=966 ratio=0.54
+zh news01-225 ok=True units=1458 ratio=0.68
+ja news01-225 ok=True units=2056 ratio=0.76
+ru news01-225 ok=True units=989 ratio=0.55
+zh news01-226 ok=True units=1371 ratio=0.63
+ja news01-226 ok=True units=2032 ratio=0.75
+ru news01-226 ok=True units=973 ratio=0.54
+zh news01-227 ok=True units=1431 ratio=0.66
+ja news01-227 ok=True units=2107 ratio=0.78
+ru news01-227 ok=True units=979 ratio=0.54
+zh news01-228 ok=True units=1588 ratio=0.74
+ja news01-228 ok=True units=2249 ratio=0.83
+ru news01-228 ok=True units=1034 ratio=0.57
+zh news01-229 ok=True units=1320 ratio=0.61
+ja news01-229 ok=True units=1987 ratio=0.74
+ru news01-229 ok=True units=961 ratio=0.53
+zh news01-230 ok=True units=1450 ratio=0.67
+ja news01-230 ok=True units=2194 ratio=0.81
+ru news01-230 ok=True units=1027 ratio=0.57
+zh news01-231 ok=True units=1523 ratio=0.71
+ja news01-231 ok=True units=2188 ratio=0.81
+ru news01-231 ok=True units=998 ratio=0.55
+zh news01-232 ok=True units=1388 ratio=0.64
+ja news01-232 ok=True units=2129 ratio=0.79
+ru news01-232 ok=True units=1012 ratio=0.56
+zh news01-233 ok=True units=1524 ratio=0.71
+ja news01-233 ok=True units=2321 ratio=0.85
+ru news01-233 ok=True units=1010 ratio=0.56
+zh news01-234 ok=True units=1480 ratio=0.69
+ja news01-234 ok=True units=2239 ratio=0.83
+ru news01-234 ok=True units=1032 ratio=0.57
+zh news01-235 ok=True units=1408 ratio=0.65
+ja news01-235 ok=True units=2076 ratio=0.77
+ru news01-235 ok=True units=990 ratio=0.55
+zh news01-236 ok=True units=1467 ratio=0.68
+ja news01-236 ok=True units=2208 ratio=0.82
+ru news01-236 ok=True units=1003 ratio=0.56
+zh news01-237 ok=True units=1506 ratio=0.70
+ja news01-237 ok=True units=2087 ratio=0.77
+ru news01-237 ok=True units=1019 ratio=0.57
+zh news01-238 ok=True units=1550 ratio=0.72
+ja news01-238 ok=True units=2284 ratio=0.85
+ru news01-238 ok=True units=974 ratio=0.54
+zh news01-239 ok=True units=1382 ratio=0.64
+ja news01-239 ok=True units=2072 ratio=0.77
+ru news01-239 ok=True units=943 ratio=0.52
+zh news01-240 ok=True units=1392 ratio=0.64
+ja news01-240 ok=True units=2103 ratio=0.78
+ru news01-240 ok=True units=989 ratio=0.55
+zh news01-241 ok=True units=1437 ratio=0.67
+ja news01-241 ok=True units=2192 ratio=0.81
+ru news01-241 ok=True units=956 ratio=0.53
+zh news01-242 ok=True units=1607 ratio=0.74
+ja news01-242 ok=True units=2447 ratio=0.85
+ru news01-242 ok=True units=1022 ratio=0.57
+zh news01-243 ok=True units=1426 ratio=0.66
+ja news01-243 ok=True units=2155 ratio=0.80
+ru news01-243 ok=True units=968 ratio=0.54
+zh news01-244 ok=True units=1344 ratio=0.62
+ja news01-244 ok=True units=1920 ratio=0.71
+ru news01-244 ok=True units=935 ratio=0.52
+zh news01-245 ok=True units=1776 ratio=0.82
+ja news01-245 ok=False units=2591 ratio=0.85
+ru news01-245 ok=True units=1188 ratio=0.66
+zh news01-246 ok=True units=1482 ratio=0.69
+ja news01-246 ok=True units=2345 ratio=0.85
+ru news01-246 ok=True units=1010 ratio=0.56
+zh news01-247 ok=True units=1475 ratio=0.68
+ja news01-247 ok=True units=2237 ratio=0.83
+ru news01-247 ok=True units=990 ratio=0.55
+zh news01-248 ok=True units=1354 ratio=0.63
+ja news01-248 ok=True units=2098 ratio=0.78
+ru news01-248 ok=True units=952 ratio=0.53
+zh news01-249 ok=True units=1321 ratio=0.61
+ja news01-249 ok=True units=2105 ratio=0.78
+ru news01-249 ok=True units=960 ratio=0.53
+zh news01-250 ok=True units=1351 ratio=0.63
+ja news01-250 ok=True units=1993 ratio=0.74
+ru news01-250 ok=True units=954 ratio=0.53

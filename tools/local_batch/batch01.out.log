@@ -1,0 +1,661 @@
+coding=started
+en news01-001 attempt=0 ok=True words=997 ratio=0.55
+en news01-002 attempt=0 ok=False words=718 ratio=0.50
+en news01-002 attempt=1 ok=False words=676 ratio=0.50
+en news01-002 FAILED, skip translations
+en news01-003 attempt=0 ok=True words=995 ratio=0.55
+en news01-004 attempt=0 ok=False words=972 ratio=0.54
+en news01-004 attempt=1 ok=True words=946 ratio=0.53
+en news01-005 attempt=0 ok=True words=981 ratio=0.55
+en news01-006 attempt=0 ok=True words=962 ratio=0.53
+en news01-007 attempt=0 ok=True words=1002 ratio=0.56
+en news01-008 attempt=0 ok=False words=780 ratio=0.50
+en news01-008 attempt=1 ok=True words=816 ratio=0.50
+en news01-009 attempt=0 ok=True words=1009 ratio=0.56
+en news01-010 attempt=0 ok=True words=911 ratio=0.51
+en news01-011 attempt=0 ok=True words=922 ratio=0.51
+en news01-012 attempt=0 ok=True words=1016 ratio=0.56
+en news01-013 attempt=0 ok=True words=972 ratio=0.54
+en news01-014 attempt=0 ok=True words=932 ratio=0.52
+en news01-015 attempt=0 ok=True words=947 ratio=0.53
+en news01-016 attempt=0 ok=True words=1030 ratio=0.57
+en news01-017 attempt=0 ok=True words=955 ratio=0.53
+en news01-018 attempt=0 ok=True words=984 ratio=0.55
+en news01-019 attempt=0 ok=True words=1003 ratio=0.56
+en news01-020 attempt=0 ok=True words=977 ratio=0.54
+en news01-021 attempt=0 ok=True words=974 ratio=0.54
+en news01-022 attempt=0 ok=True words=972 ratio=0.54
+en news01-023 attempt=0 ok=True words=984 ratio=0.55
+en news01-024 attempt=0 ok=True words=953 ratio=0.53
+en news01-025 attempt=0 ok=True words=998 ratio=0.55
+en news01-026 attempt=0 ok=True words=976 ratio=0.54
+en news01-027 attempt=0 ok=True words=933 ratio=0.52
+en news01-028 attempt=0 ok=True words=956 ratio=0.53
+en news01-029 attempt=0 ok=True words=961 ratio=0.53
+en news01-030 attempt=0 ok=True words=976 ratio=0.54
+en news01-031 attempt=0 ok=True words=1024 ratio=0.57
+en news01-032 attempt=0 ok=True words=1058 ratio=0.59
+en news01-033 attempt=0 ok=True words=941 ratio=0.52
+en news01-034 attempt=0 ok=True words=1002 ratio=0.56
+en news01-035 attempt=0 ok=True words=912 ratio=0.51
+en news01-036 attempt=0 ok=True words=998 ratio=0.55
+en news01-037 attempt=0 ok=True words=919 ratio=0.51
+en news01-038 attempt=0 ok=True words=992 ratio=0.55
+en news01-039 attempt=0 ok=False words=537 ratio=0.50
+en news01-039 attempt=1 ok=True words=919 ratio=0.51
+en news01-040 attempt=0 ok=True words=915 ratio=0.51
+en news01-041 attempt=0 ok=True words=982 ratio=0.55
+en news01-042 attempt=0 ok=True words=895 ratio=0.50
+en news01-043 attempt=0 ok=True words=1014 ratio=0.56
+en news01-044 attempt=0 ok=True words=915 ratio=0.51
+en news01-045 attempt=0 ok=True words=1020 ratio=0.57
+en news01-046 attempt=0 ok=True words=968 ratio=0.54
+en news01-047 attempt=0 ok=True words=974 ratio=0.54
+en news01-048 attempt=0 ok=True words=868 ratio=0.50
+en news01-049 attempt=0 ok=True words=994 ratio=0.55
+en news01-050 attempt=0 ok=True words=971 ratio=0.54
+en news01-051 attempt=0 ok=True words=1011 ratio=0.56
+en news01-052 attempt=0 ok=False words=654 ratio=0.50
+en news01-052 attempt=1 ok=True words=952 ratio=0.53
+en news01-053 attempt=0 ok=True words=988 ratio=0.55
+en news01-054 attempt=0 ok=True words=964 ratio=0.54
+en news01-055 attempt=0 ok=True words=1035 ratio=0.57
+en news01-056 attempt=0 ok=True words=983 ratio=0.55
+en news01-057 attempt=0 ok=True words=1003 ratio=0.56
+en news01-058 attempt=0 ok=True words=993 ratio=0.55
+en news01-059 attempt=0 ok=True words=980 ratio=0.54
+en news01-060 attempt=0 ok=True words=931 ratio=0.52
+en news01-061 attempt=0 ok=True words=847 ratio=0.50
+en news01-062 attempt=0 ok=True words=997 ratio=0.55
+en news01-063 attempt=0 ok=True words=974 ratio=0.54
+en news01-064 attempt=0 ok=False words=738 ratio=0.50
+en news01-064 attempt=1 ok=False words=675 ratio=0.50
+en news01-064 FAILED, skip translations
+en news01-065 attempt=0 ok=True words=944 ratio=0.52
+en news01-066 attempt=0 ok=False words=720 ratio=0.50
+en news01-066 attempt=1 ok=False words=721 ratio=0.50
+en news01-066 FAILED, skip translations
+en news01-067 attempt=0 ok=True words=992 ratio=0.55
+en news01-068 attempt=0 ok=True words=980 ratio=0.54
+en news01-069 attempt=0 ok=True words=863 ratio=0.50
+en news01-070 attempt=0 ok=True words=989 ratio=0.55
+en news01-071 attempt=0 ok=True words=914 ratio=0.51
+en news01-072 attempt=0 ok=True words=979 ratio=0.54
+en news01-073 attempt=0 ok=True words=959 ratio=0.53
+en news01-074 attempt=0 ok=True words=985 ratio=0.55
+en news01-075 attempt=0 ok=True words=945 ratio=0.53
+en news01-076 attempt=0 ok=False words=678 ratio=0.50
+en news01-076 attempt=1 ok=False words=780 ratio=0.50
+en news01-076 FAILED, skip translations
+en news01-077 attempt=0 ok=True words=990 ratio=0.55
+en news01-078 attempt=0 ok=True words=996 ratio=0.55
+en news01-079 attempt=0 ok=True words=960 ratio=0.53
+en news01-080 attempt=0 ok=True words=934 ratio=0.52
+en news01-081 attempt=0 ok=True words=1003 ratio=0.56
+en news01-082 attempt=0 ok=True words=1007 ratio=0.56
+en news01-083 attempt=0 ok=True words=949 ratio=0.53
+en news01-084 attempt=0 ok=True words=961 ratio=0.53
+en news01-085 attempt=0 ok=True words=981 ratio=0.55
+en news01-086 attempt=0 ok=True words=829 ratio=0.50
+en news01-087 attempt=0 ok=True words=902 ratio=0.50
+en news01-088 attempt=0 ok=True words=927 ratio=0.52
+en news01-089 attempt=0 ok=True words=928 ratio=0.52
+en news01-090 attempt=0 ok=True words=969 ratio=0.54
+en news01-091 attempt=0 ok=True words=994 ratio=0.55
+en news01-092 attempt=0 ok=True words=984 ratio=0.55
+en news01-093 attempt=0 ok=True words=977 ratio=0.54
+en news01-094 attempt=0 ok=True words=998 ratio=0.55
+en news01-095 attempt=0 ok=True words=963 ratio=0.54
+en news01-096 attempt=0 ok=True words=816 ratio=0.50
+en news01-097 attempt=0 ok=True words=1005 ratio=0.56
+en news01-098 attempt=0 ok=False words=714 ratio=0.50
+en news01-098 attempt=1 ok=True words=944 ratio=0.52
+en news01-099 attempt=0 ok=True words=1020 ratio=0.57
+en news01-100 attempt=0 ok=True words=951 ratio=0.53
+en news01-101 attempt=0 ok=False words=706 ratio=0.50
+en news01-101 attempt=1 ok=True words=996 ratio=0.55
+en news01-102 attempt=0 ok=False words=721 ratio=0.50
+en news01-102 attempt=1 ok=False words=247 ratio=0.50
+en news01-102 FAILED, skip translations
+en news01-103 attempt=0 ok=True words=987 ratio=0.55
+en news01-104 attempt=0 ok=True words=866 ratio=0.50
+en news01-105 attempt=0 ok=True words=1034 ratio=0.57
+en news01-106 attempt=0 ok=True words=977 ratio=0.54
+en news01-107 attempt=0 ok=True words=988 ratio=0.55
+en news01-108 attempt=0 ok=False words=806 ratio=0.50
+en news01-108 attempt=1 ok=False words=704 ratio=0.50
+en news01-108 FAILED, skip translations
+en news01-109 attempt=0 ok=True words=962 ratio=0.53
+en news01-110 attempt=0 ok=True words=961 ratio=0.53
+en news01-111 attempt=0 ok=True words=987 ratio=0.55
+en news01-112 attempt=0 ok=True words=974 ratio=0.54
+en news01-113 attempt=0 ok=True words=934 ratio=0.52
+en news01-114 attempt=0 ok=False words=804 ratio=0.50
+en news01-114 attempt=1 ok=False words=723 ratio=0.50
+en news01-114 FAILED, skip translations
+en news01-115 attempt=0 ok=True words=932 ratio=0.52
+en news01-116 attempt=0 ok=True words=959 ratio=0.53
+en news01-117 attempt=0 ok=True words=907 ratio=0.50
+en news01-118 attempt=0 ok=True words=1007 ratio=0.56
+en news01-119 attempt=0 ok=True words=966 ratio=0.54
+en news01-120 attempt=0 ok=True words=990 ratio=0.55
+en news01-121 attempt=0 ok=True words=951 ratio=0.53
+en news01-122 attempt=0 ok=True words=999 ratio=0.56
+en news01-123 attempt=0 ok=True words=914 ratio=0.51
+en news01-124 attempt=0 ok=True words=972 ratio=0.54
+en news01-125 attempt=0 ok=True words=957 ratio=0.53
+en news01-126 attempt=0 ok=True words=951 ratio=0.53
+en news01-127 attempt=0 ok=False words=1011 ratio=0.56
+en news01-127 attempt=1 ok=True words=1004 ratio=0.56
+en news01-128 attempt=0 ok=True words=1002 ratio=0.56
+en news01-129 attempt=0 ok=True words=936 ratio=0.52
+en news01-130 attempt=0 ok=True words=948 ratio=0.53
+en news01-131 attempt=0 ok=True words=974 ratio=0.54
+en news01-132 attempt=0 ok=True words=1017 ratio=0.56
+en news01-133 attempt=0 ok=True words=990 ratio=0.55
+en news01-134 attempt=0 ok=True words=976 ratio=0.54
+en news01-135 attempt=0 ok=True words=1009 ratio=0.56
+en news01-136 attempt=0 ok=True words=943 ratio=0.52
+en news01-137 attempt=0 ok=True words=977 ratio=0.54
+en news01-138 attempt=0 ok=True words=950 ratio=0.53
+en news01-139 attempt=0 ok=True words=925 ratio=0.51
+en news01-140 attempt=0 ok=True words=960 ratio=0.53
+en news01-141 attempt=0 ok=True words=943 ratio=0.52
+en news01-142 attempt=0 ok=True words=936 ratio=0.52
+en news01-143 attempt=0 ok=True words=1029 ratio=0.57
+en news01-144 attempt=0 ok=True words=951 ratio=0.53
+en news01-145 attempt=0 ok=True words=1017 ratio=0.56
+en news01-146 attempt=0 ok=True words=935 ratio=0.52
+en news01-147 attempt=0 ok=True words=992 ratio=0.55
+en news01-148 attempt=0 ok=True words=937 ratio=0.52
+en news01-149 attempt=0 ok=True words=1015 ratio=0.56
+en news01-150 attempt=0 ok=True words=928 ratio=0.52
+en news01-151 attempt=0 ok=True words=1003 ratio=0.56
+en news01-152 attempt=0 ok=True words=850 ratio=0.50
+en news01-153 attempt=0 ok=True words=1019 ratio=0.57
+en news01-154 attempt=0 ok=True words=904 ratio=0.50
+en news01-155 attempt=0 ok=True words=978 ratio=0.54
+en news01-156 attempt=0 ok=True words=976 ratio=0.54
+en news01-157 attempt=0 ok=True words=989 ratio=0.55
+en news01-158 attempt=0 ok=True words=981 ratio=0.55
+en news01-159 attempt=0 ok=True words=985 ratio=0.55
+en news01-160 attempt=0 ok=True words=982 ratio=0.55
+en news01-161 attempt=0 ok=True words=1019 ratio=0.57
+en news01-162 attempt=0 ok=True words=910 ratio=0.51
+en news01-163 attempt=0 ok=True words=979 ratio=0.54
+en news01-164 attempt=0 ok=True words=837 ratio=0.50
+en news01-165 attempt=0 ok=True words=971 ratio=0.54
+en news01-166 attempt=0 ok=True words=1000 ratio=0.56
+en news01-167 attempt=0 ok=True words=958 ratio=0.53
+en news01-168 attempt=0 ok=True words=973 ratio=0.54
+en news01-169 attempt=0 ok=True words=978 ratio=0.54
+en news01-170 attempt=0 ok=True words=981 ratio=0.55
+en news01-171 attempt=0 ok=False words=745 ratio=0.50
+en news01-171 attempt=1 ok=True words=977 ratio=0.54
+en news01-172 attempt=0 ok=True words=995 ratio=0.55
+en news01-173 attempt=0 ok=True words=958 ratio=0.53
+en news01-174 attempt=0 ok=True words=979 ratio=0.54
+en news01-175 attempt=0 ok=True words=990 ratio=0.55
+en news01-176 attempt=0 ok=False words=695 ratio=0.50
+en news01-176 attempt=1 ok=True words=856 ratio=0.50
+en news01-177 attempt=0 ok=True words=951 ratio=0.53
+en news01-178 attempt=0 ok=True words=1039 ratio=0.58
+en news01-179 attempt=0 ok=True words=992 ratio=0.55
+en news01-180 attempt=0 ok=True words=879 ratio=0.50
+en news01-181 attempt=0 ok=True words=996 ratio=0.55
+en news01-182 attempt=0 ok=True words=1007 ratio=0.56
+en news01-183 attempt=0 ok=True words=978 ratio=0.54
+en news01-184 attempt=0 ok=True words=1013 ratio=0.56
+en news01-185 attempt=0 ok=True words=955 ratio=0.53
+en news01-186 attempt=0 ok=True words=914 ratio=0.51
+en news01-187 attempt=0 ok=True words=981 ratio=0.55
+en news01-188 attempt=0 ok=True words=961 ratio=0.53
+en news01-189 attempt=0 ok=True words=974 ratio=0.54
+en news01-190 attempt=0 ok=True words=891 ratio=0.50
+en news01-191 attempt=0 ok=True words=1002 ratio=0.56
+en news01-192 attempt=0 ok=True words=932 ratio=0.52
+en news01-193 attempt=0 ok=True words=985 ratio=0.55
+en news01-194 attempt=0 ok=True words=1021 ratio=0.57
+en news01-195 attempt=0 ok=True words=983 ratio=0.55
+en news01-196 attempt=0 ok=True words=966 ratio=0.54
+en news01-197 attempt=0 ok=True words=972 ratio=0.54
+en news01-198 attempt=0 ok=True words=937 ratio=0.52
+en news01-199 attempt=0 ok=True words=1022 ratio=0.57
+en news01-200 attempt=0 ok=True words=946 ratio=0.53
+en news01-201 attempt=0 ok=True words=945 ratio=0.53
+en news01-202 attempt=0 ok=False words=413 ratio=0.50
+en news01-202 attempt=1 ok=False words=432 ratio=0.50
+en news01-202 FAILED, skip translations
+en news01-203 attempt=0 ok=True words=1023 ratio=0.57
+en news01-204 attempt=0 ok=True words=983 ratio=0.55
+en news01-205 attempt=0 ok=True words=976 ratio=0.54
+en news01-206 attempt=0 ok=True words=1005 ratio=0.56
+en news01-207 attempt=0 ok=True words=1022 ratio=0.57
+en news01-208 attempt=0 ok=True words=820 ratio=0.50
+en news01-209 attempt=0 ok=True words=1006 ratio=0.56
+en news01-210 attempt=0 ok=True words=989 ratio=0.55
+en news01-211 attempt=0 ok=True words=1011 ratio=0.56
+en news01-212 attempt=0 ok=True words=973 ratio=0.54
+en news01-213 attempt=0 ok=True words=951 ratio=0.53
+en news01-214 attempt=0 ok=True words=913 ratio=0.51
+en news01-215 attempt=0 ok=True words=964 ratio=0.54
+en news01-216 attempt=0 ok=True words=985 ratio=0.55
+en news01-217 attempt=0 ok=True words=938 ratio=0.52
+en news01-218 attempt=0 ok=True words=936 ratio=0.52
+en news01-219 attempt=0 ok=True words=949 ratio=0.53
+en news01-220 attempt=0 ok=True words=977 ratio=0.54
+en news01-221 attempt=0 ok=False words=735 ratio=0.50
+en news01-221 attempt=1 ok=True words=983 ratio=0.55
+en news01-222 attempt=0 ok=True words=989 ratio=0.55
+en news01-223 attempt=0 ok=True words=1010 ratio=0.56
+en news01-224 attempt=0 ok=True words=960 ratio=0.53
+en news01-225 attempt=0 ok=True words=1004 ratio=0.56
+en news01-226 attempt=0 ok=True words=989 ratio=0.55
+en news01-227 attempt=0 ok=True words=993 ratio=0.55
+en news01-228 attempt=0 ok=True words=1019 ratio=0.57
+en news01-229 attempt=0 ok=True words=967 ratio=0.54
+en news01-230 attempt=0 ok=True words=1028 ratio=0.57
+en news01-231 attempt=0 ok=True words=1017 ratio=0.56
+en news01-232 attempt=0 ok=True words=998 ratio=0.55
+en news01-233 attempt=0 ok=True words=981 ratio=0.55
+en news01-234 attempt=0 ok=True words=1023 ratio=0.57
+en news01-235 attempt=0 ok=True words=972 ratio=0.54
+en news01-236 attempt=0 ok=True words=901 ratio=0.50
+en news01-237 attempt=0 ok=True words=981 ratio=0.55
+en news01-238 attempt=0 ok=True words=1015 ratio=0.56
+en news01-239 attempt=0 ok=True words=917 ratio=0.51
+en news01-240 attempt=0 ok=True words=800 ratio=0.50
+en news01-241 attempt=0 ok=True words=984 ratio=0.55
+en news01-242 attempt=0 ok=True words=913 ratio=0.51
+en news01-243 attempt=0 ok=True words=986 ratio=0.55
+en news01-244 attempt=0 ok=True words=948 ratio=0.53
+en news01-245 attempt=0 ok=True words=1135 ratio=0.63
+en news01-246 attempt=0 ok=True words=991 ratio=0.55
+en news01-247 attempt=0 ok=True words=1001 ratio=0.56
+en news01-248 attempt=0 ok=True words=975 ratio=0.54
+en news01-249 attempt=0 ok=True words=967 ratio=0.54
+en news01-250 attempt=0 ok=True words=974 ratio=0.54
+translate=started
+zh news01-001 ok=True units=1361 ratio=0.76
+ja news01-001 ok=True units=2111 ratio=0.85
+ru news01-001 ok=True units=987 ratio=0.55
+zh news01-002 ok=True units=1532 ratio=0.85
+ja news01-002 ok=False units=2410 ratio=0.85
+ru news01-002 ok=True units=1090 ratio=0.61
+zh news01-003 ok=True units=1572 ratio=0.85
+ja news01-003 ok=True units=2107 ratio=0.85
+ru news01-003 ok=True units=1039 ratio=0.58
+zh news01-004 ok=True units=1393 ratio=0.77
+ja news01-004 ok=True units=2130 ratio=0.85
+ru news01-004 ok=True units=988 ratio=0.55
+zh news01-005 ok=True units=1478 ratio=0.82
+ja news01-005 ok=True units=2198 ratio=0.85
+ru news01-005 ok=True units=999 ratio=0.56
+zh news01-006 ok=False units=1472 ratio=0.82
+ja news01-006 ok=False units=2281 ratio=0.85
+ru news01-006 ok=True units=1048 ratio=0.58
+zh news01-007 ok=False units=1433 ratio=0.80
+ja news01-007 ok=False units=2078 ratio=0.85
+ru news01-007 ok=True units=1001 ratio=0.56
+zh news01-008 ok=False units=1422 ratio=0.79
+ja news01-008 ok=True units=2193 ratio=0.85
+ru news01-008 ok=True units=967 ratio=0.54
+zh news01-009 ok=False units=1465 ratio=0.81
+ja news01-009 ok=False units=2310 ratio=0.85
+ru news01-009 ok=True units=1025 ratio=0.57
+zh news01-010 ok=False units=1397 ratio=0.78
+ja news01-010 ok=True units=2083 ratio=0.85
+ru news01-010 ok=True units=992 ratio=0.55
+zh news01-011 ok=False units=1449 ratio=0.81
+ja news01-011 ok=False units=2317 ratio=0.85
+ru news01-011 ok=True units=1020 ratio=0.57
+zh news01-012 ok=True units=1438 ratio=0.80
+ja news01-012 ok=True units=2024 ratio=0.85
+ru news01-012 ok=True units=1034 ratio=0.57
+zh news01-013 ok=False units=1502 ratio=0.83
+ja news01-013 ok=False units=2307 ratio=0.85
+ru news01-013 ok=True units=996 ratio=0.55
+zh news01-014 ok=True units=1562 ratio=0.85
+ja news01-014 ok=True units=2221 ratio=0.85
+ru news01-014 ok=True units=1068 ratio=0.59
+zh news01-015 ok=True units=1361 ratio=0.76
+ja news01-015 ok=True units=1940 ratio=0.83
+ru news01-015 ok=True units=952 ratio=0.53
+zh news01-016 ok=True units=1545 ratio=0.85
+ja news01-016 ok=False units=2417 ratio=0.85
+ru news01-016 ok=True units=1011 ratio=0.56
+zh news01-017 ok=True units=1459 ratio=0.81
+ja news01-017 ok=False units=2283 ratio=0.85
+ru news01-017 ok=True units=976 ratio=0.54
+zh news01-018 ok=False units=1534 ratio=0.85
+ja news01-018 ok=True units=2128 ratio=0.85
+ru news01-018 ok=True units=1002 ratio=0.56
+zh news01-019 ok=True units=1427 ratio=0.79
+ja news01-019 ok=True units=2057 ratio=0.85
+ru news01-019 ok=True units=1057 ratio=0.59
+zh news01-020 ok=True units=1585 ratio=0.85
+ja news01-020 ok=False units=2371 ratio=0.85
+ru news01-020 ok=True units=1112 ratio=0.62
+zh news01-021 ok=True units=1488 ratio=0.83
+ja news01-021 ok=False units=2269 ratio=0.85
+ru news01-021 ok=True units=988 ratio=0.55
+zh news01-022 ok=True units=1463 ratio=0.81
+ja news01-022 ok=False units=2324 ratio=0.85
+ru news01-022 ok=True units=973 ratio=0.54
+zh news01-023 ok=False units=1380 ratio=0.77
+ja news01-023 ok=False units=2146 ratio=0.85
+ru news01-023 ok=True units=950 ratio=0.53
+zh news01-024 ok=False units=1350 ratio=0.75
+ja news01-024 ok=True units=2126 ratio=0.85
+ru news01-024 ok=True units=904 ratio=0.50
+zh news01-025 ok=False units=1450 ratio=0.81
+ja news01-025 ok=True units=2079 ratio=0.85
+ru news01-025 ok=True units=998 ratio=0.55
+zh news01-026 ok=True units=1367 ratio=0.76
+ja news01-026 ok=True units=2024 ratio=0.85
+ru news01-026 ok=True units=975 ratio=0.54
+zh news01-027 ok=True units=1465 ratio=0.81
+ja news01-027 ok=False units=2244 ratio=0.85
+ru news01-027 ok=True units=1017 ratio=0.56
+zh news01-028 ok=False units=1479 ratio=0.82
+ja news01-028 ok=True units=2219 ratio=0.85
+ru news01-028 ok=True units=1012 ratio=0.56
+zh news01-029 ok=True units=1341 ratio=0.74
+ja news01-029 ok=True units=2043 ratio=0.85
+ru news01-029 ok=True units=954 ratio=0.53
+zh news01-030 ok=True units=1363 ratio=0.76
+ja news01-030 ok=True units=2018 ratio=0.85
+ru news01-030 ok=True units=927 ratio=0.52
+zh news01-031 ok=True units=1573 ratio=0.85
+ja news01-031 ok=False units=2240 ratio=0.85
+ru news01-031 ok=True units=1021 ratio=0.57
+zh news01-032 ok=False units=1525 ratio=0.85
+ja news01-032 ok=False units=2227 ratio=0.85
+ru news01-032 ok=True units=1045 ratio=0.58
+zh news01-033 ok=False units=1461 ratio=0.81
+ja news01-033 ok=False units=2271 ratio=0.85
+ru news01-033 ok=True units=975 ratio=0.54
+zh news01-034 ok=False units=1443 ratio=0.80
+ja news01-034 ok=True units=2157 ratio=0.85
+ru news01-034 ok=True units=981 ratio=0.55
+zh news01-035 ok=False units=1417 ratio=0.79
+ja news01-035 ok=True units=2149 ratio=0.85
+ru news01-035 ok=True units=1005 ratio=0.56
+zh news01-036 ok=False units=1531 ratio=0.85
+ja news01-036 ok=False units=2256 ratio=0.85
+ru news01-036 ok=True units=1028 ratio=0.57
+zh news01-037 ok=True units=1395 ratio=0.78
+ja news01-037 ok=True units=2053 ratio=0.85
+ru news01-037 ok=True units=966 ratio=0.54
+zh news01-038 ok=False units=1472 ratio=0.82
+ja news01-038 ok=False units=2238 ratio=0.85
+ru news01-038 ok=True units=969 ratio=0.54
+zh news01-039 ok=True units=1475 ratio=0.82
+ja news01-039 ok=True units=2066 ratio=0.85
+ru news01-039 ok=True units=1026 ratio=0.57
+zh news01-040 ok=True units=1375 ratio=0.76
+ja news01-040 ok=True units=1976 ratio=0.84
+ru news01-040 ok=True units=971 ratio=0.54
+zh news01-041 ok=True units=1413 ratio=0.79
+ja news01-041 ok=True units=2084 ratio=0.85
+ru news01-041 ok=True units=944 ratio=0.52
+zh news01-042 ok=False units=2160 ratio=0.85
+ja news01-042 ok=False units=3256 ratio=0.85
+ru news01-042 ok=True units=1368 ratio=0.76
+zh news01-043 ok=False units=1558 ratio=0.85
+ja news01-043 ok=False units=2305 ratio=0.85
+ru news01-043 ok=True units=1010 ratio=0.56
+zh news01-044 ok=True units=1264 ratio=0.70
+ja news01-044 ok=True units=1894 ratio=0.81
+ru news01-044 ok=True units=948 ratio=0.53
+zh news01-045 ok=True units=1533 ratio=0.85
+ja news01-045 ok=False units=2325 ratio=0.85
+ru news01-045 ok=True units=1063 ratio=0.59
+zh news01-046 ok=True units=1533 ratio=0.85
+ja news01-046 ok=True units=2175 ratio=0.85
+ru news01-046 ok=True units=994 ratio=0.55
+zh news01-047 ok=True units=1428 ratio=0.79
+ja news01-047 ok=True units=2077 ratio=0.85
+ru news01-047 ok=True units=935 ratio=0.52
+zh news01-048 ok=True units=1552 ratio=0.85
+ja news01-048 ok=False units=2386 ratio=0.85
+ru news01-048 ok=True units=1030 ratio=0.57
+zh news01-049 ok=True units=1429 ratio=0.79
+ja news01-049 ok=True units=2216 ratio=0.85
+ru news01-049 ok=True units=976 ratio=0.54
+zh news01-050 ok=True units=1432 ratio=0.80
+ja news01-050 ok=True units=2032 ratio=0.85
+ru news01-050 ok=True units=978 ratio=0.54
+zh news01-051 ok=True units=1445 ratio=0.80
+ja news01-051 ok=True units=2129 ratio=0.85
+ru news01-051 ok=True units=1015 ratio=0.56
+zh news01-052 ok=True units=1397 ratio=0.78
+ja news01-052 ok=True units=2132 ratio=0.85
+ru news01-052 ok=True units=1027 ratio=0.57
+zh news01-053 ok=True units=1491 ratio=0.83
+ja news01-053 ok=True units=2163 ratio=0.85
+ru news01-053 ok=True units=953 ratio=0.53
+zh news01-054 ok=True units=1432 ratio=0.80
+ja news01-054 ok=True units=1980 ratio=0.85
+ru news01-054 ok=True units=1010 ratio=0.56
+zh news01-055 ok=True units=1487 ratio=0.83
+ja news01-055 ok=False units=2244 ratio=0.85
+ru news01-055 ok=True units=1030 ratio=0.57
+zh news01-056 ok=True units=1409 ratio=0.78
+ja news01-056 ok=True units=2114 ratio=0.85
+ru news01-056 ok=True units=971 ratio=0.54
+zh news01-057 ok=False units=1442 ratio=0.80
+ja news01-057 ok=False units=2073 ratio=0.85
+ru news01-057 ok=True units=997 ratio=0.55
+zh news01-058 ok=False units=1520 ratio=0.84
+ja news01-058 ok=False units=2346 ratio=0.85
+ru news01-058 ok=True units=1025 ratio=0.57
+zh news01-059 ok=True units=1465 ratio=0.81
+ja news01-059 ok=True units=2174 ratio=0.85
+ru news01-059 ok=True units=1014 ratio=0.56
+zh news01-060 ok=False units=1399 ratio=0.78
+ja news01-060 ok=True units=2087 ratio=0.85
+ru news01-060 ok=True units=977 ratio=0.54
+zh news01-061 ok=True units=1420 ratio=0.79
+ja news01-061 ok=False units=2231 ratio=0.85
+ru news01-061 ok=True units=1052 ratio=0.58
+zh news01-062 ok=False units=1444 ratio=0.80
+ja news01-062 ok=True units=2067 ratio=0.85
+ru news01-062 ok=True units=997 ratio=0.55
+zh news01-063 ok=False units=1428 ratio=0.79
+ja news01-063 ok=True units=2142 ratio=0.85
+ru news01-063 ok=True units=962 ratio=0.53
+zh news01-064 ok=True units=1333 ratio=0.74
+ja news01-064 ok=True units=2112 ratio=0.85
+ru news01-064 ok=True units=951 ratio=0.53
+zh news01-065 ok=True units=1308 ratio=0.73
+ja news01-065 ok=True units=1990 ratio=0.85
+ru news01-065 ok=True units=955 ratio=0.53
+zh news01-066 ok=True units=1463 ratio=0.81
+ja news01-066 ok=True units=2201 ratio=0.85
+ru news01-066 ok=True units=979 ratio=0.54
+zh news01-067 ok=True units=1580 ratio=0.85
+ja news01-067 ok=False units=2361 ratio=0.85
+ru news01-067 ok=True units=1023 ratio=0.57
+zh news01-068 ok=False units=1371 ratio=0.76
+ja news01-068 ok=True units=2055 ratio=0.85
+ru news01-068 ok=True units=981 ratio=0.55
+zh news01-069 ok=True units=1270 ratio=0.71
+ja news01-069 ok=True units=1932 ratio=0.83
+ru news01-069 ok=True units=959 ratio=0.53
+zh news01-070 ok=True units=1445 ratio=0.80
+ja news01-070 ok=True units=2101 ratio=0.85
+ru news01-070 ok=True units=977 ratio=0.54
+zh news01-071 ok=False units=1402 ratio=0.78
+ja news01-071 ok=True units=2076 ratio=0.85
+ru news01-071 ok=True units=971 ratio=0.54
+zh news01-072 ok=True units=1464 ratio=0.81
+ja news01-072 ok=True units=2170 ratio=0.85
+ru news01-072 ok=True units=984 ratio=0.55
+zh news01-073 ok=True units=1476 ratio=0.82
+ja news01-073 ok=False units=2328 ratio=0.85
+ru news01-073 ok=True units=995 ratio=0.55
+zh news01-074 ok=False units=1386 ratio=0.77
+ja news01-074 ok=True units=2095 ratio=0.85
+ru news01-074 ok=True units=964 ratio=0.54
+zh news01-075 ok=True units=1353 ratio=0.75
+ja news01-075 ok=True units=1973 ratio=0.84
+ru news01-075 ok=True units=965 ratio=0.54
+zh news01-076 ok=True units=1462 ratio=0.81
+ja news01-076 ok=True units=2199 ratio=0.85
+ru news01-076 ok=True units=1105 ratio=0.61
+zh news01-077 ok=True units=1373 ratio=0.76
+ja news01-077 ok=True units=1932 ratio=0.83
+ru news01-077 ok=True units=966 ratio=0.54
+zh news01-078 ok=True units=1529 ratio=0.85
+ja news01-078 ok=False units=2378 ratio=0.85
+ru news01-078 ok=True units=1033 ratio=0.57
+zh news01-079 ok=True units=1390 ratio=0.77
+ja news01-079 ok=True units=1892 ratio=0.81
+ru news01-079 ok=True units=953 ratio=0.53
+zh news01-080 ok=True units=1341 ratio=0.74
+ja news01-080 ok=True units=1988 ratio=0.85
+ru news01-080 ok=True units=923 ratio=0.51
+zh news01-081 ok=False units=1462 ratio=0.81
+ja news01-081 ok=True units=2211 ratio=0.85
+ru news01-081 ok=True units=1012 ratio=0.56
+zh news01-082 ok=False units=1437 ratio=0.80
+ja news01-082 ok=False units=2053 ratio=0.85
+ru news01-082 ok=True units=1008 ratio=0.56
+zh news01-083 ok=False units=1360 ratio=0.76
+ja news01-083 ok=True units=2067 ratio=0.85
+ru news01-083 ok=True units=946 ratio=0.53
+zh news01-084 ok=False units=1487 ratio=0.83
+ja news01-084 ok=True units=2118 ratio=0.85
+ru news01-084 ok=True units=1015 ratio=0.56
+zh news01-085 ok=False units=1478 ratio=0.82
+ja news01-085 ok=True units=2122 ratio=0.85
+ru news01-085 ok=True units=981 ratio=0.55
+zh news01-086 ok=False units=1456 ratio=0.81
+ja news01-086 ok=False units=2269 ratio=0.85
+ru news01-086 ok=True units=997 ratio=0.55
+zh news01-087 ok=True units=1354 ratio=0.75
+ja news01-087 ok=True units=2024 ratio=0.85
+ru news01-087 ok=False units=925 ratio=0.51
+zh news01-088 ok=False units=1427 ratio=0.79
+ja news01-088 ok=True units=2175 ratio=0.85
+ru news01-088 ok=True units=940 ratio=0.52
+zh news01-089 ok=True units=1510 ratio=0.84
+ja news01-089 ok=False units=2313 ratio=0.85
+ru news01-089 ok=True units=1019 ratio=0.57
+zh news01-090 ok=True units=1379 ratio=0.77
+ja news01-090 ok=True units=2053 ratio=0.85
+ru news01-090 ok=True units=968 ratio=0.54
+zh news01-091 ok=True units=1477 ratio=0.82
+ja news01-091 ok=True units=2160 ratio=0.85
+ru news01-091 ok=True units=978 ratio=0.54
+zh news01-092 ok=False units=1480 ratio=0.82
+ja news01-092 ok=False units=2241 ratio=0.85
+ru news01-092 ok=True units=942 ratio=0.52
+zh news01-093 ok=False units=1539 ratio=0.85
+ja news01-093 ok=False units=2282 ratio=0.85
+ru news01-093 ok=True units=979 ratio=0.54
+zh news01-094 ok=False units=1403 ratio=0.78
+ja news01-094 ok=True units=2137 ratio=0.85
+ru news01-094 ok=True units=991 ratio=0.55
+zh news01-095 ok=True units=1394 ratio=0.77
+ja news01-095 ok=True units=2198 ratio=0.85
+ru news01-095 ok=True units=1006 ratio=0.56
+zh news01-096 ok=True units=1614 ratio=0.85
+ja news01-096 ok=False units=2489 ratio=0.85
+ru news01-096 ok=True units=1125 ratio=0.62
+zh news01-097 ok=True units=1471 ratio=0.82
+ja news01-097 ok=True units=2187 ratio=0.85
+ru news01-097 ok=True units=1028 ratio=0.57
+zh news01-098 ok=False units=1402 ratio=0.78
+ja news01-098 ok=False units=2161 ratio=0.85
+ru news01-098 ok=True units=996 ratio=0.55
+zh news01-099 ok=True units=1373 ratio=0.76
+ja news01-099 ok=False units=2298 ratio=0.85
+ru news01-099 ok=True units=988 ratio=0.55
+zh news01-100 ok=True units=1388 ratio=0.77
+ja news01-100 ok=True units=2023 ratio=0.85
+ru news01-100 ok=True units=971 ratio=0.54
+zh news01-101 ok=True units=1414 ratio=0.79
+ja news01-101 ok=True units=2009 ratio=0.85
+ru news01-101 ok=True units=965 ratio=0.54
+zh news01-102 ok=True units=1576 ratio=0.85
+ja news01-102 ok=False units=2467 ratio=0.85
+ru news01-102 ok=True units=1212 ratio=0.67
+zh news01-103 ok=True units=1514 ratio=0.84
+ja news01-103 ok=False units=2263 ratio=0.85
+ru news01-103 ok=True units=1031 ratio=0.57
+zh news01-104 ok=True units=1214 ratio=0.67
+ja news01-104 ok=True units=1947 ratio=0.83
+ru news01-104 ok=True units=869 ratio=0.50
+zh news01-105 ok=True units=1526 ratio=0.85
+ja news01-105 ok=False units=2275 ratio=0.85
+ru news01-105 ok=True units=1034 ratio=0.57
+zh news01-106 ok=False units=1429 ratio=0.79
+ja news01-106 ok=True units=2203 ratio=0.85
+ru news01-106 ok=True units=924 ratio=0.51
+zh news01-107 ok=False units=1456 ratio=0.81
+ja news01-107 ok=False units=2243 ratio=0.85
+ru news01-107 ok=True units=972 ratio=0.54
+zh news01-108 ok=False units=1471 ratio=0.82
+ja news01-108 ok=False units=2189 ratio=0.85
+ru news01-108 ok=True units=989 ratio=0.55
+zh news01-109 ok=True units=1389 ratio=0.77
+ja news01-109 ok=True units=2142 ratio=0.85
+ru news01-109 ok=True units=984 ratio=0.55
+zh news01-110 ok=False units=1382 ratio=0.77
+ja news01-110 ok=True units=2120 ratio=0.85
+ru news01-110 ok=True units=975 ratio=0.54
+zh news01-111 ok=True units=1418 ratio=0.79
+ja news01-111 ok=True units=2211 ratio=0.85
+ru news01-111 ok=True units=1017 ratio=0.56
+zh news01-112 ok=True units=1391 ratio=0.77
+ja news01-112 ok=False units=4437 ratio=0.85
+ru news01-112 ok=True units=994 ratio=0.55
+zh news01-113 ok=True units=1332 ratio=0.74
+ja news01-113 ok=True units=2121 ratio=0.85
+ru news01-113 ok=True units=910 ratio=0.51
+zh news01-114 ok=False units=1418 ratio=0.79
+ja news01-114 ok=True units=2084 ratio=0.85
+ru news01-114 ok=True units=961 ratio=0.53
+zh news01-115 ok=False units=2054 ratio=0.85
+ja news01-115 ok=False units=3243 ratio=0.85
+ru news01-115 ok=True units=1419 ratio=0.79
+zh news01-116 ok=True units=1359 ratio=0.76
+ja news01-116 ok=True units=2061 ratio=0.85
+ru news01-116 ok=True units=934 ratio=0.52
+zh news01-117 ok=True units=1343 ratio=0.75
+ja news01-117 ok=True units=2173 ratio=0.85
+ru news01-117 ok=True units=925 ratio=0.51
+zh news01-118 ok=False units=1525 ratio=0.85
+ja news01-118 ok=True units=2204 ratio=0.85
+ru news01-118 ok=True units=961 ratio=0.53
+zh news01-119 ok=False units=1377 ratio=0.77
+ja news01-119 ok=True units=2098 ratio=0.85
+ru news01-119 ok=True units=963 ratio=0.54
+zh news01-120 ok=True units=1523 ratio=0.85
+ja news01-120 ok=True units=2207 ratio=0.85
+ru news01-120 ok=True units=1027 ratio=0.57
+zh news01-121 ok=True units=1541 ratio=0.85
+ja news01-121 ok=False units=2409 ratio=0.85
+ru news01-121 ok=True units=1061 ratio=0.59
+zh news01-122 ok=False units=1589 ratio=0.85
+ja news01-122 ok=False units=2365 ratio=0.85
+ru news01-122 ok=True units=1017 ratio=0.56
+zh news01-123 ok=False units=1431 ratio=0.80
+ja news01-123 ok=False units=2227 ratio=0.85
+ru news01-123 ok=True units=996 ratio=0.55
+zh news01-124 ok=True units=1437 ratio=0.80
+ja news01-124 ok=True units=2208 ratio=0.85
+ru news01-124 ok=True units=958 ratio=0.53
+zh news01-125 ok=True units=1353 ratio=0.75
+ja news01-125 ok=True units=2045 ratio=0.85
+ru news01-125 ok=True units=956 ratio=0.53
+zh news01-126 ok=True units=1299 ratio=0.72
+ja news01-126 ok=True units=1844 ratio=0.79
+ru news01-126 ok=True units=947 ratio=0.53
+zh news01-127 ok=False units=1383 ratio=0.77
+ja news01-127 ok=True units=2059 ratio=0.85
+ru news01-127 ok=True units=975 ratio=0.54
+zh news01-128 ok=True units=1553 ratio=0.85
+ja news01-128 ok=False units=2263 ratio=0.85

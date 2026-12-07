@@ -1,0 +1,1144 @@
+{"id": "pilot-001", "lang": "en", "ok": false, "units": 768, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB101-en-20260301-0000.md", "P1   words        unit count 768, expected ~900 (err 15%)", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=1 WARN=1"]}
+{"id": "pilot-001", "lang": "zh", "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["WARN p5auto\\news\\zh\\news-FB101-zh-20260301-0000.md", "WARN broadcast    missing utc marker", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=0 WARN=2"]}
+{"id": "pilot-001", "lang": "ja", "ok": true, "units": 1474, "ratio": 0.6299145299145299, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260301-0000.md", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=0 WARN=1"]}
+{"id": "pilot-001", "lang": "ru", "ok": false, "units": 739, "ratio": 0.5, "issues": ["WARN p5auto\\news\\ru\\news-FB101-ru-20260301-0000.md", "P1   words        unit count 739, expected ~900 (err 18%)", "WARN broadcast    missing utc marker", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=1 WARN=2"]}
+{"id": "pilot-001", "lang": "en", "ok": false, "units": 970, "ratio": 0.5388888888888889, "issues": ["P0   banned       banned term: military", "WARN broadcast    missing utc marker", "WARN broadcast    missing frequency marker", "WARN broadcast    missing qsl marker", "files=1 P0=1 P1=0 WARN=3"]}
+{"id": "pilot-001", "lang": "zh", "ok": true, "units": 1339, "ratio": 0.7438888888888889, "issues": ["WARN p5auto\\news\\zh\\news-FB101-zh-20260301-0000.md", "WARN broadcast    missing utc marker", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=0 WARN=2"]}
+{"id": "pilot-001", "lang": "ja", "ok": true, "units": 1951, "ratio": 0.8337606837606838, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260301-0000.md", "WARN broadcast    missing utc marker", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=0 WARN=2"]}
+{"id": "pilot-001", "lang": "ru", "ok": true, "units": 898, "ratio": 0.5, "issues": ["WARN p5auto\\news\\ru\\news-FB101-ru-20260301-0000.md", "WARN broadcast    missing utc marker", "WARN broadcast    missing qsl marker", "files=1 P0=0 P1=0 WARN=2"]}
+{"id": "pilot-001", "lang": "en", "attempt": 0, "ok": true, "units": 1016, "ratio": 0.5644444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "pilot-001", "lang": "zh", "ok": true, "units": 1427, "ratio": 0.7927777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "pilot-001", "lang": "ja", "ok": true, "units": 2048, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "pilot-001", "lang": "ru", "ok": true, "units": 943, "ratio": 0.5238888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-001", "lang": "en", "attempt": 0, "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-002", "lang": "en", "attempt": 0, "ok": false, "units": 718, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260301-0300.md", "P1   words        unit count 718, expected ~900 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-002", "lang": "en", "attempt": 1, "ok": false, "units": 676, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260301-0300.md", "P1   words        unit count 676, expected ~900 (err 25%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-003", "lang": "en", "attempt": 0, "ok": true, "units": 995, "ratio": 0.5527777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-004", "lang": "en", "attempt": 0, "ok": false, "units": 972, "ratio": 0.54, "issues": ["P0   banned       banned term: Red Cross", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-004", "lang": "en", "attempt": 1, "ok": true, "units": 946, "ratio": 0.5255555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-005", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-006", "lang": "en", "attempt": 0, "ok": true, "units": 962, "ratio": 0.5344444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-007", "lang": "en", "attempt": 0, "ok": true, "units": 1002, "ratio": 0.5566666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-008", "lang": "en", "attempt": 0, "ok": false, "units": 780, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260301-2100.md", "P1   words        unit count 780, expected ~900 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-008", "lang": "en", "attempt": 1, "ok": true, "units": 816, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-009", "lang": "en", "attempt": 0, "ok": true, "units": 1009, "ratio": 0.5605555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-010", "lang": "en", "attempt": 0, "ok": true, "units": 911, "ratio": 0.5061111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-011", "lang": "en", "attempt": 0, "ok": true, "units": 922, "ratio": 0.5122222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-012", "lang": "en", "attempt": 0, "ok": true, "units": 1016, "ratio": 0.5644444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-013", "lang": "en", "attempt": 0, "ok": true, "units": 972, "ratio": 0.54, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-014", "lang": "en", "attempt": 0, "ok": true, "units": 932, "ratio": 0.5177777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-015", "lang": "en", "attempt": 0, "ok": true, "units": 947, "ratio": 0.5261111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-016", "lang": "en", "attempt": 0, "ok": true, "units": 1030, "ratio": 0.5722222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-017", "lang": "en", "attempt": 0, "ok": true, "units": 955, "ratio": 0.5305555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-018", "lang": "en", "attempt": 0, "ok": true, "units": 984, "ratio": 0.5466666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-019", "lang": "en", "attempt": 0, "ok": true, "units": 1003, "ratio": 0.5572222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-020", "lang": "en", "attempt": 0, "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-021", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-022", "lang": "en", "attempt": 0, "ok": true, "units": 972, "ratio": 0.54, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-023", "lang": "en", "attempt": 0, "ok": true, "units": 984, "ratio": 0.5466666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-024", "lang": "en", "attempt": 0, "ok": true, "units": 953, "ratio": 0.5294444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-025", "lang": "en", "attempt": 0, "ok": true, "units": 998, "ratio": 0.5544444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-026", "lang": "en", "attempt": 0, "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-027", "lang": "en", "attempt": 0, "ok": true, "units": 933, "ratio": 0.5183333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-028", "lang": "en", "attempt": 0, "ok": true, "units": 956, "ratio": 0.5311111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-029", "lang": "en", "attempt": 0, "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-030", "lang": "en", "attempt": 0, "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-031", "lang": "en", "attempt": 0, "ok": true, "units": 1024, "ratio": 0.5688888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-032", "lang": "en", "attempt": 0, "ok": true, "units": 1058, "ratio": 0.5877777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-033", "lang": "en", "attempt": 0, "ok": true, "units": 941, "ratio": 0.5227777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-034", "lang": "en", "attempt": 0, "ok": true, "units": 1002, "ratio": 0.5566666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-035", "lang": "en", "attempt": 0, "ok": true, "units": 912, "ratio": 0.5066666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-036", "lang": "en", "attempt": 0, "ok": true, "units": 998, "ratio": 0.5544444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-037", "lang": "en", "attempt": 0, "ok": true, "units": 919, "ratio": 0.5105555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-038", "lang": "en", "attempt": 0, "ok": true, "units": 992, "ratio": 0.5511111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-039", "lang": "en", "attempt": 0, "ok": false, "units": 537, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB401-en-20260305-1800.md", "P1   words        unit count 537, expected ~900 (err 40%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-039", "lang": "en", "attempt": 1, "ok": true, "units": 919, "ratio": 0.5105555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-040", "lang": "en", "attempt": 0, "ok": true, "units": 915, "ratio": 0.5083333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-041", "lang": "en", "attempt": 0, "ok": true, "units": 982, "ratio": 0.5455555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-042", "lang": "en", "attempt": 0, "ok": true, "units": 895, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-043", "lang": "en", "attempt": 0, "ok": true, "units": 1014, "ratio": 0.5633333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-044", "lang": "en", "attempt": 0, "ok": true, "units": 915, "ratio": 0.5083333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-045", "lang": "en", "attempt": 0, "ok": true, "units": 1020, "ratio": 0.5666666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-046", "lang": "en", "attempt": 0, "ok": true, "units": 968, "ratio": 0.5377777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-047", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-048", "lang": "en", "attempt": 0, "ok": true, "units": 868, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-049", "lang": "en", "attempt": 0, "ok": true, "units": 994, "ratio": 0.5522222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-050", "lang": "en", "attempt": 0, "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-051", "lang": "en", "attempt": 0, "ok": true, "units": 1011, "ratio": 0.5616666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-052", "lang": "en", "attempt": 0, "ok": false, "units": 654, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260307-0900.md", "P1   words        unit count 654, expected ~900 (err 27%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-052", "lang": "en", "attempt": 1, "ok": true, "units": 952, "ratio": 0.5288888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-053", "lang": "en", "attempt": 0, "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-054", "lang": "en", "attempt": 0, "ok": true, "units": 964, "ratio": 0.5355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-055", "lang": "en", "attempt": 0, "ok": true, "units": 1035, "ratio": 0.575, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-056", "lang": "en", "attempt": 0, "ok": true, "units": 983, "ratio": 0.5461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-057", "lang": "en", "attempt": 0, "ok": true, "units": 1003, "ratio": 0.5572222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-058", "lang": "en", "attempt": 0, "ok": true, "units": 993, "ratio": 0.5516666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-059", "lang": "en", "attempt": 0, "ok": true, "units": 980, "ratio": 0.5444444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-060", "lang": "en", "attempt": 0, "ok": true, "units": 931, "ratio": 0.5172222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-061", "lang": "en", "attempt": 0, "ok": true, "units": 847, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-062", "lang": "en", "attempt": 0, "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-063", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-064", "lang": "en", "attempt": 0, "ok": false, "units": 738, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260308-2100.md", "P1   words        unit count 738, expected ~900 (err 18%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-064", "lang": "en", "attempt": 1, "ok": false, "units": 675, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260308-2100.md", "P1   words        unit count 675, expected ~900 (err 25%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-065", "lang": "en", "attempt": 0, "ok": true, "units": 944, "ratio": 0.5244444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-066", "lang": "en", "attempt": 0, "ok": false, "units": 720, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260309-0300.md", "P1   words        unit count 720, expected ~900 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-066", "lang": "en", "attempt": 1, "ok": false, "units": 721, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260309-0300.md", "P1   words        unit count 721, expected ~900 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-067", "lang": "en", "attempt": 0, "ok": true, "units": 992, "ratio": 0.5511111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-068", "lang": "en", "attempt": 0, "ok": true, "units": 980, "ratio": 0.5444444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-069", "lang": "en", "attempt": 0, "ok": true, "units": 863, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-070", "lang": "en", "attempt": 0, "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-071", "lang": "en", "attempt": 0, "ok": true, "units": 914, "ratio": 0.5077777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-072", "lang": "en", "attempt": 0, "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-073", "lang": "en", "attempt": 0, "ok": true, "units": 959, "ratio": 0.5327777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-074", "lang": "en", "attempt": 0, "ok": true, "units": 985, "ratio": 0.5472222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-075", "lang": "en", "attempt": 0, "ok": true, "units": 945, "ratio": 0.525, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-076", "lang": "en", "attempt": 0, "ok": false, "units": 678, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260310-0900.md", "P1   words        unit count 678, expected ~900 (err 25%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-076", "lang": "en", "attempt": 1, "ok": false, "units": 780, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260310-0900.md", "P1   words        unit count 780, expected ~900 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-077", "lang": "en", "attempt": 0, "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-078", "lang": "en", "attempt": 0, "ok": true, "units": 996, "ratio": 0.5533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-079", "lang": "en", "attempt": 0, "ok": true, "units": 960, "ratio": 0.5333333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-080", "lang": "en", "attempt": 0, "ok": true, "units": 934, "ratio": 0.5188888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-081", "lang": "en", "attempt": 0, "ok": true, "units": 1003, "ratio": 0.5572222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-082", "lang": "en", "attempt": 0, "ok": true, "units": 1007, "ratio": 0.5594444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-083", "lang": "en", "attempt": 0, "ok": true, "units": 949, "ratio": 0.5272222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-084", "lang": "en", "attempt": 0, "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-085", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-086", "lang": "en", "attempt": 0, "ok": true, "units": 829, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-087", "lang": "en", "attempt": 0, "ok": true, "units": 902, "ratio": 0.5011111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-088", "lang": "en", "attempt": 0, "ok": true, "units": 927, "ratio": 0.515, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-089", "lang": "en", "attempt": 0, "ok": true, "units": 928, "ratio": 0.5155555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-090", "lang": "en", "attempt": 0, "ok": true, "units": 969, "ratio": 0.5383333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-091", "lang": "en", "attempt": 0, "ok": true, "units": 994, "ratio": 0.5522222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-092", "lang": "en", "attempt": 0, "ok": true, "units": 984, "ratio": 0.5466666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-093", "lang": "en", "attempt": 0, "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-094", "lang": "en", "attempt": 0, "ok": true, "units": 998, "ratio": 0.5544444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-095", "lang": "en", "attempt": 0, "ok": true, "units": 963, "ratio": 0.535, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-096", "lang": "en", "attempt": 0, "ok": true, "units": 816, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-097", "lang": "en", "attempt": 0, "ok": true, "units": 1005, "ratio": 0.5583333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-098", "lang": "en", "attempt": 0, "ok": false, "units": 714, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260313-0300.md", "P1   words        unit count 714, expected ~900 (err 21%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-098", "lang": "en", "attempt": 1, "ok": true, "units": 944, "ratio": 0.5244444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-099", "lang": "en", "attempt": 0, "ok": true, "units": 1020, "ratio": 0.5666666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-100", "lang": "en", "attempt": 0, "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-101", "lang": "en", "attempt": 0, "ok": false, "units": 706, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB101-en-20260313-1200.md", "P1   words        unit count 706, expected ~900 (err 22%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-101", "lang": "en", "attempt": 1, "ok": true, "units": 996, "ratio": 0.5533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-102", "lang": "en", "attempt": 0, "ok": false, "units": 721, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260313-1500.md", "P1   words        unit count 721, expected ~900 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-102", "lang": "en", "attempt": 1, "ok": false, "units": 247, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260313-1500.md", "P1   words        unit count 247, expected ~900 (err 73%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-103", "lang": "en", "attempt": 0, "ok": true, "units": 987, "ratio": 0.5483333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-104", "lang": "en", "attempt": 0, "ok": true, "units": 866, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-105", "lang": "en", "attempt": 0, "ok": true, "units": 1034, "ratio": 0.5744444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-106", "lang": "en", "attempt": 0, "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-107", "lang": "en", "attempt": 0, "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "en", "attempt": 0, "ok": false, "units": 806, "ratio": 0.5, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "en", "attempt": 1, "ok": false, "units": 704, "ratio": 0.5, "issues": ["P1   words        unit count 704, expected ~900 (err 22%)", "P0   banned       banned term: ����", "files=1 P0=1 P1=1 WARN=0"]}
+{"id": "news01-109", "lang": "en", "attempt": 0, "ok": true, "units": 962, "ratio": 0.5344444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-110", "lang": "en", "attempt": 0, "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-111", "lang": "en", "attempt": 0, "ok": true, "units": 987, "ratio": 0.5483333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-112", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-113", "lang": "en", "attempt": 0, "ok": true, "units": 934, "ratio": 0.5188888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-114", "lang": "en", "attempt": 0, "ok": false, "units": 804, "ratio": 0.5, "issues": ["P0   banned       banned term: mosque", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-114", "lang": "en", "attempt": 1, "ok": false, "units": 723, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260315-0300.md", "P1   words        unit count 723, expected ~900 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-115", "lang": "en", "attempt": 0, "ok": true, "units": 932, "ratio": 0.5177777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-116", "lang": "en", "attempt": 0, "ok": true, "units": 959, "ratio": 0.5327777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-117", "lang": "en", "attempt": 0, "ok": true, "units": 907, "ratio": 0.5038888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-118", "lang": "en", "attempt": 0, "ok": true, "units": 1007, "ratio": 0.5594444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-119", "lang": "en", "attempt": 0, "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-120", "lang": "en", "attempt": 0, "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-121", "lang": "en", "attempt": 0, "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-122", "lang": "en", "attempt": 0, "ok": true, "units": 999, "ratio": 0.555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-123", "lang": "en", "attempt": 0, "ok": true, "units": 914, "ratio": 0.5077777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-124", "lang": "en", "attempt": 0, "ok": true, "units": 972, "ratio": 0.54, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-125", "lang": "en", "attempt": 0, "ok": true, "units": 957, "ratio": 0.5316666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-126", "lang": "en", "attempt": 0, "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-127", "lang": "en", "attempt": 0, "ok": false, "units": 1011, "ratio": 0.5616666666666666, "issues": ["P0   banned       banned term: dollar", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-127", "lang": "en", "attempt": 1, "ok": true, "units": 1004, "ratio": 0.5577777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-128", "lang": "en", "attempt": 0, "ok": true, "units": 1002, "ratio": 0.5566666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-129", "lang": "en", "attempt": 0, "ok": true, "units": 936, "ratio": 0.52, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-130", "lang": "en", "attempt": 0, "ok": true, "units": 948, "ratio": 0.5266666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-131", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-132", "lang": "en", "attempt": 0, "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-133", "lang": "en", "attempt": 0, "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-134", "lang": "en", "attempt": 0, "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-135", "lang": "en", "attempt": 0, "ok": true, "units": 1009, "ratio": 0.5605555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-136", "lang": "en", "attempt": 0, "ok": true, "units": 943, "ratio": 0.5238888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-137", "lang": "en", "attempt": 0, "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-138", "lang": "en", "attempt": 0, "ok": true, "units": 950, "ratio": 0.5277777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-139", "lang": "en", "attempt": 0, "ok": true, "units": 925, "ratio": 0.5138888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-140", "lang": "en", "attempt": 0, "ok": true, "units": 960, "ratio": 0.5333333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-141", "lang": "en", "attempt": 0, "ok": true, "units": 943, "ratio": 0.5238888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-142", "lang": "en", "attempt": 0, "ok": true, "units": 936, "ratio": 0.52, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-143", "lang": "en", "attempt": 0, "ok": true, "units": 1029, "ratio": 0.5716666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-144", "lang": "en", "attempt": 0, "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-145", "lang": "en", "attempt": 0, "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-146", "lang": "en", "attempt": 0, "ok": true, "units": 935, "ratio": 0.5194444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-147", "lang": "en", "attempt": 0, "ok": true, "units": 992, "ratio": 0.5511111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-148", "lang": "en", "attempt": 0, "ok": true, "units": 937, "ratio": 0.5205555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-149", "lang": "en", "attempt": 0, "ok": true, "units": 1015, "ratio": 0.5638888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-150", "lang": "en", "attempt": 0, "ok": true, "units": 928, "ratio": 0.5155555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-151", "lang": "en", "attempt": 0, "ok": true, "units": 1003, "ratio": 0.5572222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-152", "lang": "en", "attempt": 0, "ok": true, "units": 850, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-153", "lang": "en", "attempt": 0, "ok": true, "units": 1019, "ratio": 0.5661111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-154", "lang": "en", "attempt": 0, "ok": true, "units": 904, "ratio": 0.5022222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-155", "lang": "en", "attempt": 0, "ok": true, "units": 978, "ratio": 0.5433333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-156", "lang": "en", "attempt": 0, "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-157", "lang": "en", "attempt": 0, "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-158", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-159", "lang": "en", "attempt": 0, "ok": true, "units": 985, "ratio": 0.5472222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-160", "lang": "en", "attempt": 0, "ok": true, "units": 982, "ratio": 0.5455555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-161", "lang": "en", "attempt": 0, "ok": true, "units": 1019, "ratio": 0.5661111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-162", "lang": "en", "attempt": 0, "ok": true, "units": 910, "ratio": 0.5055555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-163", "lang": "en", "attempt": 0, "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-164", "lang": "en", "attempt": 0, "ok": true, "units": 837, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-165", "lang": "en", "attempt": 0, "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-166", "lang": "en", "attempt": 0, "ok": true, "units": 1000, "ratio": 0.5555555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-167", "lang": "en", "attempt": 0, "ok": true, "units": 958, "ratio": 0.5322222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-168", "lang": "en", "attempt": 0, "ok": true, "units": 973, "ratio": 0.5405555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-169", "lang": "en", "attempt": 0, "ok": true, "units": 978, "ratio": 0.5433333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-170", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-171", "lang": "en", "attempt": 0, "ok": false, "units": 745, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB401-en-20260322-0600.md", "P1   words        unit count 745, expected ~900 (err 17%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-171", "lang": "en", "attempt": 1, "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-172", "lang": "en", "attempt": 0, "ok": true, "units": 995, "ratio": 0.5527777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-173", "lang": "en", "attempt": 0, "ok": true, "units": 958, "ratio": 0.5322222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-174", "lang": "en", "attempt": 0, "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-175", "lang": "en", "attempt": 0, "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-176", "lang": "en", "attempt": 0, "ok": false, "units": 695, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260322-2100.md", "P1   words        unit count 695, expected ~900 (err 23%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-176", "lang": "en", "attempt": 1, "ok": true, "units": 856, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-177", "lang": "en", "attempt": 0, "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-178", "lang": "en", "attempt": 0, "ok": true, "units": 1039, "ratio": 0.5772222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-179", "lang": "en", "attempt": 0, "ok": true, "units": 992, "ratio": 0.5511111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-180", "lang": "en", "attempt": 0, "ok": true, "units": 879, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-181", "lang": "en", "attempt": 0, "ok": true, "units": 996, "ratio": 0.5533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-182", "lang": "en", "attempt": 0, "ok": true, "units": 1007, "ratio": 0.5594444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-183", "lang": "en", "attempt": 0, "ok": true, "units": 978, "ratio": 0.5433333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-184", "lang": "en", "attempt": 0, "ok": true, "units": 1013, "ratio": 0.5627777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-185", "lang": "en", "attempt": 0, "ok": true, "units": 955, "ratio": 0.5305555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-186", "lang": "en", "attempt": 0, "ok": true, "units": 914, "ratio": 0.5077777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-187", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-188", "lang": "en", "attempt": 0, "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-189", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-190", "lang": "en", "attempt": 0, "ok": true, "units": 891, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-191", "lang": "en", "attempt": 0, "ok": true, "units": 1002, "ratio": 0.5566666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-192", "lang": "en", "attempt": 0, "ok": true, "units": 932, "ratio": 0.5177777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-193", "lang": "en", "attempt": 0, "ok": true, "units": 985, "ratio": 0.5472222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-194", "lang": "en", "attempt": 0, "ok": true, "units": 1021, "ratio": 0.5672222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-195", "lang": "en", "attempt": 0, "ok": true, "units": 983, "ratio": 0.5461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-196", "lang": "en", "attempt": 0, "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-197", "lang": "en", "attempt": 0, "ok": true, "units": 972, "ratio": 0.54, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-198", "lang": "en", "attempt": 0, "ok": true, "units": 937, "ratio": 0.5205555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-199", "lang": "en", "attempt": 0, "ok": true, "units": 1022, "ratio": 0.5677777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-200", "lang": "en", "attempt": 0, "ok": true, "units": 946, "ratio": 0.5255555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-201", "lang": "en", "attempt": 0, "ok": true, "units": 945, "ratio": 0.525, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-202", "lang": "en", "attempt": 0, "ok": false, "units": 413, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260326-0300.md", "P1   words        unit count 413, expected ~900 (err 54%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-202", "lang": "en", "attempt": 1, "ok": false, "units": 432, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260326-0300.md", "P1   words        unit count 432, expected ~900 (err 52%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-203", "lang": "en", "attempt": 0, "ok": true, "units": 1023, "ratio": 0.5683333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-204", "lang": "en", "attempt": 0, "ok": true, "units": 983, "ratio": 0.5461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-205", "lang": "en", "attempt": 0, "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-206", "lang": "en", "attempt": 0, "ok": true, "units": 1005, "ratio": 0.5583333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-207", "lang": "en", "attempt": 0, "ok": true, "units": 1022, "ratio": 0.5677777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-208", "lang": "en", "attempt": 0, "ok": true, "units": 820, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-209", "lang": "en", "attempt": 0, "ok": true, "units": 1006, "ratio": 0.5588888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-210", "lang": "en", "attempt": 0, "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-211", "lang": "en", "attempt": 0, "ok": true, "units": 1011, "ratio": 0.5616666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-212", "lang": "en", "attempt": 0, "ok": true, "units": 973, "ratio": 0.5405555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-213", "lang": "en", "attempt": 0, "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-214", "lang": "en", "attempt": 0, "ok": true, "units": 913, "ratio": 0.5072222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-215", "lang": "en", "attempt": 0, "ok": true, "units": 964, "ratio": 0.5355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-216", "lang": "en", "attempt": 0, "ok": true, "units": 985, "ratio": 0.5472222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-217", "lang": "en", "attempt": 0, "ok": true, "units": 938, "ratio": 0.5211111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-218", "lang": "en", "attempt": 0, "ok": true, "units": 936, "ratio": 0.52, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-219", "lang": "en", "attempt": 0, "ok": true, "units": 949, "ratio": 0.5272222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-220", "lang": "en", "attempt": 0, "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-221", "lang": "en", "attempt": 0, "ok": false, "units": 735, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB101-en-20260328-1200.md", "P1   words        unit count 735, expected ~900 (err 18%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-221", "lang": "en", "attempt": 1, "ok": true, "units": 983, "ratio": 0.5461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-222", "lang": "en", "attempt": 0, "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-223", "lang": "en", "attempt": 0, "ok": true, "units": 1010, "ratio": 0.5611111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-224", "lang": "en", "attempt": 0, "ok": true, "units": 960, "ratio": 0.5333333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-225", "lang": "en", "attempt": 0, "ok": true, "units": 1004, "ratio": 0.5577777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-226", "lang": "en", "attempt": 0, "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-227", "lang": "en", "attempt": 0, "ok": true, "units": 993, "ratio": 0.5516666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-228", "lang": "en", "attempt": 0, "ok": true, "units": 1019, "ratio": 0.5661111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-229", "lang": "en", "attempt": 0, "ok": true, "units": 967, "ratio": 0.5372222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-230", "lang": "en", "attempt": 0, "ok": true, "units": 1028, "ratio": 0.5711111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-231", "lang": "en", "attempt": 0, "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-232", "lang": "en", "attempt": 0, "ok": true, "units": 998, "ratio": 0.5544444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-233", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-234", "lang": "en", "attempt": 0, "ok": true, "units": 1023, "ratio": 0.5683333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-235", "lang": "en", "attempt": 0, "ok": true, "units": 972, "ratio": 0.54, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-236", "lang": "en", "attempt": 0, "ok": true, "units": 901, "ratio": 0.5005555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-237", "lang": "en", "attempt": 0, "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-238", "lang": "en", "attempt": 0, "ok": true, "units": 1015, "ratio": 0.5638888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-239", "lang": "en", "attempt": 0, "ok": true, "units": 917, "ratio": 0.5094444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-240", "lang": "en", "attempt": 0, "ok": true, "units": 800, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-241", "lang": "en", "attempt": 0, "ok": true, "units": 984, "ratio": 0.5466666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-242", "lang": "en", "attempt": 0, "ok": true, "units": 913, "ratio": 0.5072222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-243", "lang": "en", "attempt": 0, "ok": true, "units": 986, "ratio": 0.5477777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-244", "lang": "en", "attempt": 0, "ok": true, "units": 948, "ratio": 0.5266666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-245", "lang": "en", "attempt": 0, "ok": true, "units": 1135, "ratio": 0.6305555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-246", "lang": "en", "attempt": 0, "ok": true, "units": 991, "ratio": 0.5505555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-247", "lang": "en", "attempt": 0, "ok": true, "units": 1001, "ratio": 0.5561111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-248", "lang": "en", "attempt": 0, "ok": true, "units": 975, "ratio": 0.5416666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-249", "lang": "en", "attempt": 0, "ok": true, "units": 967, "ratio": 0.5372222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-250", "lang": "en", "attempt": 0, "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-001", "lang": "zh", "ok": true, "units": 1361, "ratio": 0.7561111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-001", "lang": "ja", "ok": true, "units": 2111, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-001", "lang": "ru", "ok": true, "units": 987, "ratio": 0.5483333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-002", "lang": "zh", "ok": true, "units": 1532, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-002", "lang": "ja", "ok": false, "units": 2410, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260301-0300.md", "P1   words        unit count 2410, expected ~1989 (err 21%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-002", "lang": "ru", "ok": true, "units": 1090, "ratio": 0.6055555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-003", "lang": "zh", "ok": true, "units": 1572, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-003", "lang": "ja", "ok": true, "units": 2107, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-003", "lang": "ru", "ok": true, "units": 1039, "ratio": 0.5772222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-004", "lang": "zh", "ok": true, "units": 1393, "ratio": 0.7738888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-004", "lang": "ja", "ok": true, "units": 2130, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-004", "lang": "ru", "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-005", "lang": "zh", "ok": true, "units": 1478, "ratio": 0.8211111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-005", "lang": "ja", "ok": true, "units": 2198, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-005", "lang": "ru", "ok": true, "units": 999, "ratio": 0.555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-006", "lang": "zh", "ok": false, "units": 1472, "ratio": 0.8177777777777778, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-006", "lang": "ja", "ok": false, "units": 2281, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260301-1500.md", "P1   words        unit count 2281, expected ~1989 (err 15%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-006", "lang": "ru", "ok": true, "units": 1048, "ratio": 0.5822222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-007", "lang": "zh", "ok": false, "units": 1433, "ratio": 0.7961111111111111, "issues": ["P0   banned       banned term: ������", "P0   banned       banned term: �Ϻ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-007", "lang": "ja", "ok": false, "units": 2078, "ratio": 0.85, "issues": ["P0   banned       banned term: ������", "P0   banned       banned term: �Ϻ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-007", "lang": "ru", "ok": true, "units": 1001, "ratio": 0.5561111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-008", "lang": "zh", "ok": false, "units": 1422, "ratio": 0.79, "issues": ["P0   banned       banned term: Ӣ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-008", "lang": "ja", "ok": true, "units": 2193, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-008", "lang": "ru", "ok": true, "units": 967, "ratio": 0.5372222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-009", "lang": "zh", "ok": false, "units": 1465, "ratio": 0.8138888888888889, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-009", "lang": "ja", "ok": false, "units": 2310, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260302-0000.md", "P1   words        unit count 2310, expected ~1989 (err 16%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-009", "lang": "ru", "ok": true, "units": 1025, "ratio": 0.5694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-010", "lang": "zh", "ok": false, "units": 1397, "ratio": 0.7761111111111111, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-010", "lang": "ja", "ok": true, "units": 2083, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-010", "lang": "ru", "ok": true, "units": 992, "ratio": 0.5511111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-011", "lang": "zh", "ok": false, "units": 1449, "ratio": 0.805, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-011", "lang": "ja", "ok": false, "units": 2317, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260302-0600.md", "P1   words        unit count 2317, expected ~1989 (err 16%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-011", "lang": "ru", "ok": true, "units": 1020, "ratio": 0.5666666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-012", "lang": "zh", "ok": true, "units": 1438, "ratio": 0.7988888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-012", "lang": "ja", "ok": true, "units": 2024, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-012", "lang": "ru", "ok": true, "units": 1034, "ratio": 0.5744444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-013", "lang": "zh", "ok": false, "units": 1502, "ratio": 0.8344444444444444, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-013", "lang": "ja", "ok": false, "units": 2307, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260302-1200.md", "P1   words        unit count 2307, expected ~1989 (err 16%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-013", "lang": "ru", "ok": true, "units": 996, "ratio": 0.5533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-014", "lang": "zh", "ok": true, "units": 1562, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-014", "lang": "ja", "ok": true, "units": 2221, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-014", "lang": "ru", "ok": true, "units": 1068, "ratio": 0.5933333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-015", "lang": "zh", "ok": true, "units": 1361, "ratio": 0.7561111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-015", "lang": "ja", "ok": true, "units": 1940, "ratio": 0.8290598290598291, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-015", "lang": "ru", "ok": true, "units": 952, "ratio": 0.5288888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-016", "lang": "zh", "ok": true, "units": 1545, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-016", "lang": "ja", "ok": false, "units": 2417, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260302-2100.md", "P1   words        unit count 2417, expected ~1989 (err 22%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-016", "lang": "ru", "ok": true, "units": 1011, "ratio": 0.5616666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-017", "lang": "zh", "ok": true, "units": 1459, "ratio": 0.8105555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-017", "lang": "ja", "ok": false, "units": 2283, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260303-0000.md", "P1   words        unit count 2283, expected ~1989 (err 15%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-017", "lang": "ru", "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-018", "lang": "zh", "ok": false, "units": 1534, "ratio": 0.85, "issues": ["P0   banned       banned term: ���Ϲ�", "P0   banned       banned term: ���Ϲ��ܲ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-018", "lang": "ja", "ok": true, "units": 2128, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-018", "lang": "ru", "ok": true, "units": 1002, "ratio": 0.5566666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-019", "lang": "zh", "ok": true, "units": 1427, "ratio": 0.7927777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-019", "lang": "ja", "ok": true, "units": 2057, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-019", "lang": "ru", "ok": true, "units": 1057, "ratio": 0.5872222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-020", "lang": "zh", "ok": true, "units": 1585, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-020", "lang": "ja", "ok": false, "units": 2371, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260303-0900.md", "P1   words        unit count 2371, expected ~1989 (err 19%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-020", "lang": "ru", "ok": true, "units": 1112, "ratio": 0.6177777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-021", "lang": "zh", "ok": true, "units": 1488, "ratio": 0.8266666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-021", "lang": "ja", "ok": false, "units": 2269, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260303-1200.md", "P1   words        unit count 2269, expected ~1989 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-021", "lang": "ru", "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-022", "lang": "zh", "ok": true, "units": 1463, "ratio": 0.8127777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-022", "lang": "ja", "ok": false, "units": 2324, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260303-1500.md", "P1   words        unit count 2324, expected ~1989 (err 17%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-022", "lang": "ru", "ok": true, "units": 973, "ratio": 0.5405555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-023", "lang": "zh", "ok": false, "units": 1380, "ratio": 0.7666666666666667, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-023", "lang": "ja", "ok": false, "units": 2146, "ratio": 0.85, "issues": ["P0   banned       banned term: �й�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-023", "lang": "ru", "ok": true, "units": 950, "ratio": 0.5277777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-024", "lang": "zh", "ok": false, "units": 1350, "ratio": 0.75, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-024", "lang": "ja", "ok": true, "units": 2126, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-024", "lang": "ru", "ok": true, "units": 904, "ratio": 0.5022222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-025", "lang": "zh", "ok": false, "units": 1450, "ratio": 0.8055555555555556, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-025", "lang": "ja", "ok": true, "units": 2079, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-025", "lang": "ru", "ok": true, "units": 998, "ratio": 0.5544444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-026", "lang": "zh", "ok": true, "units": 1367, "ratio": 0.7594444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-026", "lang": "ja", "ok": true, "units": 2024, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-026", "lang": "ru", "ok": true, "units": 975, "ratio": 0.5416666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-027", "lang": "zh", "ok": true, "units": 1465, "ratio": 0.8138888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-027", "lang": "ja", "ok": false, "units": 2244, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260304-0600.md", "P1   words        unit count 2244, expected ~1989 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-027", "lang": "ru", "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-028", "lang": "zh", "ok": false, "units": 1479, "ratio": 0.8216666666666667, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-028", "lang": "ja", "ok": true, "units": 2219, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-028", "lang": "ru", "ok": true, "units": 1012, "ratio": 0.5622222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-029", "lang": "zh", "ok": true, "units": 1341, "ratio": 0.745, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-029", "lang": "ja", "ok": true, "units": 2043, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-029", "lang": "ru", "ok": true, "units": 954, "ratio": 0.53, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-030", "lang": "zh", "ok": true, "units": 1363, "ratio": 0.7572222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-030", "lang": "ja", "ok": true, "units": 2018, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-030", "lang": "ru", "ok": true, "units": 927, "ratio": 0.515, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-031", "lang": "zh", "ok": true, "units": 1573, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-031", "lang": "ja", "ok": false, "units": 2240, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260304-1800.md", "P1   words        unit count 2240, expected ~1989 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-031", "lang": "ru", "ok": true, "units": 1021, "ratio": 0.5672222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-032", "lang": "zh", "ok": false, "units": 1525, "ratio": 0.8472222222222222, "issues": ["P0   banned       banned term: ������", "P0   banned       banned term: �Ϻ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-032", "lang": "ja", "ok": false, "units": 2227, "ratio": 0.85, "issues": ["P0   banned       banned term: �Ϻ�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-032", "lang": "ru", "ok": true, "units": 1045, "ratio": 0.5805555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-033", "lang": "zh", "ok": false, "units": 1461, "ratio": 0.8116666666666666, "issues": ["P0   banned       banned term: ŷ��", "P0   banned       banned term: ����", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-033", "lang": "ja", "ok": false, "units": 2271, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260305-0000.md", "P1   words        unit count 2271, expected ~1989 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-033", "lang": "ru", "ok": true, "units": 975, "ratio": 0.5416666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-034", "lang": "zh", "ok": false, "units": 1443, "ratio": 0.8016666666666666, "issues": ["P0   banned       banned term: Ӣ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-034", "lang": "ja", "ok": true, "units": 2157, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-034", "lang": "ru", "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-035", "lang": "zh", "ok": false, "units": 1417, "ratio": 0.7872222222222223, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-035", "lang": "ja", "ok": true, "units": 2149, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-035", "lang": "ru", "ok": true, "units": 1005, "ratio": 0.5583333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-036", "lang": "zh", "ok": false, "units": 1531, "ratio": 0.85, "issues": ["P0   banned       banned term: Ӣ��", "P0   banned       banned term: ŷ��", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-036", "lang": "ja", "ok": false, "units": 2256, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260305-0900.md", "P1   words        unit count 2256, expected ~1989 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-036", "lang": "ru", "ok": true, "units": 1028, "ratio": 0.5711111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-037", "lang": "zh", "ok": true, "units": 1395, "ratio": 0.775, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-037", "lang": "ja", "ok": true, "units": 2053, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-037", "lang": "ru", "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-038", "lang": "zh", "ok": false, "units": 1472, "ratio": 0.8177777777777778, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-038", "lang": "ja", "ok": false, "units": 2238, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260305-1500.md", "P1   words        unit count 2238, expected ~1989 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-038", "lang": "ru", "ok": true, "units": 969, "ratio": 0.5383333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-039", "lang": "zh", "ok": true, "units": 1475, "ratio": 0.8194444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-039", "lang": "ja", "ok": true, "units": 2066, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-039", "lang": "ru", "ok": true, "units": 1026, "ratio": 0.57, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-040", "lang": "zh", "ok": true, "units": 1375, "ratio": 0.7638888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-040", "lang": "ja", "ok": true, "units": 1976, "ratio": 0.8444444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-040", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-041", "lang": "zh", "ok": true, "units": 1413, "ratio": 0.785, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-041", "lang": "ja", "ok": true, "units": 2084, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-041", "lang": "ru", "ok": true, "units": 944, "ratio": 0.5244444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-042", "lang": "zh", "ok": false, "units": 2160, "ratio": 0.85, "issues": ["P1   words        unit count 2160, expected ~1530 (err 41%)", "P0   banned       banned term: ����˹", "files=1 P0=1 P1=1 WARN=0"]}
+{"id": "news01-042", "lang": "ja", "ok": false, "units": 3256, "ratio": 0.85, "issues": ["P1   words        unit count 3256, expected ~1989 (err 64%)", "P0   banned       banned term: �й�", "files=1 P0=1 P1=1 WARN=0"]}
+{"id": "news01-042", "lang": "ru", "ok": true, "units": 1368, "ratio": 0.76, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-043", "lang": "zh", "ok": false, "units": 1558, "ratio": 0.85, "issues": ["P0   banned       banned term: Ӣ��", "P0   banned       banned term: ���Ϲ�", "P0   banned       banned term: ŷ��", "files=1 P0=3 P1=0 WARN=0"]}
+{"id": "news01-043", "lang": "ja", "ok": false, "units": 2305, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260306-0600.md", "P1   words        unit count 2305, expected ~1989 (err 16%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-043", "lang": "ru", "ok": true, "units": 1010, "ratio": 0.5611111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-044", "lang": "zh", "ok": true, "units": 1264, "ratio": 0.7022222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-044", "lang": "ja", "ok": true, "units": 1894, "ratio": 0.8094017094017094, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-044", "lang": "ru", "ok": true, "units": 948, "ratio": 0.5266666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-045", "lang": "zh", "ok": true, "units": 1533, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-045", "lang": "ja", "ok": false, "units": 2325, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260306-1200.md", "P1   words        unit count 2325, expected ~1989 (err 17%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-045", "lang": "ru", "ok": true, "units": 1063, "ratio": 0.5905555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-046", "lang": "zh", "ok": true, "units": 1533, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-046", "lang": "ja", "ok": true, "units": 2175, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-046", "lang": "ru", "ok": true, "units": 994, "ratio": 0.5522222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-047", "lang": "zh", "ok": true, "units": 1428, "ratio": 0.7933333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-047", "lang": "ja", "ok": true, "units": 2077, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-047", "lang": "ru", "ok": true, "units": 935, "ratio": 0.5194444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-048", "lang": "zh", "ok": true, "units": 1552, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-048", "lang": "ja", "ok": false, "units": 2386, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260306-2100.md", "P1   words        unit count 2386, expected ~1989 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-048", "lang": "ru", "ok": true, "units": 1030, "ratio": 0.5722222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-049", "lang": "zh", "ok": true, "units": 1429, "ratio": 0.7938888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-049", "lang": "ja", "ok": true, "units": 2216, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-049", "lang": "ru", "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-050", "lang": "zh", "ok": true, "units": 1432, "ratio": 0.7955555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-050", "lang": "ja", "ok": true, "units": 2032, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-050", "lang": "ru", "ok": true, "units": 978, "ratio": 0.5433333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-051", "lang": "zh", "ok": true, "units": 1445, "ratio": 0.8027777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-051", "lang": "ja", "ok": true, "units": 2129, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-051", "lang": "ru", "ok": true, "units": 1015, "ratio": 0.5638888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-052", "lang": "zh", "ok": true, "units": 1397, "ratio": 0.7761111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-052", "lang": "ja", "ok": true, "units": 2132, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-052", "lang": "ru", "ok": true, "units": 1027, "ratio": 0.5705555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-053", "lang": "zh", "ok": true, "units": 1491, "ratio": 0.8283333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-053", "lang": "ja", "ok": true, "units": 2163, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-053", "lang": "ru", "ok": true, "units": 953, "ratio": 0.5294444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-054", "lang": "zh", "ok": true, "units": 1432, "ratio": 0.7955555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-054", "lang": "ja", "ok": true, "units": 1980, "ratio": 0.8461538461538461, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-054", "lang": "ru", "ok": true, "units": 1010, "ratio": 0.5611111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-055", "lang": "zh", "ok": true, "units": 1487, "ratio": 0.8261111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-055", "lang": "ja", "ok": false, "units": 2244, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260307-1800.md", "P1   words        unit count 2244, expected ~1989 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-055", "lang": "ru", "ok": true, "units": 1030, "ratio": 0.5722222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-056", "lang": "zh", "ok": true, "units": 1409, "ratio": 0.7827777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-056", "lang": "ja", "ok": true, "units": 2114, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-056", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-057", "lang": "zh", "ok": false, "units": 1442, "ratio": 0.8011111111111111, "issues": ["P0   banned       banned term: ŷ��", "P0   banned       banned term: ������", "P0   banned       banned term: �Ϻ�", "files=1 P0=3 P1=0 WARN=0"]}
+{"id": "news01-057", "lang": "ja", "ok": false, "units": 2073, "ratio": 0.85, "issues": ["P0   banned       banned term: �Ϻ�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-057", "lang": "ru", "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-058", "lang": "zh", "ok": false, "units": 1520, "ratio": 0.8444444444444444, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-058", "lang": "ja", "ok": false, "units": 2346, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260308-0300.md", "P1   words        unit count 2346, expected ~1989 (err 18%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-058", "lang": "ru", "ok": true, "units": 1025, "ratio": 0.5694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-059", "lang": "zh", "ok": true, "units": 1465, "ratio": 0.8138888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-059", "lang": "ja", "ok": true, "units": 2174, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-059", "lang": "ru", "ok": true, "units": 1014, "ratio": 0.5633333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-060", "lang": "zh", "ok": false, "units": 1399, "ratio": 0.7772222222222223, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-060", "lang": "ja", "ok": true, "units": 2087, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-060", "lang": "ru", "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-061", "lang": "zh", "ok": true, "units": 1420, "ratio": 0.7888888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-061", "lang": "ja", "ok": false, "units": 2231, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260308-1200.md", "P1   words        unit count 2231, expected ~1989 (err 12%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-061", "lang": "ru", "ok": true, "units": 1052, "ratio": 0.5844444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-062", "lang": "zh", "ok": false, "units": 1444, "ratio": 0.8022222222222222, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-062", "lang": "ja", "ok": true, "units": 2067, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-062", "lang": "ru", "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-063", "lang": "zh", "ok": false, "units": 1428, "ratio": 0.7933333333333333, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-063", "lang": "ja", "ok": true, "units": 2142, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-063", "lang": "ru", "ok": true, "units": 962, "ratio": 0.5344444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-064", "lang": "zh", "ok": true, "units": 1333, "ratio": 0.7405555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-064", "lang": "ja", "ok": true, "units": 2112, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-064", "lang": "ru", "ok": true, "units": 951, "ratio": 0.5283333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-065", "lang": "zh", "ok": true, "units": 1308, "ratio": 0.7266666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-065", "lang": "ja", "ok": true, "units": 1990, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-065", "lang": "ru", "ok": true, "units": 955, "ratio": 0.5305555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-066", "lang": "zh", "ok": true, "units": 1463, "ratio": 0.8127777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-066", "lang": "ja", "ok": true, "units": 2201, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-066", "lang": "ru", "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-067", "lang": "zh", "ok": true, "units": 1580, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-067", "lang": "ja", "ok": false, "units": 2361, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260309-0600.md", "P1   words        unit count 2361, expected ~1989 (err 19%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-067", "lang": "ru", "ok": true, "units": 1023, "ratio": 0.5683333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-068", "lang": "zh", "ok": false, "units": 1371, "ratio": 0.7616666666666667, "issues": ["P0   banned       banned term: Ӣ��", "P0   banned       banned term: ���Ϲ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-068", "lang": "ja", "ok": true, "units": 2055, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-068", "lang": "ru", "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-069", "lang": "zh", "ok": true, "units": 1270, "ratio": 0.7055555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-069", "lang": "ja", "ok": true, "units": 1932, "ratio": 0.8256410256410256, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-069", "lang": "ru", "ok": true, "units": 959, "ratio": 0.5327777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-070", "lang": "zh", "ok": true, "units": 1445, "ratio": 0.8027777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-070", "lang": "ja", "ok": true, "units": 2101, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-070", "lang": "ru", "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-071", "lang": "zh", "ok": false, "units": 1402, "ratio": 0.7788888888888889, "issues": ["P0   banned       banned term: Ӣ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-071", "lang": "ja", "ok": true, "units": 2076, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-071", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-072", "lang": "zh", "ok": true, "units": 1464, "ratio": 0.8133333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-072", "lang": "ja", "ok": true, "units": 2170, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-072", "lang": "ru", "ok": true, "units": 984, "ratio": 0.5466666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-073", "lang": "zh", "ok": true, "units": 1476, "ratio": 0.82, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-073", "lang": "ja", "ok": false, "units": 2328, "ratio": 0.85, "issues": ["P1   words        unit count 2328, expected ~1989 (err 17%)", "P0   banned       banned term: �й�", "files=1 P0=1 P1=1 WARN=0"]}
+{"id": "news01-073", "lang": "ru", "ok": true, "units": 995, "ratio": 0.5527777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-074", "lang": "zh", "ok": false, "units": 1386, "ratio": 0.77, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-074", "lang": "ja", "ok": true, "units": 2095, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-074", "lang": "ru", "ok": true, "units": 964, "ratio": 0.5355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-075", "lang": "zh", "ok": true, "units": 1353, "ratio": 0.7516666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-075", "lang": "ja", "ok": true, "units": 1973, "ratio": 0.8431623931623932, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-075", "lang": "ru", "ok": true, "units": 965, "ratio": 0.5361111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-076", "lang": "zh", "ok": true, "units": 1462, "ratio": 0.8122222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-076", "lang": "ja", "ok": true, "units": 2199, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-076", "lang": "ru", "ok": true, "units": 1105, "ratio": 0.6138888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-077", "lang": "zh", "ok": true, "units": 1373, "ratio": 0.7627777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-077", "lang": "ja", "ok": true, "units": 1932, "ratio": 0.8256410256410256, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-077", "lang": "ru", "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-078", "lang": "zh", "ok": true, "units": 1529, "ratio": 0.8494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-078", "lang": "ja", "ok": false, "units": 2378, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260310-1500.md", "P1   words        unit count 2378, expected ~1989 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-078", "lang": "ru", "ok": true, "units": 1033, "ratio": 0.5738888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-079", "lang": "zh", "ok": true, "units": 1390, "ratio": 0.7722222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-079", "lang": "ja", "ok": true, "units": 1892, "ratio": 0.8085470085470086, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-079", "lang": "ru", "ok": true, "units": 953, "ratio": 0.5294444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-080", "lang": "zh", "ok": true, "units": 1341, "ratio": 0.745, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-080", "lang": "ja", "ok": true, "units": 1988, "ratio": 0.8495726495726496, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-080", "lang": "ru", "ok": true, "units": 923, "ratio": 0.5127777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-081", "lang": "zh", "ok": false, "units": 1462, "ratio": 0.8122222222222222, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-081", "lang": "ja", "ok": true, "units": 2211, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-081", "lang": "ru", "ok": true, "units": 1012, "ratio": 0.5622222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-082", "lang": "zh", "ok": false, "units": 1437, "ratio": 0.7983333333333333, "issues": ["P0   banned       banned term: ŷ��", "P0   banned       banned term: �Ϻ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-082", "lang": "ja", "ok": false, "units": 2053, "ratio": 0.85, "issues": ["P0   banned       banned term: �Ϻ�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-082", "lang": "ru", "ok": true, "units": 1008, "ratio": 0.56, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-083", "lang": "zh", "ok": false, "units": 1360, "ratio": 0.7555555555555555, "issues": ["P0   banned       banned term: Ӣ��", "P0   banned       banned term: ŷ��", "P0   banned       banned term: ��Ԫ", "files=1 P0=3 P1=0 WARN=0"]}
+{"id": "news01-083", "lang": "ja", "ok": true, "units": 2067, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-083", "lang": "ru", "ok": true, "units": 946, "ratio": 0.5255555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-084", "lang": "zh", "ok": false, "units": 1487, "ratio": 0.8261111111111111, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-084", "lang": "ja", "ok": true, "units": 2118, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-084", "lang": "ru", "ok": true, "units": 1015, "ratio": 0.5638888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-085", "lang": "zh", "ok": false, "units": 1478, "ratio": 0.8211111111111111, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-085", "lang": "ja", "ok": true, "units": 2122, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-085", "lang": "ru", "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-086", "lang": "zh", "ok": false, "units": 1456, "ratio": 0.8088888888888889, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-086", "lang": "ja", "ok": false, "units": 2269, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260311-1500.md", "P1   words        unit count 2269, expected ~1989 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-086", "lang": "ru", "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-087", "lang": "zh", "ok": true, "units": 1354, "ratio": 0.7522222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-087", "lang": "ja", "ok": true, "units": 2024, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-087", "lang": "ru", "ok": false, "units": 925, "ratio": 0.5138888888888888, "issues": ["P0   banned       banned term: ���ӧ���ѧݧڧ�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-088", "lang": "zh", "ok": false, "units": 1427, "ratio": 0.7927777777777778, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-088", "lang": "ja", "ok": true, "units": 2175, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-088", "lang": "ru", "ok": true, "units": 940, "ratio": 0.5222222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-089", "lang": "zh", "ok": true, "units": 1510, "ratio": 0.8388888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-089", "lang": "ja", "ok": false, "units": 2313, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260312-0000.md", "P1   words        unit count 2313, expected ~1989 (err 16%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-089", "lang": "ru", "ok": true, "units": 1019, "ratio": 0.5661111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-090", "lang": "zh", "ok": true, "units": 1379, "ratio": 0.7661111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-090", "lang": "ja", "ok": true, "units": 2053, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-090", "lang": "ru", "ok": true, "units": 968, "ratio": 0.5377777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-091", "lang": "zh", "ok": true, "units": 1477, "ratio": 0.8205555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-091", "lang": "ja", "ok": true, "units": 2160, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-091", "lang": "ru", "ok": true, "units": 978, "ratio": 0.5433333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-092", "lang": "zh", "ok": false, "units": 1480, "ratio": 0.8222222222222222, "issues": ["P0   banned       banned term: �й�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-092", "lang": "ja", "ok": false, "units": 2241, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260312-0900.md", "P1   words        unit count 2241, expected ~1989 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-092", "lang": "ru", "ok": true, "units": 942, "ratio": 0.5233333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-093", "lang": "zh", "ok": false, "units": 1539, "ratio": 0.85, "issues": ["P0   banned       banned term: ���Ϲ�", "P0   banned       banned term: ŷ��", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-093", "lang": "ja", "ok": false, "units": 2282, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260312-1200.md", "P1   words        unit count 2282, expected ~1989 (err 15%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-093", "lang": "ru", "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-094", "lang": "zh", "ok": false, "units": 1403, "ratio": 0.7794444444444445, "issues": ["P0   banned       banned term: �Ϻ�", "P0   banned       banned term: ����", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-094", "lang": "ja", "ok": true, "units": 2137, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-094", "lang": "ru", "ok": true, "units": 991, "ratio": 0.5505555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-095", "lang": "zh", "ok": true, "units": 1394, "ratio": 0.7744444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-095", "lang": "ja", "ok": true, "units": 2198, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-095", "lang": "ru", "ok": true, "units": 1006, "ratio": 0.5588888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-096", "lang": "zh", "ok": true, "units": 1614, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-096", "lang": "ja", "ok": false, "units": 2489, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260312-2100.md", "P1   words        unit count 2489, expected ~1989 (err 25%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-096", "lang": "ru", "ok": true, "units": 1125, "ratio": 0.625, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-097", "lang": "zh", "ok": true, "units": 1471, "ratio": 0.8172222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-097", "lang": "ja", "ok": true, "units": 2187, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-097", "lang": "ru", "ok": true, "units": 1028, "ratio": 0.5711111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-098", "lang": "zh", "ok": false, "units": 1402, "ratio": 0.7788888888888889, "issues": ["P0   banned       banned term: Ӣ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-098", "lang": "ja", "ok": false, "units": 2161, "ratio": 0.85, "issues": ["P0   banned       banned term: �й�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-098", "lang": "ru", "ok": true, "units": 996, "ratio": 0.5533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-099", "lang": "zh", "ok": true, "units": 1373, "ratio": 0.7627777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-099", "lang": "ja", "ok": false, "units": 2298, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260313-0600.md", "P1   words        unit count 2298, expected ~1989 (err 16%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-099", "lang": "ru", "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-100", "lang": "zh", "ok": true, "units": 1388, "ratio": 0.7711111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-100", "lang": "ja", "ok": true, "units": 2023, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-100", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-101", "lang": "zh", "ok": true, "units": 1414, "ratio": 0.7855555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-101", "lang": "ja", "ok": true, "units": 2009, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-101", "lang": "ru", "ok": true, "units": 965, "ratio": 0.5361111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-102", "lang": "zh", "ok": true, "units": 1576, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-102", "lang": "ja", "ok": false, "units": 2467, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260313-1500.md", "P1   words        unit count 2467, expected ~1989 (err 24%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-102", "lang": "ru", "ok": true, "units": 1212, "ratio": 0.6733333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-103", "lang": "zh", "ok": true, "units": 1514, "ratio": 0.8411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-103", "lang": "ja", "ok": false, "units": 2263, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260313-1800.md", "P1   words        unit count 2263, expected ~1989 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-103", "lang": "ru", "ok": true, "units": 1031, "ratio": 0.5727777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-104", "lang": "zh", "ok": true, "units": 1214, "ratio": 0.6744444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-104", "lang": "ja", "ok": true, "units": 1947, "ratio": 0.8320512820512821, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-104", "lang": "ru", "ok": true, "units": 869, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-105", "lang": "zh", "ok": true, "units": 1526, "ratio": 0.8477777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-105", "lang": "ja", "ok": false, "units": 2275, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260314-0000.md", "P1   words        unit count 2275, expected ~1989 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-105", "lang": "ru", "ok": true, "units": 1034, "ratio": 0.5744444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-106", "lang": "zh", "ok": false, "units": 1429, "ratio": 0.7938888888888889, "issues": ["P0   banned       banned term: Ӣ��", "P0   banned       banned term: ŷ��", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-106", "lang": "ja", "ok": true, "units": 2203, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-106", "lang": "ru", "ok": true, "units": 924, "ratio": 0.5133333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-107", "lang": "zh", "ok": false, "units": 1456, "ratio": 0.8088888888888889, "issues": ["P0   banned       banned term: ŷ��", "P0   banned       banned term: �Ϻ�", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-107", "lang": "ja", "ok": false, "units": 2243, "ratio": 0.85, "issues": ["P1   words        unit count 2243, expected ~1989 (err 13%)", "P0   banned       banned term: �Ϻ�", "files=1 P0=1 P1=1 WARN=0"]}
+{"id": "news01-107", "lang": "ru", "ok": true, "units": 972, "ratio": 0.54, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "zh", "ok": false, "units": 1471, "ratio": 0.8172222222222222, "issues": ["P0   banned       banned term: ����", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "ja", "ok": false, "units": 2189, "ratio": 0.85, "issues": ["P0   banned       banned term: �й�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "ru", "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-109", "lang": "zh", "ok": true, "units": 1389, "ratio": 0.7716666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-109", "lang": "ja", "ok": true, "units": 2142, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-109", "lang": "ru", "ok": true, "units": 984, "ratio": 0.5466666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-110", "lang": "zh", "ok": false, "units": 1382, "ratio": 0.7677777777777778, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-110", "lang": "ja", "ok": true, "units": 2120, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-110", "lang": "ru", "ok": true, "units": 975, "ratio": 0.5416666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-111", "lang": "zh", "ok": true, "units": 1418, "ratio": 0.7877777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-111", "lang": "ja", "ok": true, "units": 2211, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-111", "lang": "ru", "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-112", "lang": "zh", "ok": true, "units": 1391, "ratio": 0.7727777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-112", "lang": "ja", "ok": false, "units": 4437, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260314-2100.md", "P1   words        unit count 4437, expected ~1989 (err 123%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-112", "lang": "ru", "ok": true, "units": 994, "ratio": 0.5522222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-113", "lang": "zh", "ok": true, "units": 1332, "ratio": 0.74, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-113", "lang": "ja", "ok": true, "units": 2121, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-113", "lang": "ru", "ok": true, "units": 910, "ratio": 0.5055555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-114", "lang": "zh", "ok": false, "units": 1418, "ratio": 0.7877777777777778, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-114", "lang": "ja", "ok": true, "units": 2084, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-114", "lang": "ru", "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-115", "lang": "zh", "ok": false, "units": 2054, "ratio": 0.85, "issues": ["WARN p5auto\\news\\zh\\news-FB401-zh-20260315-0600.md", "P1   words        unit count 2054, expected ~1530 (err 34%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-115", "lang": "ja", "ok": false, "units": 3243, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260315-0600.md", "P1   words        unit count 3243, expected ~1989 (err 63%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-115", "lang": "ru", "ok": true, "units": 1419, "ratio": 0.7883333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-116", "lang": "zh", "ok": true, "units": 1359, "ratio": 0.755, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-116", "lang": "ja", "ok": true, "units": 2061, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-116", "lang": "ru", "ok": true, "units": 934, "ratio": 0.5188888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-117", "lang": "zh", "ok": true, "units": 1343, "ratio": 0.7461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-117", "lang": "ja", "ok": true, "units": 2173, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-117", "lang": "ru", "ok": true, "units": 925, "ratio": 0.5138888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-118", "lang": "zh", "ok": false, "units": 1525, "ratio": 0.8472222222222222, "issues": ["P0   banned       banned term: ���Ϲ�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-118", "lang": "ja", "ok": true, "units": 2204, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-118", "lang": "ru", "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-119", "lang": "zh", "ok": false, "units": 1377, "ratio": 0.765, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-119", "lang": "ja", "ok": true, "units": 2098, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-119", "lang": "ru", "ok": true, "units": 963, "ratio": 0.535, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-120", "lang": "zh", "ok": true, "units": 1523, "ratio": 0.8461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-120", "lang": "ja", "ok": true, "units": 2207, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-120", "lang": "ru", "ok": true, "units": 1027, "ratio": 0.5705555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-121", "lang": "zh", "ok": true, "units": 1541, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-121", "lang": "ja", "ok": false, "units": 2409, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260316-0000.md", "P1   words        unit count 2409, expected ~1989 (err 21%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-121", "lang": "ru", "ok": true, "units": 1061, "ratio": 0.5894444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-122", "lang": "zh", "ok": false, "units": 1589, "ratio": 0.85, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-122", "lang": "ja", "ok": false, "units": 2365, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260316-0300.md", "P1   words        unit count 2365, expected ~1989 (err 19%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-122", "lang": "ru", "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-123", "lang": "zh", "ok": false, "units": 1431, "ratio": 0.795, "issues": ["P0   banned       banned term: ŷ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-123", "lang": "ja", "ok": false, "units": 2227, "ratio": 0.85, "issues": ["P0   banned       banned term: �й�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-123", "lang": "ru", "ok": true, "units": 996, "ratio": 0.5533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-124", "lang": "zh", "ok": true, "units": 1437, "ratio": 0.7983333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-124", "lang": "ja", "ok": true, "units": 2208, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-124", "lang": "ru", "ok": true, "units": 958, "ratio": 0.5322222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-125", "lang": "zh", "ok": true, "units": 1353, "ratio": 0.7516666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-125", "lang": "ja", "ok": true, "units": 2045, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-125", "lang": "ru", "ok": true, "units": 956, "ratio": 0.5311111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-126", "lang": "zh", "ok": true, "units": 1299, "ratio": 0.7216666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-126", "lang": "ja", "ok": true, "units": 1844, "ratio": 0.788034188034188, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-126", "lang": "ru", "ok": true, "units": 947, "ratio": 0.5261111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-127", "lang": "zh", "ok": false, "units": 1383, "ratio": 0.7683333333333333, "issues": ["P0   banned       banned term: ��Ԫ", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-127", "lang": "ja", "ok": true, "units": 2059, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-127", "lang": "ru", "ok": true, "units": 975, "ratio": 0.5416666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-128", "lang": "zh", "ok": true, "units": 1553, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-128", "lang": "ja", "ok": false, "units": 2263, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260316-2100.md", "P1   words        unit count 2263, expected ~1989 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-002", "lang": "en", "attempt": 0, "ok": false, "units": 450, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260301-0300.md", "P1   words        unit count 450, expected ~900 (err 50%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-002", "lang": "en", "attempt": 1, "ok": true, "units": 970, "ratio": 0.5388888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-064", "lang": "en", "attempt": 0, "ok": false, "units": 497, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260308-2100.md", "P1   words        unit count 497, expected ~900 (err 45%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-064", "lang": "en", "attempt": 1, "ok": false, "units": 564, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260308-2100.md", "P1   words        unit count 564, expected ~900 (err 37%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-066", "lang": "en", "attempt": 0, "ok": true, "units": 845, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-076", "lang": "en", "attempt": 0, "ok": false, "units": 745, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260310-0900.md", "P1   words        unit count 745, expected ~900 (err 17%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-076", "lang": "en", "attempt": 1, "ok": false, "units": 764, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260310-0900.md", "P1   words        unit count 764, expected ~900 (err 15%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-102", "lang": "en", "attempt": 0, "ok": false, "units": 553, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260313-1500.md", "P1   words        unit count 553, expected ~900 (err 39%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-102", "lang": "en", "attempt": 1, "ok": false, "units": 708, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260313-1500.md", "P1   words        unit count 708, expected ~900 (err 21%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-108", "lang": "en", "attempt": 0, "ok": false, "units": 781, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB711-en-20260314-0900.md", "P1   words        unit count 781, expected ~900 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-108", "lang": "en", "attempt": 1, "ok": true, "units": 836, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-114", "lang": "en", "attempt": 0, "ok": false, "units": 682, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260315-0300.md", "P1   words        unit count 682, expected ~900 (err 24%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-114", "lang": "en", "attempt": 1, "ok": false, "units": 668, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260315-0300.md", "P1   words        unit count 668, expected ~900 (err 26%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-202", "lang": "en", "attempt": 0, "ok": false, "units": 702, "ratio": 0.5, "issues": ["WARN p5auto\\news\\en\\news-FB301-en-20260326-0300.md", "P1   words        unit count 702, expected ~900 (err 22%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-202", "lang": "en", "attempt": 1, "ok": true, "units": 824, "ratio": 0.5, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-002", "lang": "ja", "ok": true, "units": 2050, "ratio": 0.7592592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-006", "lang": "zh", "ok": true, "units": 1480, "ratio": 0.6851851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-006", "lang": "ja", "ok": true, "units": 2286, "ratio": 0.8466666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-007", "lang": "zh", "ok": true, "units": 1416, "ratio": 0.6555555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-007", "lang": "ja", "ok": false, "units": 2050, "ratio": 0.7592592592592593, "issues": ["P0   banned       banned term: ������", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-008", "lang": "zh", "ok": true, "units": 1422, "ratio": 0.6583333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-009", "lang": "zh", "ok": true, "units": 1470, "ratio": 0.6805555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-009", "lang": "ja", "ok": true, "units": 2259, "ratio": 0.8366666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-010", "lang": "zh", "ok": true, "units": 1407, "ratio": 0.6513888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-011", "lang": "zh", "ok": true, "units": 1476, "ratio": 0.6833333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-011", "lang": "ja", "ok": true, "units": 2293, "ratio": 0.8492592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-013", "lang": "zh", "ok": true, "units": 1509, "ratio": 0.6986111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-013", "lang": "ja", "ok": true, "units": 2398, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-016", "lang": "ja", "ok": true, "units": 2401, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-017", "lang": "ja", "ok": true, "units": 2286, "ratio": 0.8466666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-018", "lang": "zh", "ok": true, "units": 1474, "ratio": 0.6824074074074075, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-020", "lang": "ja", "ok": true, "units": 2395, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-021", "lang": "ja", "ok": true, "units": 2257, "ratio": 0.835925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-022", "lang": "ja", "ok": true, "units": 2341, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-023", "lang": "zh", "ok": true, "units": 1392, "ratio": 0.6444444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-023", "lang": "ja", "ok": true, "units": 2151, "ratio": 0.7966666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-024", "lang": "zh", "ok": true, "units": 1345, "ratio": 0.6226851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-025", "lang": "zh", "ok": true, "units": 1444, "ratio": 0.6685185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-027", "lang": "ja", "ok": true, "units": 2247, "ratio": 0.8322222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-028", "lang": "zh", "ok": true, "units": 1494, "ratio": 0.6916666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-031", "lang": "ja", "ok": true, "units": 2280, "ratio": 0.8444444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-032", "lang": "zh", "ok": true, "units": 1548, "ratio": 0.7166666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-032", "lang": "ja", "ok": true, "units": 2220, "ratio": 0.8222222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-033", "lang": "zh", "ok": true, "units": 1462, "ratio": 0.6768518518518518, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-033", "lang": "ja", "ok": true, "units": 2303, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-034", "lang": "zh", "ok": true, "units": 1467, "ratio": 0.6791666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-035", "lang": "zh", "ok": true, "units": 1424, "ratio": 0.6592592592592592, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-036", "lang": "zh", "ok": true, "units": 1561, "ratio": 0.7226851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-036", "lang": "ja", "ok": true, "units": 2306, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-038", "lang": "zh", "ok": true, "units": 1479, "ratio": 0.6847222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-038", "lang": "ja", "ok": true, "units": 2259, "ratio": 0.8366666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-042", "lang": "zh", "ok": false, "units": 2169, "ratio": 0.85, "issues": ["WARN p5auto\\news\\zh\\news-FB301-zh-20260306-0300.md", "P1   words        unit count 2169, expected ~1836 (err 18%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-042", "lang": "ja", "ok": false, "units": 3235, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB301-ja-20260306-0300.md", "P1   words        unit count 3235, expected ~2295 (err 41%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-043", "lang": "zh", "ok": true, "units": 1544, "ratio": 0.7148148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-043", "lang": "ja", "ok": true, "units": 2274, "ratio": 0.8422222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-045", "lang": "ja", "ok": true, "units": 2311, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-048", "lang": "ja", "ok": true, "units": 2386, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-055", "lang": "ja", "ok": true, "units": 2256, "ratio": 0.8355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-057", "lang": "zh", "ok": true, "units": 1487, "ratio": 0.6884259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-057", "lang": "ja", "ok": true, "units": 2054, "ratio": 0.7607407407407407, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-058", "lang": "zh", "ok": true, "units": 1533, "ratio": 0.7097222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-058", "lang": "ja", "ok": true, "units": 2319, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-060", "lang": "zh", "ok": true, "units": 1421, "ratio": 0.6578703703703703, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-061", "lang": "ja", "ok": true, "units": 2250, "ratio": 0.8333333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-062", "lang": "zh", "ok": true, "units": 1445, "ratio": 0.6689814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-063", "lang": "zh", "ok": true, "units": 1406, "ratio": 0.6509259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-067", "lang": "ja", "ok": true, "units": 2349, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-068", "lang": "zh", "ok": true, "units": 1373, "ratio": 0.6356481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-071", "lang": "zh", "ok": true, "units": 1386, "ratio": 0.6416666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-073", "lang": "ja", "ok": true, "units": 2333, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-074", "lang": "zh", "ok": true, "units": 1375, "ratio": 0.6365740740740741, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-078", "lang": "ja", "ok": true, "units": 2396, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-081", "lang": "zh", "ok": true, "units": 1446, "ratio": 0.6694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-082", "lang": "zh", "ok": true, "units": 1442, "ratio": 0.6675925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-082", "lang": "ja", "ok": true, "units": 2016, "ratio": 0.7466666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-083", "lang": "zh", "ok": true, "units": 1377, "ratio": 0.6375, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-084", "lang": "zh", "ok": true, "units": 1479, "ratio": 0.6847222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-085", "lang": "zh", "ok": true, "units": 1477, "ratio": 0.6837962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-086", "lang": "zh", "ok": true, "units": 1474, "ratio": 0.6824074074074075, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-086", "lang": "ja", "ok": true, "units": 2292, "ratio": 0.8488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-087", "lang": "ru", "ok": true, "units": 927, "ratio": 0.515, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-088", "lang": "zh", "ok": true, "units": 1452, "ratio": 0.6722222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-089", "lang": "ja", "ok": true, "units": 2332, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-092", "lang": "zh", "ok": true, "units": 1471, "ratio": 0.6810185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-092", "lang": "ja", "ok": true, "units": 2291, "ratio": 0.8485185185185186, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-093", "lang": "zh", "ok": true, "units": 1513, "ratio": 0.700462962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-093", "lang": "ja", "ok": true, "units": 2209, "ratio": 0.8181481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-094", "lang": "zh", "ok": true, "units": 1417, "ratio": 0.6560185185185186, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-096", "lang": "ja", "ok": true, "units": 2500, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-098", "lang": "zh", "ok": true, "units": 1440, "ratio": 0.6666666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-098", "lang": "ja", "ok": true, "units": 2220, "ratio": 0.8222222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-099", "lang": "ja", "ok": true, "units": 2302, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-102", "lang": "ja", "ok": true, "units": 2231, "ratio": 0.8262962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-103", "lang": "ja", "ok": true, "units": 2271, "ratio": 0.8411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-105", "lang": "ja", "ok": true, "units": 2283, "ratio": 0.8455555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-106", "lang": "zh", "ok": true, "units": 1416, "ratio": 0.6555555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-107", "lang": "zh", "ok": true, "units": 1454, "ratio": 0.6731481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-107", "lang": "ja", "ok": true, "units": 2267, "ratio": 0.8396296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "zh", "ok": true, "units": 1364, "ratio": 0.6314814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-108", "lang": "ja", "ok": true, "units": 2188, "ratio": 0.8103703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-110", "lang": "zh", "ok": true, "units": 1402, "ratio": 0.649074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-112", "lang": "ja", "ok": false, "units": 4449, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260314-2100.md", "P1   words        unit count 4449, expected ~2295 (err 94%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-114", "lang": "zh", "ok": true, "units": 1387, "ratio": 0.6421296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-115", "lang": "zh", "ok": true, "units": 2051, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-115", "lang": "ja", "ok": false, "units": 3139, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260315-0600.md", "P1   words        unit count 3139, expected ~2295 (err 37%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-118", "lang": "zh", "ok": true, "units": 1488, "ratio": 0.6888888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-119", "lang": "zh", "ok": true, "units": 1383, "ratio": 0.6402777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-121", "lang": "ja", "ok": true, "units": 2402, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-122", "lang": "zh", "ok": true, "units": 1576, "ratio": 0.7296296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-122", "lang": "ja", "ok": true, "units": 2345, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-123", "lang": "zh", "ok": true, "units": 1449, "ratio": 0.6708333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-123", "lang": "ja", "ok": true, "units": 2223, "ratio": 0.8233333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-127", "lang": "zh", "ok": true, "units": 1373, "ratio": 0.6356481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-128", "lang": "ja", "ok": false, "units": 3186, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB711-ja-20260316-2100.md", "P1   words        unit count 3186, expected ~2295 (err 39%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-128", "lang": "ru", "ok": true, "units": 1024, "ratio": 0.5688888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-129", "lang": "zh", "ok": true, "units": 1267, "ratio": 0.586574074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-129", "lang": "ja", "ok": true, "units": 1829, "ratio": 0.6774074074074075, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-129", "lang": "ru", "ok": true, "units": 923, "ratio": 0.5127777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-130", "lang": "zh", "ok": true, "units": 1331, "ratio": 0.6162037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-130", "lang": "ja", "ok": true, "units": 2009, "ratio": 0.7440740740740741, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-130", "lang": "ru", "ok": true, "units": 964, "ratio": 0.5355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-131", "lang": "zh", "ok": true, "units": 1411, "ratio": 0.6532407407407408, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-131", "lang": "ja", "ok": true, "units": 2013, "ratio": 0.7455555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-131", "lang": "ru", "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-132", "lang": "zh", "ok": true, "units": 1458, "ratio": 0.675, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-132", "lang": "ja", "ok": true, "units": 2161, "ratio": 0.8003703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-132", "lang": "ru", "ok": true, "units": 1022, "ratio": 0.5677777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-133", "lang": "zh", "ok": true, "units": 1388, "ratio": 0.6425925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-133", "lang": "ja", "ok": true, "units": 2129, "ratio": 0.7885185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-133", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-134", "lang": "zh", "ok": true, "units": 1448, "ratio": 0.6703703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-134", "lang": "ja", "ok": true, "units": 2082, "ratio": 0.7711111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-134", "lang": "ru", "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-135", "lang": "zh", "ok": true, "units": 1441, "ratio": 0.6671296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-135", "lang": "ja", "ok": true, "units": 2282, "ratio": 0.8451851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-135", "lang": "ru", "ok": true, "units": 993, "ratio": 0.5516666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-136", "lang": "zh", "ok": true, "units": 1481, "ratio": 0.6856481481481481, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-136", "lang": "ja", "ok": true, "units": 2334, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-136", "lang": "ru", "ok": true, "units": 1029, "ratio": 0.5716666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-137", "lang": "zh", "ok": true, "units": 1447, "ratio": 0.6699074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-137", "lang": "ja", "ok": true, "units": 1964, "ratio": 0.7274074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-137", "lang": "ru", "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-138", "lang": "zh", "ok": true, "units": 1484, "ratio": 0.687037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-138", "lang": "ja", "ok": true, "units": 2233, "ratio": 0.827037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-138", "lang": "ru", "ok": true, "units": 948, "ratio": 0.5266666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-139", "lang": "zh", "ok": true, "units": 1434, "ratio": 0.6638888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-139", "lang": "ja", "ok": true, "units": 2071, "ratio": 0.7670370370370371, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-139", "lang": "ru", "ok": true, "units": 949, "ratio": 0.5272222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-140", "lang": "zh", "ok": true, "units": 1313, "ratio": 0.6078703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-140", "lang": "ja", "ok": true, "units": 1972, "ratio": 0.7303703703703703, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-140", "lang": "ru", "ok": true, "units": 936, "ratio": 0.52, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-141", "lang": "zh", "ok": true, "units": 1377, "ratio": 0.6375, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-141", "lang": "ja", "ok": true, "units": 2181, "ratio": 0.8077777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-141", "lang": "ru", "ok": true, "units": 926, "ratio": 0.5144444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-142", "lang": "zh", "ok": true, "units": 1446, "ratio": 0.6694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-142", "lang": "ja", "ok": true, "units": 2199, "ratio": 0.8144444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-142", "lang": "ru", "ok": true, "units": 937, "ratio": 0.5205555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-143", "lang": "zh", "ok": true, "units": 1505, "ratio": 0.6967592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-143", "lang": "ja", "ok": true, "units": 2311, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-143", "lang": "ru", "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-144", "lang": "zh", "ok": true, "units": 1356, "ratio": 0.6277777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-144", "lang": "ja", "ok": true, "units": 2094, "ratio": 0.7755555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-144", "lang": "ru", "ok": true, "units": 934, "ratio": 0.5188888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-145", "lang": "zh", "ok": true, "units": 1552, "ratio": 0.7185185185185186, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-145", "lang": "ja", "ok": true, "units": 2321, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-145", "lang": "ru", "ok": true, "units": 1060, "ratio": 0.5888888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-146", "lang": "zh", "ok": true, "units": 1516, "ratio": 0.7018518518518518, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-146", "lang": "ja", "ok": true, "units": 2266, "ratio": 0.8392592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-146", "lang": "ru", "ok": true, "units": 1036, "ratio": 0.5755555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-147", "lang": "zh", "ok": true, "units": 1420, "ratio": 0.6574074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-147", "lang": "ja", "ok": true, "units": 2183, "ratio": 0.8085185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-147", "lang": "ru", "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-148", "lang": "zh", "ok": true, "units": 1359, "ratio": 0.6291666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-148", "lang": "ja", "ok": true, "units": 2188, "ratio": 0.8103703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-148", "lang": "ru", "ok": true, "units": 936, "ratio": 0.52, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-149", "lang": "zh", "ok": true, "units": 1446, "ratio": 0.6694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-149", "lang": "ja", "ok": true, "units": 2326, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-149", "lang": "ru", "ok": true, "units": 985, "ratio": 0.5472222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-150", "lang": "zh", "ok": true, "units": 1283, "ratio": 0.5939814814814814, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-150", "lang": "ja", "ok": true, "units": 1891, "ratio": 0.7003703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-150", "lang": "ru", "ok": true, "units": 937, "ratio": 0.5205555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-151", "lang": "zh", "ok": true, "units": 1365, "ratio": 0.6319444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-151", "lang": "ja", "ok": true, "units": 2110, "ratio": 0.7814814814814814, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-151", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-152", "lang": "zh", "ok": true, "units": 1365, "ratio": 0.6319444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-152", "lang": "ja", "ok": true, "units": 2165, "ratio": 0.8018518518518518, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-152", "lang": "ru", "ok": true, "units": 1016, "ratio": 0.5644444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-153", "lang": "zh", "ok": true, "units": 1586, "ratio": 0.7342592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-153", "lang": "ja", "ok": true, "units": 2333, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-153", "lang": "ru", "ok": true, "units": 1049, "ratio": 0.5827777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-154", "lang": "zh", "ok": true, "units": 1284, "ratio": 0.5944444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-154", "lang": "ja", "ok": true, "units": 1918, "ratio": 0.7103703703703703, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-154", "lang": "ru", "ok": true, "units": 904, "ratio": 0.5022222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-155", "lang": "zh", "ok": true, "units": 1395, "ratio": 0.6458333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-155", "lang": "ja", "ok": true, "units": 2126, "ratio": 0.7874074074074074, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260320-0600.md", "WARN broadcast    missing frequency marker", "files=1 P0=0 P1=0 WARN=1"]}
+{"id": "news01-155", "lang": "ru", "ok": true, "units": 962, "ratio": 0.5344444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-156", "lang": "zh", "ok": true, "units": 1503, "ratio": 0.6958333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-156", "lang": "ja", "ok": true, "units": 2106, "ratio": 0.78, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-156", "lang": "ru", "ok": true, "units": 1054, "ratio": 0.5855555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-157", "lang": "zh", "ok": true, "units": 1446, "ratio": 0.6694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-157", "lang": "ja", "ok": false, "units": 2190, "ratio": 0.8111111111111111, "issues": ["P0   banned       banned term: ������", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-157", "lang": "ru", "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-158", "lang": "zh", "ok": true, "units": 1520, "ratio": 0.7037037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-158", "lang": "ja", "ok": true, "units": 2193, "ratio": 0.8122222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-158", "lang": "ru", "ok": true, "units": 985, "ratio": 0.5472222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-159", "lang": "zh", "ok": true, "units": 1394, "ratio": 0.6453703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-159", "lang": "ja", "ok": true, "units": 2100, "ratio": 0.7777777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-159", "lang": "ru", "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-160", "lang": "zh", "ok": true, "units": 1419, "ratio": 0.6569444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-160", "lang": "ja", "ok": true, "units": 2132, "ratio": 0.7896296296296297, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-160", "lang": "ru", "ok": true, "units": 963, "ratio": 0.535, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-161", "lang": "zh", "ok": true, "units": 1517, "ratio": 0.7023148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-161", "lang": "ja", "ok": true, "units": 2321, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-161", "lang": "ru", "ok": true, "units": 1012, "ratio": 0.5622222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-162", "lang": "zh", "ok": true, "units": 1325, "ratio": 0.6134259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-162", "lang": "ja", "ok": true, "units": 1885, "ratio": 0.6981481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-162", "lang": "ru", "ok": true, "units": 923, "ratio": 0.5127777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-163", "lang": "zh", "ok": true, "units": 1415, "ratio": 0.6550925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-163", "lang": "ja", "ok": true, "units": 2092, "ratio": 0.7748148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-163", "lang": "ru", "ok": true, "units": 975, "ratio": 0.5416666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-164", "lang": "zh", "ok": true, "units": 1374, "ratio": 0.6361111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-164", "lang": "ja", "ok": true, "units": 2077, "ratio": 0.7692592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-164", "lang": "ru", "ok": true, "units": 1025, "ratio": 0.5694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-165", "lang": "zh", "ok": true, "units": 1387, "ratio": 0.6421296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-165", "lang": "ja", "ok": true, "units": 2088, "ratio": 0.7733333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-165", "lang": "ru", "ok": true, "units": 970, "ratio": 0.5388888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-166", "lang": "zh", "ok": true, "units": 1536, "ratio": 0.7111111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-166", "lang": "ja", "ok": true, "units": 2262, "ratio": 0.8377777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-166", "lang": "ru", "ok": true, "units": 993, "ratio": 0.5516666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-167", "lang": "zh", "ok": true, "units": 1577, "ratio": 0.7300925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-167", "lang": "ja", "ok": true, "units": 2479, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-167", "lang": "ru", "ok": true, "units": 1038, "ratio": 0.5766666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-168", "lang": "zh", "ok": true, "units": 1451, "ratio": 0.6717592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-168", "lang": "ja", "ok": true, "units": 2160, "ratio": 0.8, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-168", "lang": "ru", "ok": true, "units": 956, "ratio": 0.5311111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-169", "lang": "zh", "ok": true, "units": 1323, "ratio": 0.6125, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-169", "lang": "ja", "ok": true, "units": 2081, "ratio": 0.7707407407407407, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-169", "lang": "ru", "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-170", "lang": "zh", "ok": false, "units": 1419, "ratio": 0.6569444444444444, "issues": ["P0   banned       banned term: �ж�", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-170", "lang": "ja", "ok": true, "units": 2203, "ratio": 0.8159259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-170", "lang": "ru", "ok": true, "units": 999, "ratio": 0.555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-171", "lang": "zh", "ok": true, "units": 1768, "ratio": 0.8185185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-171", "lang": "ja", "ok": false, "units": 2756, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260322-0600.md", "P1   words        unit count 2756, expected ~2295 (err 20%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-171", "lang": "ru", "ok": true, "units": 1185, "ratio": 0.6583333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-172", "lang": "zh", "ok": true, "units": 1438, "ratio": 0.6657407407407407, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-172", "lang": "ja", "ok": true, "units": 2149, "ratio": 0.7959259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-172", "lang": "ru", "ok": true, "units": 995, "ratio": 0.5527777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-173", "lang": "zh", "ok": true, "units": 1392, "ratio": 0.6444444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-173", "lang": "ja", "ok": true, "units": 2112, "ratio": 0.7822222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-173", "lang": "ru", "ok": true, "units": 955, "ratio": 0.5305555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-174", "lang": "zh", "ok": true, "units": 1414, "ratio": 0.6546296296296297, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-174", "lang": "ja", "ok": true, "units": 2184, "ratio": 0.8088888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-174", "lang": "ru", "ok": true, "units": 942, "ratio": 0.5233333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-175", "lang": "zh", "ok": true, "units": 1426, "ratio": 0.6601851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-175", "lang": "ja", "ok": true, "units": 2046, "ratio": 0.7577777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-175", "lang": "ru", "ok": true, "units": 1001, "ratio": 0.5561111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-176", "lang": "zh", "ok": true, "units": 1353, "ratio": 0.6263888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-176", "lang": "ja", "ok": true, "units": 1980, "ratio": 0.7333333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-176", "lang": "ru", "ok": true, "units": 1004, "ratio": 0.5577777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-177", "lang": "zh", "ok": true, "units": 1477, "ratio": 0.6837962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-177", "lang": "ja", "ok": true, "units": 2236, "ratio": 0.8281481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-177", "lang": "ru", "ok": true, "units": 1063, "ratio": 0.5905555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-178", "lang": "zh", "ok": true, "units": 1677, "ratio": 0.7763888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-178", "lang": "ja", "ok": true, "units": 2488, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-178", "lang": "ru", "ok": true, "units": 1070, "ratio": 0.5944444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-179", "lang": "zh", "ok": true, "units": 1454, "ratio": 0.6731481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-179", "lang": "ja", "ok": true, "units": 2029, "ratio": 0.7514814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-179", "lang": "ru", "ok": true, "units": 987, "ratio": 0.5483333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-180", "lang": "zh", "ok": true, "units": 1431, "ratio": 0.6625, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-180", "lang": "ja", "ok": true, "units": 2144, "ratio": 0.794074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-180", "lang": "ru", "ok": true, "units": 983, "ratio": 0.5461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-181", "lang": "zh", "ok": true, "units": 1447, "ratio": 0.6699074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-181", "lang": "ja", "ok": true, "units": 2192, "ratio": 0.8118518518518518, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-181", "lang": "ru", "ok": true, "units": 977, "ratio": 0.5427777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-182", "lang": "zh", "ok": true, "units": 1495, "ratio": 0.6921296296296297, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-182", "lang": "ja", "ok": true, "units": 2110, "ratio": 0.7814814814814814, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-182", "lang": "ru", "ok": true, "units": 1017, "ratio": 0.565, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-183", "lang": "zh", "ok": true, "units": 1477, "ratio": 0.6837962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-183", "lang": "ja", "ok": true, "units": 2183, "ratio": 0.8085185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-183", "lang": "ru", "ok": true, "units": 971, "ratio": 0.5394444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-184", "lang": "zh", "ok": true, "units": 1598, "ratio": 0.7398148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-184", "lang": "ja", "ok": true, "units": 2350, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-184", "lang": "ru", "ok": true, "units": 1077, "ratio": 0.5983333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-185", "lang": "zh", "ok": true, "units": 1389, "ratio": 0.6430555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-185", "lang": "ja", "ok": true, "units": 2025, "ratio": 0.75, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-185", "lang": "ru", "ok": true, "units": 955, "ratio": 0.5305555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-186", "lang": "zh", "ok": true, "units": 1429, "ratio": 0.6615740740740741, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-186", "lang": "ja", "ok": true, "units": 2032, "ratio": 0.7525925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-186", "lang": "ru", "ok": true, "units": 935, "ratio": 0.5194444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-187", "lang": "zh", "ok": true, "units": 1404, "ratio": 0.65, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-187", "lang": "ja", "ok": true, "units": 2006, "ratio": 0.7429629629629629, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-187", "lang": "ru", "ok": true, "units": 1010, "ratio": 0.5611111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-188", "lang": "zh", "ok": true, "units": 1382, "ratio": 0.6398148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-188", "lang": "ja", "ok": true, "units": 2121, "ratio": 0.7855555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-188", "lang": "ru", "ok": true, "units": 931, "ratio": 0.5172222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-189", "lang": "zh", "ok": true, "units": 1413, "ratio": 0.6541666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-189", "lang": "ja", "ok": true, "units": 2102, "ratio": 0.7785185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-189", "lang": "ru", "ok": true, "units": 1014, "ratio": 0.5633333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-190", "lang": "zh", "ok": true, "units": 1424, "ratio": 0.6592592592592592, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-190", "lang": "ja", "ok": true, "units": 2235, "ratio": 0.8277777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-190", "lang": "ru", "ok": true, "units": 988, "ratio": 0.5488888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-191", "lang": "zh", "ok": true, "units": 1525, "ratio": 0.7060185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-191", "lang": "ja", "ok": true, "units": 2210, "ratio": 0.8185185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-191", "lang": "ru", "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-192", "lang": "zh", "ok": true, "units": 1494, "ratio": 0.6916666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-192", "lang": "ja", "ok": true, "units": 2270, "ratio": 0.8407407407407408, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-192", "lang": "ru", "ok": true, "units": 964, "ratio": 0.5355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-193", "lang": "zh", "ok": true, "units": 1449, "ratio": 0.6708333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-193", "lang": "ja", "ok": true, "units": 2092, "ratio": 0.7748148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-193", "lang": "ru", "ok": true, "units": 976, "ratio": 0.5422222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-194", "lang": "zh", "ok": true, "units": 1451, "ratio": 0.6717592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-194", "lang": "ja", "ok": true, "units": 2227, "ratio": 0.8248148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-194", "lang": "ru", "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-195", "lang": "zh", "ok": true, "units": 1394, "ratio": 0.6453703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-195", "lang": "ja", "ok": true, "units": 2143, "ratio": 0.7937037037037037, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260325-0600.md", "WARN broadcast    missing frequency marker", "files=1 P0=0 P1=0 WARN=1"]}
+{"id": "news01-195", "lang": "ru", "ok": true, "units": 953, "ratio": 0.5294444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-196", "lang": "zh", "ok": true, "units": 1543, "ratio": 0.7143518518518519, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-196", "lang": "ja", "ok": true, "units": 2280, "ratio": 0.8444444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-196", "lang": "ru", "ok": true, "units": 1045, "ratio": 0.5805555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-197", "lang": "zh", "ok": true, "units": 1423, "ratio": 0.6587962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-197", "lang": "ja", "ok": true, "units": 2126, "ratio": 0.7874074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-197", "lang": "ru", "ok": true, "units": 940, "ratio": 0.5222222222222223, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-198", "lang": "zh", "ok": true, "units": 1468, "ratio": 0.6796296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-198", "lang": "ja", "ok": true, "units": 2075, "ratio": 0.7685185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-198", "lang": "ru", "ok": true, "units": 1002, "ratio": 0.5566666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-199", "lang": "zh", "ok": true, "units": 1461, "ratio": 0.6763888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-199", "lang": "ja", "ok": true, "units": 2255, "ratio": 0.8351851851851851, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-199", "lang": "ru", "ok": true, "units": 1004, "ratio": 0.5577777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-200", "lang": "zh", "ok": true, "units": 1344, "ratio": 0.6222222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-200", "lang": "ja", "ok": true, "units": 2029, "ratio": 0.7514814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-200", "lang": "ru", "ok": true, "units": 954, "ratio": 0.53, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-201", "lang": "zh", "ok": true, "units": 1361, "ratio": 0.6300925925925925, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-201", "lang": "ja", "ok": true, "units": 2066, "ratio": 0.7651851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-201", "lang": "ru", "ok": true, "units": 960, "ratio": 0.5333333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-202", "lang": "zh", "ok": true, "units": 1465, "ratio": 0.6782407407407407, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-202", "lang": "ja", "ok": true, "units": 2231, "ratio": 0.8262962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-202", "lang": "ru", "ok": true, "units": 1026, "ratio": 0.57, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-203", "lang": "zh", "ok": true, "units": 1524, "ratio": 0.7055555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-203", "lang": "ja", "ok": true, "units": 2152, "ratio": 0.797037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-203", "lang": "ru", "ok": true, "units": 994, "ratio": 0.5522222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-204", "lang": "zh", "ok": true, "units": 1420, "ratio": 0.6574074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-204", "lang": "ja", "ok": true, "units": 2081, "ratio": 0.7707407407407407, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-204", "lang": "ru", "ok": true, "units": 947, "ratio": 0.5261111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-205", "lang": "zh", "ok": true, "units": 1322, "ratio": 0.612037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-205", "lang": "ja", "ok": true, "units": 1989, "ratio": 0.7366666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-205", "lang": "ru", "ok": true, "units": 953, "ratio": 0.5294444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-206", "lang": "zh", "ok": true, "units": 1446, "ratio": 0.6694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-206", "lang": "ja", "ok": true, "units": 2180, "ratio": 0.8074074074074075, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-206", "lang": "ru", "ok": true, "units": 962, "ratio": 0.5344444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-207", "lang": "zh", "ok": false, "units": 1440, "ratio": 0.6666666666666666, "issues": ["P0   banned       banned term: ̫ƽ��", "files=1 P0=1 P1=0 WARN=0"]}
+{"id": "news01-207", "lang": "ja", "ok": false, "units": 2250, "ratio": 0.8333333333333334, "issues": ["P0   banned       banned term: ̫ƽ��", "P0   banned       banned term: ������", "files=1 P0=2 P1=0 WARN=0"]}
+{"id": "news01-207", "lang": "ru", "ok": true, "units": 1014, "ratio": 0.5633333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-208", "lang": "zh", "ok": true, "units": 1402, "ratio": 0.649074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-208", "lang": "ja", "ok": true, "units": 2065, "ratio": 0.7648148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-208", "lang": "ru", "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-209", "lang": "zh", "ok": true, "units": 1512, "ratio": 0.7, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-209", "lang": "ja", "ok": true, "units": 2232, "ratio": 0.8266666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-209", "lang": "ru", "ok": true, "units": 1047, "ratio": 0.5816666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-210", "lang": "zh", "ok": true, "units": 1383, "ratio": 0.6402777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-210", "lang": "ja", "ok": true, "units": 2100, "ratio": 0.7777777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-210", "lang": "ru", "ok": true, "units": 981, "ratio": 0.545, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-211", "lang": "zh", "ok": true, "units": 1502, "ratio": 0.6953703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-211", "lang": "ja", "ok": true, "units": 2450, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-211", "lang": "ru", "ok": true, "units": 1056, "ratio": 0.5866666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-212", "lang": "zh", "ok": true, "units": 1435, "ratio": 0.6643518518518519, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-212", "lang": "ja", "ok": true, "units": 2095, "ratio": 0.7759259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-212", "lang": "ru", "ok": true, "units": 1005, "ratio": 0.5583333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-213", "lang": "zh", "ok": true, "units": 1445, "ratio": 0.6689814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-213", "lang": "ja", "ok": true, "units": 2126, "ratio": 0.7874074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-213", "lang": "ru", "ok": true, "units": 959, "ratio": 0.5327777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-214", "lang": "zh", "ok": true, "units": 1405, "ratio": 0.6504629629629629, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-214", "lang": "ja", "ok": true, "units": 1923, "ratio": 0.7122222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-214", "lang": "ru", "ok": true, "units": 928, "ratio": 0.5155555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-215", "lang": "zh", "ok": true, "units": 1776, "ratio": 0.8222222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-215", "lang": "ja", "ok": false, "units": 2611, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB401-ja-20260327-1800.md", "P1   words        unit count 2611, expected ~2295 (err 14%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-215", "lang": "ru", "ok": true, "units": 1176, "ratio": 0.6533333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-216", "lang": "zh", "ok": true, "units": 1473, "ratio": 0.6819444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-216", "lang": "ja", "ok": true, "units": 2211, "ratio": 0.8188888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-216", "lang": "ru", "ok": true, "units": 954, "ratio": 0.53, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-217", "lang": "zh", "ok": true, "units": 1520, "ratio": 0.7037037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-217", "lang": "ja", "ok": true, "units": 2537, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-217", "lang": "ru", "ok": true, "units": 1025, "ratio": 0.5694444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-218", "lang": "zh", "ok": true, "units": 1370, "ratio": 0.6342592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-218", "lang": "ja", "ok": true, "units": 2202, "ratio": 0.8155555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-218", "lang": "ru", "ok": true, "units": 964, "ratio": 0.5355555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-219", "lang": "zh", "ok": true, "units": 1352, "ratio": 0.6259259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-219", "lang": "ja", "ok": true, "units": 2104, "ratio": 0.7792592592592592, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-219", "lang": "ru", "ok": true, "units": 991, "ratio": 0.5505555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-220", "lang": "zh", "ok": true, "units": 1441, "ratio": 0.6671296296296296, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-220", "lang": "ja", "ok": true, "units": 2168, "ratio": 0.802962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-220", "lang": "ru", "ok": true, "units": 1032, "ratio": 0.5733333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-221", "lang": "zh", "ok": true, "units": 1669, "ratio": 0.7726851851851851, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-221", "lang": "ja", "ok": true, "units": 2486, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-221", "lang": "ru", "ok": true, "units": 1090, "ratio": 0.6055555555555555, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-222", "lang": "zh", "ok": true, "units": 1476, "ratio": 0.6833333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-222", "lang": "ja", "ok": true, "units": 2157, "ratio": 0.7988888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-222", "lang": "ru", "ok": true, "units": 983, "ratio": 0.5461111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-223", "lang": "zh", "ok": true, "units": 1480, "ratio": 0.6851851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-223", "lang": "ja", "ok": true, "units": 2320, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-223", "lang": "ru", "ok": true, "units": 997, "ratio": 0.5538888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-224", "lang": "zh", "ok": true, "units": 1385, "ratio": 0.6412037037037037, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-224", "lang": "ja", "ok": true, "units": 2086, "ratio": 0.7725925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-224", "lang": "ru", "ok": true, "units": 966, "ratio": 0.5366666666666666, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-225", "lang": "zh", "ok": true, "units": 1458, "ratio": 0.675, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-225", "lang": "ja", "ok": true, "units": 2056, "ratio": 0.7614814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-225", "lang": "ru", "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-226", "lang": "zh", "ok": true, "units": 1371, "ratio": 0.6347222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-226", "lang": "ja", "ok": true, "units": 2032, "ratio": 0.7525925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-226", "lang": "ru", "ok": true, "units": 973, "ratio": 0.5405555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-227", "lang": "zh", "ok": true, "units": 1431, "ratio": 0.6625, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-227", "lang": "ja", "ok": true, "units": 2107, "ratio": 0.7803703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-227", "lang": "ru", "ok": true, "units": 979, "ratio": 0.5438888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-228", "lang": "zh", "ok": true, "units": 1588, "ratio": 0.7351851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-228", "lang": "ja", "ok": true, "units": 2249, "ratio": 0.832962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-228", "lang": "ru", "ok": true, "units": 1034, "ratio": 0.5744444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-229", "lang": "zh", "ok": true, "units": 1320, "ratio": 0.6111111111111112, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-229", "lang": "ja", "ok": true, "units": 1987, "ratio": 0.7359259259259259, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-229", "lang": "ru", "ok": true, "units": 961, "ratio": 0.5338888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-230", "lang": "zh", "ok": true, "units": 1450, "ratio": 0.6712962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-230", "lang": "ja", "ok": true, "units": 2194, "ratio": 0.8125925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-230", "lang": "ru", "ok": true, "units": 1027, "ratio": 0.5705555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-231", "lang": "zh", "ok": true, "units": 1523, "ratio": 0.7050925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-231", "lang": "ja", "ok": true, "units": 2188, "ratio": 0.8103703703703704, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-231", "lang": "ru", "ok": true, "units": 998, "ratio": 0.5544444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-232", "lang": "zh", "ok": true, "units": 1388, "ratio": 0.6425925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-232", "lang": "ja", "ok": true, "units": 2129, "ratio": 0.7885185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-232", "lang": "ru", "ok": true, "units": 1012, "ratio": 0.5622222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-233", "lang": "zh", "ok": true, "units": 1524, "ratio": 0.7055555555555556, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-233", "lang": "ja", "ok": true, "units": 2321, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-233", "lang": "ru", "ok": true, "units": 1010, "ratio": 0.5611111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-234", "lang": "zh", "ok": true, "units": 1480, "ratio": 0.6851851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-234", "lang": "ja", "ok": true, "units": 2239, "ratio": 0.8292592592592593, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-234", "lang": "ru", "ok": true, "units": 1032, "ratio": 0.5733333333333334, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-235", "lang": "zh", "ok": true, "units": 1408, "ratio": 0.6518518518518519, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-235", "lang": "ja", "ok": true, "units": 2076, "ratio": 0.7688888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-235", "lang": "ru", "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-236", "lang": "zh", "ok": true, "units": 1467, "ratio": 0.6791666666666667, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-236", "lang": "ja", "ok": true, "units": 2208, "ratio": 0.8177777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-236", "lang": "ru", "ok": true, "units": 1003, "ratio": 0.5572222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-237", "lang": "zh", "ok": true, "units": 1506, "ratio": 0.6972222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-237", "lang": "ja", "ok": true, "units": 2087, "ratio": 0.772962962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-237", "lang": "ru", "ok": true, "units": 1019, "ratio": 0.5661111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-238", "lang": "zh", "ok": true, "units": 1550, "ratio": 0.7175925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-238", "lang": "ja", "ok": true, "units": 2284, "ratio": 0.845925925925926, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-238", "lang": "ru", "ok": true, "units": 974, "ratio": 0.5411111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-239", "lang": "zh", "ok": true, "units": 1382, "ratio": 0.6398148148148148, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-239", "lang": "ja", "ok": true, "units": 2072, "ratio": 0.7674074074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-239", "lang": "ru", "ok": true, "units": 943, "ratio": 0.5238888888888888, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-240", "lang": "zh", "ok": true, "units": 1392, "ratio": 0.6444444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-240", "lang": "ja", "ok": true, "units": 2103, "ratio": 0.7788888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-240", "lang": "ru", "ok": true, "units": 989, "ratio": 0.5494444444444444, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-241", "lang": "zh", "ok": true, "units": 1437, "ratio": 0.6652777777777777, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-241", "lang": "ja", "ok": true, "units": 2192, "ratio": 0.8118518518518518, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-241", "lang": "ru", "ok": true, "units": 956, "ratio": 0.5311111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-242", "lang": "zh", "ok": true, "units": 1607, "ratio": 0.7439814814814815, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-242", "lang": "ja", "ok": true, "units": 2447, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-242", "lang": "ru", "ok": true, "units": 1022, "ratio": 0.5677777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-243", "lang": "zh", "ok": true, "units": 1426, "ratio": 0.6601851851851852, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-243", "lang": "ja", "ok": true, "units": 2155, "ratio": 0.7981481481481482, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-243", "lang": "ru", "ok": true, "units": 968, "ratio": 0.5377777777777778, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-244", "lang": "zh", "ok": true, "units": 1344, "ratio": 0.6222222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-244", "lang": "ja", "ok": true, "units": 1920, "ratio": 0.7111111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-244", "lang": "ru", "ok": true, "units": 935, "ratio": 0.5194444444444445, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-245", "lang": "zh", "ok": true, "units": 1776, "ratio": 0.8222222222222222, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-245", "lang": "ja", "ok": false, "units": 2591, "ratio": 0.85, "issues": ["WARN p5auto\\news\\ja\\news-FB101-ja-20260331-1200.md", "P1   words        unit count 2591, expected ~2295 (err 13%)", "files=1 P0=0 P1=1 WARN=0"]}
+{"id": "news01-245", "lang": "ru", "ok": true, "units": 1188, "ratio": 0.66, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-246", "lang": "zh", "ok": true, "units": 1482, "ratio": 0.6861111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-246", "lang": "ja", "ok": true, "units": 2345, "ratio": 0.85, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-246", "lang": "ru", "ok": true, "units": 1010, "ratio": 0.5611111111111111, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-247", "lang": "zh", "ok": true, "units": 1475, "ratio": 0.6828703703703703, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-247", "lang": "ja", "ok": true, "units": 2237, "ratio": 0.8285185185185185, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-247", "lang": "ru", "ok": true, "units": 990, "ratio": 0.55, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-248", "lang": "zh", "ok": true, "units": 1354, "ratio": 0.6268518518518519, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-248", "lang": "ja", "ok": true, "units": 2098, "ratio": 0.7770370370370371, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-248", "lang": "ru", "ok": true, "units": 952, "ratio": 0.5288888888888889, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-249", "lang": "zh", "ok": true, "units": 1321, "ratio": 0.611574074074074, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-249", "lang": "ja", "ok": true, "units": 2105, "ratio": 0.7796296296296297, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-249", "lang": "ru", "ok": true, "units": 960, "ratio": 0.5333333333333333, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-250", "lang": "zh", "ok": true, "units": 1351, "ratio": 0.625462962962963, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-250", "lang": "ja", "ok": true, "units": 1993, "ratio": 0.7381481481481481, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
+{"id": "news01-250", "lang": "ru", "ok": true, "units": 954, "ratio": 0.53, "issues": ["files=1 P0=0 P1=0 WARN=0"]}
