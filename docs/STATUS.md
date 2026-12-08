@@ -1,4 +1,29 @@
-# 项目状态 · 2026-12-07（M6.5 代码完成，内容 P5 并行）
+# 项目状态 · 2026-12-08（真实气候世界起步；M6.5 代码完成，内容 P5 并行）
+
+## 真实气候世界 · 模型与工具链（2026-12-08）
+
+**动因**：P5 批量广播稿暴露了架空世界没有事实地基——名称漂移、数字前后矛盾、`ロシア`/`России` 这类真实词残留（见 [`P5_LOCAL_BATCH.md`](P5_LOCAL_BATCH.md)）。这些不是提示词能修的，是"这个世界没有事实"的症状。一个月的切片要成立，天气必须是真实的，社会与人文故事才站得住。
+
+### 已完成
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| Aurora 真实初值推理 | ✅ 2 步（6 h/12 h），13.2–15.4 s/步，峰值 5.5 GB；2 m 气温 RMSE **2.44 K**、相关 0.993 | [`WX_MODELS.md`](WX_MODELS.md) §6.4 |
+| QGIS 工具链验证 | ✅ QGIS 3.40.9 / GDAL 3.11.3 / 8 provider 668 算法；处理统计与 numpy 差 ≤3.1e‑5；离屏出图 | [`QGIS.md`](QGIS.md) |
+| 真实数据集构建 | ✅ FuXi 官方 ERA5 初值 → 完整 Aurora `Batch`（721×1440×13 层，含物理范围硬断言） | [`WX_MODELS.md`](WX_MODELS.md) §6.1 |
+| 模型 → 游戏的桥 | ✅ `world_slice.py` 输出「地点×日」天气事实（12 个真实站点），影响标记自带规则 | [`weather_facts_sample.json`](verification/weather_facts_sample.json) |
+| 权重获取工具 | ✅ 分段并发 + sha256 + 断点续传；token 不对第三方镜像发 | [`WX_MODELS.md`](WX_MODELS.md) §3 |
+
+### 进行中
+
+- **FuXi‑2.1 推理**：`fuxi-2.1.pt2` 下到 31%（晚高峰线路 3–240 KB/s），`fetch_all.ps1` 已脱 shell 常驻重试。
+- **Aurora 1.3 B（finetuned）**：5.0 GB 权重待下；当前跑通的是 112.8 M 调试权重（0.45° 网格）。
+
+### 关键结论
+
+1. **Arc A750 用不上**：没有 CUDA，两个模型都走 CPU。FuXi 官方 `inference.py` 是 CUDA-only，必须另写 runner。
+2. **上游样例与权重不匹配**：`aurora-0.25-small-pretrained-test-input.pickle` 是 400×800 / 4 层结量 / 无静态场，而同一目录的 checkpoint 要 5 层结量 + 3 静态场。解法是用真实数据重建完整 Batch，而不是改样例。
+3. **数据升级只差一个 CDS key**：游戏 canonical 月份 2026‑03 已是过去时，ERA5T 覆盖该月；拿到 key 就能把"真实世界"落到游戏自己的月份上。
 
 ## 已确认决策
 
