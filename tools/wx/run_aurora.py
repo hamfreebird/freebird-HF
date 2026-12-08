@@ -61,7 +61,11 @@ KEEP_ATMOS = (("z", 500), ("t", 850), ("q", 850))
 
 
 def _peak_rss_mb() -> float | None:
-    """Peak working set of this process, in MiB (Windows only)."""
+    """Peak working set of this process, in MiB (Windows only).
+
+    ``GetProcessMemoryInfo`` rejects the ``GetCurrentProcess()`` pseudo-handle
+    (it returns 0), so open a real handle with query rights first.
+    """
     if platform.system() != "Windows":
         return None
     import ctypes
@@ -82,15 +86,24 @@ def _peak_rss_mb() -> float | None:
             ("PrivateUsage", ctypes.c_size_t),
         ]
 
-    counters = PROCESS_MEMORY_COUNTERS_EX()
-    counters.cb = ctypes.sizeof(counters)
-    handle = ctypes.windll.kernel32.GetCurrentProcess()
-    ok = ctypes.windll.psapi.GetProcessMemoryInfo(
-        handle, ctypes.byref(counters), counters.cb
+    PROCESS_QUERY_INFORMATION, PROCESS_VM_READ = 0x0400, 0x0010
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    handle = k32.OpenProcess(
+        PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, k32.GetCurrentProcessId()
     )
-    if not ok:
+    if not handle:
         return None
-    return round(counters.PeakWorkingSetSize / (1024 * 1024), 1)
+    try:
+        counters = PROCESS_MEMORY_COUNTERS_EX()
+        counters.cb = ctypes.sizeof(counters)
+        if not psapi.GetProcessMemoryInfo(
+            wintypes.HANDLE(handle), ctypes.byref(counters), counters.cb
+        ):
+            return None
+        return round(counters.PeakWorkingSetSize / (1024 * 1024), 1)
+    finally:
+        k32.CloseHandle(handle)
 
 
 def pick_class(model: str) -> type:
@@ -205,35 +218,64 @@ def save_fields(pred: Batch, path: Path) -> dict:
 
 
 def infer_vars_from_checkpoint(ckpt: Path) -> dict:
-    """Read the variable sets straight out of the checkpoint's embedding keys.
+    """Derive the model's variable sets from its token-embedding weights.
 
-    ``encoder.surf_token_embeds.weights.<var>`` exists for every surface *and*
-    static variable, and ``encoder.atmos_token_embeds.weights.<var>`` for every
-    pressure-level variable.  Building the model from these instead of class
-    defaults is what lets one runner serve both the 13-level 1.3 B model and the
-    7-level debug checkpoint.
+    Two checkpoint layouts exist in the wild and both appear here:
+
+    * grouped -- ``encoder.surf_token_embeds.weight`` of shape
+      ``(embed, n_vars, n_history, patch, patch)``.  The variable *names* are not
+      in the keys at all, so only the counts are recoverable; we then check the
+      counts against the class defaults and use the defaults.
+    * per-variable -- ``encoder.surf_token_embeds.weights.<name>``, from which the
+      names are directly readable.
+
+    Either way this refuses to guess: a count that does not match the defaults
+    stops the run with the numbers printed.
     """
     state = torch.load(str(ckpt), map_location="cpu", weights_only=True)
-    surf_like, atmos = set(), set()
-    for key in state:
-        parts = key.split(".")
-        if len(parts) >= 5 and parts[1] == "surf_token_embeds" and parts[3] == "weights":
-            surf_like.add(parts[4])
-        elif len(parts) >= 5 and parts[1] == "atmos_token_embeds" and parts[3] == "weights":
-            atmos.add(parts[4])
-    surf = tuple(v for v in KNOWN_SURF if v in surf_like)
-    static = tuple(v for v in KNOWN_STATIC if v in surf_like)
-    unknown = surf_like - set(surf) - set(static)
-    if unknown:
-        raise SystemExit(f"checkpoint has surface variables this runner does not know: {unknown}")
-    if not surf:
-        raise SystemExit(f"no surface variables found in {ckpt}")
+    keys = {k[4:] if k.startswith("net.") else k for k in state}
+    surf_n = atmos_n = None
+    per_var_surf: set[str] = set()
+    per_var_atmos: set[str] = set()
+    for k in keys:
+        if k.startswith("encoder.surf_token_embeds"):
+            shape = state[("net." + k) if ("net." + k) in state else k].shape
+            if k.endswith(".weight") and len(shape) == 5:
+                surf_n = int(shape[1])
+            elif ".weights." in k:
+                per_var_surf.add(k.rsplit(".", 1)[-1])
+        elif k.startswith("encoder.atmos_token_embeds"):
+            shape = state[("net." + k) if ("net." + k) in state else k].shape
+            if k.endswith(".weight") and len(shape) == 5:
+                atmos_n = int(shape[1])
+            elif ".weights." in k:
+                per_var_atmos.add(k.rsplit(".", 1)[-1])
     del state
-    return {
-        "surf_vars": surf,
-        "static_vars": static,
-        "atmos_vars": tuple(sorted(atmos)),
-    }
+
+    default_surf, default_static, default_atmos = (
+        ("2t", "10u", "10v", "msl"), ("lsm", "z", "slt"), ("z", "u", "v", "t", "q"),
+    )
+
+    if per_var_surf or per_var_atmos:
+        surf = tuple(v for v in KNOWN_SURF if v in per_var_surf)
+        static = tuple(v for v in KNOWN_STATIC if v in per_var_surf)
+        unknown = per_var_surf - set(surf) - set(static)
+        if unknown:
+            raise SystemExit(f"checkpoint has surface variables this runner does not know: {unknown}")
+        return {"surf_vars": surf, "static_vars": static,
+                "atmos_vars": tuple(sorted(per_var_atmos))}
+
+    want_surf = len(default_surf) + len(default_static)
+    want_atmos = len(default_atmos)
+    if surf_n != want_surf or atmos_n != want_atmos:
+        raise SystemExit(
+            f"checkpoint layout not understood: surf-like channels={surf_n} "
+            f"(defaults need {want_surf} = {len(default_surf)} surf + {len(default_static)} static), "
+            f"atmos channels={atmos_n} (defaults need {want_atmos})"
+        )
+    print(f"[aurora] checkpoint layout: grouped, {surf_n} surface+static / {atmos_n} atmos channels "
+          f"-> using default variable table")
+    return {"surf_vars": default_surf, "static_vars": default_static, "atmos_vars": default_atmos}
 
 
 def build_model(cls: type, ckpt: Path) -> Aurora:

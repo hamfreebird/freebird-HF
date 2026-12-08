@@ -57,6 +57,11 @@ _REF_LINE = re.compile(r"^\s*(\S+):\s+(-?\d+\.\d+)\s+~\s+(-?\d+\.\d+)\s*$")
 
 
 def _peak_rss_mb() -> float | None:
+    """Peak working set of this process, in MiB (Windows only).
+
+    ``GetProcessMemoryInfo`` rejects the ``GetCurrentProcess()`` pseudo-handle,
+    so open a real handle with query rights first.
+    """
     if platform.system() != "Windows":
         return None
     import ctypes
@@ -72,12 +77,22 @@ def _peak_rss_mb() -> float | None:
             ("PrivateUsage", ctypes.c_size_t),
         ]
 
-    c = PMC()
-    c.cb = ctypes.sizeof(c)
-    ok = ctypes.windll.psapi.GetProcessMemoryInfo(
-        ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(c), c.cb
+    PROCESS_QUERY_INFORMATION, PROCESS_VM_READ = 0x0400, 0x0010
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    handle = k32.OpenProcess(
+        PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, k32.GetCurrentProcessId()
     )
-    return round(c.PeakWorkingSetSize / (1024 * 1024), 1) if ok else None
+    if not handle:
+        return None
+    try:
+        c = PMC()
+        c.cb = ctypes.sizeof(c)
+        if not psapi.GetProcessMemoryInfo(wintypes.HANDLE(handle), ctypes.byref(c), c.cb):
+            return None
+        return round(c.PeakWorkingSetSize / (1024 * 1024), 1)
+    finally:
+        k32.CloseHandle(handle)
 
 
 def load_reference_ranges(log_path: Path) -> list[dict[str, tuple[float, float]]]:

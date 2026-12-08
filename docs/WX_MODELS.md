@@ -245,19 +245,52 @@ next state = out ; 本次预报 = out[:, -1]
 | 层结通道数 | `atmos_token_embeds.weight` 第 2 维 = **5**（z/u/v/t/q） | 只有 **4**（u/v/t/q，缺 z） |
 | 网格 | 0.25°（721×1440） | **0.45°（400×800）**，7 层 |
 
-也就是说这份调试样例不能直接喂给这份调试权重。`run_aurora.py` 现在会读 checkpoint 里的嵌入键反推变量表，并在不匹配时打印双方变量名而不是抛 `KeyError`。**这正是最后改用 1.3 B finetuned + 自建真实初值的直接原因。**
+也就是说这份调试样例**不能直接**喂给这份调试权重。`run_aurora.py` 现在会从 checkpoint 的嵌入张量反推通道数与变量表（分组嵌入只能拿到数量，逐变量嵌入才能拿到名字），数量对不上时直接报错并打印双方数字，而不是在编码器深处抛 `KeyError`。
 
-### 6.4 进度
+绕开的办法不是"改造样例"，而是**用真实数据重建一份完整 Batch**（§6.1）：真实 ERA5 提供 4 个地面量 + 5 个层结量（含 `z`），`aurora-0.25-static.pickle` 提供 3 个静态场（`z`/`lsm`/`slt`）。这样小权重就能在它期望的 400×800 网格上跑起来——§6.4 就是这么做的。1.3 B finetuned 权重仍然要单独下（5.0 GB），它才是 0.25° 的正式模型。
+
+### 6.4 Aurora（已跑通 ✅）
+
+用 §6.1 的真实初值跑 1.3 B 之前的调试权重 `aurora-0.25-small-pretrained.ckpt`（112.8 M 参数）。因为这份权重是分组嵌入、且官方样例只覆盖 400×800 网格，运行方式是**把真实初值重采样到 0.45°**（`--regrid 0.45`，`Batch.crop(4)` 再把 401 行削到 400）。
+
+```text
+[aurora] torch 2.15.0+cpu | threads=6 | cuda=False
+[aurora] checkpoint aurora-0.25-small-pretrained.ckpt (451 MB)
+[aurora] regridded to 0.45 deg
+[aurora] input init_2024092900.nc: [1, 2, 401, 800] torch.float32 grid=[401, 800] levels=13
+[aurora] valid time ['2024-09-29 00:00:00']
+[aurora] checkpoint layout: grouped, 7 surface+static / 5 atmos channels -> using default variable table
+[aurora] model ready on cpu in 8.1s, 112.8M params
+[aurora] step 1/2 valid=2024-09-29 06:00:00 t2m=280.28 K (13.1s elapsed)
+[aurora] step 2/2 valid=2024-09-29 12:00:00 t2m=280.50 K (26.3s elapsed)
+[aurora] done: 2 step(s) in 26.3s (13.2s/step), peak RSS 5532.0 MB
+```
+
+**物理合理性检验**（`tools/wx/check_forecast.py`，6 h 预报 vs 自身初值；预报必须贴着分析场，否则就是归一化或变量顺序错了）：
+
+| 字段 | 偏差 | RMSE | 最大局地变化 | 空间相关 |
+|---|---:|---:|---:|---:|
+| `2t` 2 m 气温 | +0.199 K | **2.441 K** | 21.8 K | **0.99305** |
+| `msl` 海平面气压 | −12.4 Pa | 288.3 Pa | 2282.5 Pa | 0.97008 |
+| `z500` 位势高度 | −1.51 m²/s² | —— | 1677.0 m²/s² | 0.99744 |
+| `t850` 850 hPa 温度 | −0.056 K | —— | 16.3 K | 0.99535 |
+
+2 m 气温 6 小时 RMSE **2.4 K**、相关 0.993，对一份"只能用于调试"的权重来说是合理量级；气压的最大局地差 2282 Pa 来自一个正在加深/移动的低压中心，属于 6 h 尺度的正常演变，不是数值漂移。第 2 步（12:00Z）气温 208.4–316.4 K，仍在物理范围内。
+
+**代价**：0.45° 网格、112.8 M 参数下 **13.2 s/步**、峰值内存 **5.5 GB**。按这个比例，1.3 B 参数在 0.25°（4 倍格点、12 倍参数）上单步会显著更重，这也是 §5.1 默认 `--steps 1` 且提供 `--regrid` 的原因。
+
+### 6.5 进度
 
 | 项 | 状态 |
 |---|---|
-| 权重下载器（`fetch_models.py`） | ✅ 已下载并 sha256 校验 ~2.2 GB（Aurora 调试权重、官方样例、FuXi 初值与归一化参数） |
-| 真实 ERA5 → Aurora Batch | ✅ 见 §6.1 |
-| QGIS 工具链 | ✅ 见 [`QGIS.md`](QGIS.md) |
-| FuXi‑2.1 推理 | ⏳ 等 `fuxi-2.1.pt2`（已下 0.9/3.9 GB） |
-| Aurora 1.3 B 推理 | ⏳ 等 `aurora-0.25-finetuned.ckpt`（5.0 GB） |
+| 权重下载器（`fetch_models.py` / `fetch_all.ps1`） | ✅ 已下载并 sha256 校验 ~2.4 GB |
+| 真实 ERA5 → Aurora Batch | ✅ §6.1 |
+| QGIS 工具链 | ✅ §6.2 |
+| **Aurora 推理** | ✅ §6.4（调试权重，真实初值，物理检验通过） |
+| FuXi‑2.1 推理 | ⏳ 等 `fuxi-2.1.pt2`（30%，日志 `local_assets/wx_download.log`） |
+| Aurora 1.3 B（finetuned） | ⏳ 等 5.0 GB 权重 |
 
-**为什么慢**：不是脚本的问题，是线路。同一晚实测 hf-mirror 单流 563 KB/s、6 连接 826 KB/s，但 19:40 之后跌到 **3 KB/s**（晚高峰拥塞），偶发 429。下载器是断点续传的，脚本会一直重试直到拿齐；本节会在实跑完成后更新为真实步长、耗时与峰值内存，并用 FuXi 官方 `infer_log.txt` 里的逐通道 min/max 做**数值比对**（解析器已对 40 步 × 85 通道验证可用）。
+**为什么慢**：不是脚本的问题，是线路。同一晚实测 hf-mirror 单流 563 KB/s、6 连接 826 KB/s，但 19:40 之后跌到 **3–240 KB/s**（晚高峰拥塞），偶发 429。下载器断点续传，`fetch_all.ps1` 会一直重试直到拿齐。FuXi 这一项跑完后，本节会补上**与官方 `infer_log.txt` 逐通道 min/max 的数值比对**——解析器已对 40 步 × 85 通道验证可用，de-normalisation 也与独立实现逐位一致（`max|diff| = 0`）。
 
 ---
 

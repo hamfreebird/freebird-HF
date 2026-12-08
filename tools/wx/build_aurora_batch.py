@@ -105,9 +105,12 @@ def main(argv: list[str] | None = None) -> int:
     if phys.shape[-2:] != (721, 1440):
         raise SystemExit(f"unexpected grid {phys.shape[-2:]}, expected (721, 1440)")
 
-    # FuXi frames are ordered (t-6h, t).
+    # Aurora's ``Metadata.time`` is documented as "for every batch element, the
+    # time" -- one entry per batch item, i.e. the analysis time of the most
+    # recent frame.  The two history frames live in the tensors, not here; two
+    # entries make the decoder index past the end of the lead-time tensor.
     init = datetime.strptime(args.init, "%Y%m%d%H")
-    times = (init - timedelta(hours=6), init)
+    times = (init,)
 
     surf_vars = {}
     for aurora_name, fuxi_name in SURF_FROM_FUXI.items():
