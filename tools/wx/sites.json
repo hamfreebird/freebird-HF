@@ -1,0 +1,18 @@
+{
+  "schema": "freebird-weather-facts-sites/1",
+  "note": "Real places, used to sample forecast grids at the sites the world slice reports on. Deliberately spread across climate regimes so one forecast exercises heat, cold, gale, monsoon rain and polar-night style low insolation. Longitudes may be given in -180..180 or 0..360 form; the sampler normalises.",
+  "sites": [
+    { "id": "beijing",   "name": "北京",   "country": "CN", "lat": 39.90,  "lon": 116.41 },
+    { "id": "shanghai",  "name": "上海",   "country": "CN", "lat": 31.23,  "lon": 121.47 },
+    { "id": "tokyo",     "name": "东京",   "country": "JP", "lat": 35.68,  "lon": 139.69 },
+    { "id": "singapore", "name": "新加坡", "country": "SG", "lat": 1.35,   "lon": 103.82 },
+    { "id": "mumbai",    "name": "孟买",   "country": "IN", "lat": 19.08,  "lon": 72.88 },
+    { "id": "cairo",     "name": "开罗",   "country": "EG", "lat": 30.04,  "lon": 31.24 },
+    { "id": "lagos",     "name": "拉各斯", "country": "NG", "lat": 6.52,   "lon": 3.38 },
+    { "id": "london",    "name": "伦敦",   "country": "GB", "lat": 51.51,  "lon": -0.13 },
+    { "id": "moscow",    "name": "莫斯科", "country": "RU", "lat": 55.76,  "lon": 37.62 },
+    { "id": "newyork",   "name": "纽约",   "country": "US", "lat": 40.71,  "lon": -74.01 },
+    { "id": "saopaulo",  "name": "圣保罗", "country": "BR", "lat": -23.55, "lon": -46.63 },
+    { "id": "sydney",    "name": "悉尼",   "country": "AU", "lat": -33.87, "lon": 151.21 }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "qgis_root": "H:\\Program Files\\QGIS 3.40.9",
+  "when": "2026-12-08T19:24:33+0800",
+  "steps": {
+    "versions": {
+      "qgis_process": {
+        "exit": 0,
+        "line": "QGIS 3.40.9-Bratislava 'Bratislava' (69fa2ab303)"
+      },
+      "qgis_bin": {
+        "exit": 0,
+        "line": "QGIS 3.40.9-Bratislava 'Bratislava' (69fa2ab303)"
+      },
+      "gdalinfo": {
+        "exit": 0,
+        "line": "GDAL 3.11.3 \"Eganville\", released 2025/07/12"
+      },
+      "ogrinfo": {
+        "exit": 0,
+        "line": "GDAL 3.11.3 \"Eganville\", released 2025/07/12"
+      },
+      "pyqgis": {
+        "exit": 0,
+        "line": "qgis 3.40.9-Bratislava"
+      }
+    },
+    "pyqgis_lines": [
+      "qgis 3.40.9-Bratislava",
+      "qt 5.15.13",
+      "python 3.12.11",
+      "gdal ?"
+    ],
+    "providers": {
+      "plugins_exit": 0,
+      "plugins_stdout": "Available plugins\n(* indicates loaded plugins which implement Processing providers)\n\n* grassprovider\n* processing",
+      "providers": [
+        "QGIS (3D)",
+        "GDAL",
+        "GRASS",
+        "Models",
+        "QGIS (native c++)",
+        "QGIS (PDAL)",
+        "QGIS",
+        "Scripts"
+      ],
+      "algorithm_count": 668,
+      "algorithm_sample": [
+        "3d:tessellate",
+        "gdal:aspect",
+        "gdal:assignprojection",
+        "gdal:buffervectors",
+        "gdal:buildvirtualraster",
+        "gdal:buildvirtualvector",
+        "gdal:cliprasterbyextent",
+        "gdal:cliprasterbymasklayer"
+      ],
+      "list_seconds": 2.49
+    },
+    "ascii_grid": {
+      "path": "<repo>\\local_assets\\qgis_work\\field.asc",
+      "ncols": 1440,
+      "nrows": 721,
+      "cell": 0.25,
+      "xll": -0.125,
+      "yll": -90.125,
+      "bytes": 9344259
+    },
+    "gdal_translate": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "geotiff": {
+      "bytes": 4157670,
+      "size": [
+        1440,
+        721
+      ],
+      "crs": "GEOGCRS[\"WGS 84\",\n    ENSEMBLE[\"World Geodetic System 1984 ensemble\",\n        MEMBER[\"World Geodetic System 1984 (Transi",
+      "origin_bbox": [
+        -0.125,
+        90.125
+      ]
+    },
+    "numpy_stats": {
+      "min": 207.57041931152344,
+      "max": 315.8822326660156,
+      "mean": 280.2814025878906,
+      "count": 1038240
+    },
+    "processing_statistics": {
+      "exit": 0,
+      "seconds": 2.66,
+      "results": {
+        "COUNT": 1038240,
+        "MAX": 315.8822021484375,
+        "MEAN": 280.2813766548861,
+        "MIN": 207.57040405273438,
+        "RANGE": 108.31179809570312,
+        "STD_DEV": 21.199095197840805,
+        "SUM": 290999336.49816895,
+        "SUM_OF_SQUARES": 466586306.41227996
+      },
+      "stderr": ""
+    },
+    "processing_vs_numpy": {
+      "count_equal": true,
+      "min_delta": -1.5e-05,
+      "max_delta": -3.1e-05,
+      "mean_delta": -2.6e-05,
+      "pass": true
+    },
+    "pyqgis_render": {
+      "exit": 0,
+      "seconds": 1.69,
+      "result": {
+        "ok": true,
+        "raster": "<repo>\\local_assets\\qgis_work\\field.tif",
+        "png": "docs\\verification\\qgis_render.png",
+        "png_bytes": 820536,
+        "size": [
+          1440,
+          720
+        ],
+        "extent": [
+          -0.125,
+          -90.125,
+          359.875,
+          90.125
+        ],
+        "crs": "EPSG:4326",
+        "band_min": 207.57040405273438,
+        "band_max": 315.8822021484375,
+        "qgis_version": "3.40.9",
+        "qt_version": "5.15.13",
+        "renderer": "QgsMapRendererParallelJob"
+      },
+      "stderr": ""
+    }
+  },
+  "checks": {
+    "versions": "PASS",
+    "providers": "PASS (668 algorithms, 8 providers)",
+    "geotiff": "PASS",
+    "processing": "PASS matches numpy (count=1038240)",
+    "render": "PASS (820536 bytes PNG)"
+  },
+  "verdict": "PASS"
+}

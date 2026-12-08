@@ -11,5 +11,21 @@
 /docs/verification/*.wav
 /docs/verification/*.mp3
 
+# ---- model weights and derived weather data (never commit) ----
+# The Aurora and FuXi-2.1 checkpoints are gigabytes each and are fetched on
+# demand by tools/wx/fetch_models.py; see docs/WX_MODELS.md. These patterns are
+# belt-and-braces on top of /local_assets/ so a stray copy anywhere in the tree
+# still cannot be staged.
+*.ckpt
+*.pt2
+*.pth
+*.onnx
+*.safetensors
+*.chunk[0-9]*
+*.chunk*.tmp
+*.part
+/.hf_token
+/hf-cache/
+
 __pycache__/
 *.pyc

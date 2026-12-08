@@ -20,6 +20,8 @@
 | 文档 | 内容 | 适合谁 |
 |---|---|---|
 | [`docs/GAME_LOGIC.md`](docs/GAME_LOGIC.md) | **下一版游戏逻辑基线**：主菜单/暂停、单窗口嵌入页、QSL 申请与解锁、240 台/波段/日、架空世界 | 做下一版的人，先读这篇 |
+| [`docs/WX_MODELS.md`](docs/WX_MODELS.md) | **真实气候基础模型接入**：Aurora + FuXi-2.1 的获取、运行与验证；权重不入库 | 要真实天气驱动世界的人 |
+| [`docs/QGIS.md`](docs/QGIS.md) | **QGIS 工具链验证**：版本、处理引擎、GDAL/PROJ、PyQGIS 离屏渲染 | 做世界地图/空间分析的人 |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | 完整设计基线：玩法、世界、2D 场景、DSP、内容、UI、架构、风险 | DSP/传播/内容参考；旧规则冲突以 GAME_LOGIC 为准 |
 | [`docs/SIGNAL_MODEL.md`](docs/SIGNAL_MODEL.md) | 信号/传播/噪声/解调的数学与参数标定 | 实现 DSP 的人 |
 | [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md) | 音乐、新闻、TTS、QSO、CW 的生产流程与版权边界 | 做内容的人 |
