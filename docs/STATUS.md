@@ -15,6 +15,8 @@
 | 真实数据集构建 | ✅ 真实 ERA5 初值 → 完整 Aurora `Batch`（721×1440×13 层，含物理范围硬断言），落在 `local_assets/wx_runs/init_2024092900.nc` | [`WX_MODELS.md`](WX_MODELS.md) §6.1 |
 | 模型 → 游戏的桥 | ✅ `world_slice.py` 输出「地点×日」天气事实（12 个真实站点） | [`weather_facts_sample.json`](verification/weather_facts_sample.json) |
 | 权重获取工具 | ✅ 分段并发 + sha256 + 断点续传；token 不对第三方镜像发 | [`WX_MODELS.md`](WX_MODELS.md) §3 |
+| **世界地理矢量数据** | ✅ 10 个图层：11 政体、1420 陆地、1428 海岸线、48 城市、40 台站、9 地形、6 咽喉、18 河流、2 湖泊、400 条电路 | [`GEODATA.md`](GEODATA.md) |
+| **短波传播计算** | ✅ dvoacap（ITU-R P.533）算 400 条电路 × 24 小时；服务概率随距离从 99% 单调降到 2.9% | [`GEODATA.md`](GEODATA.md) §3.3 |
 
 ### 范围调整（2026-12-09）
 

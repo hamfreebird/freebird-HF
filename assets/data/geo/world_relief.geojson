@@ -1,0 +1,22 @@
+{
+"type": "FeatureCollection",
+"name": "world_relief",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "feature": "苍梧山脉", "kind": "range", "elev_m": 6820.0, "note": "东华西部；稀土、冰川", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 93.5, 35.5 ] } },
+{ "type": "Feature", "properties": { "feature": "高岭山脉", "kind": "range", "elev_m": 8611.0, "note": "东华—南亚边界；高岭山口", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 86.9, 28.0 ] } },
+{ "type": "Feature", "properties": { "feature": "铁脊山脉", "kind": "range", "elev_m": 4810.0, "note": "欧罗巴；滑雪、隧道", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 6.86, 45.83 ] } },
+{ "type": "Feature", "properties": { "feature": "北脊山脉", "kind": "range", "elev_m": 5642.0, "note": "北陆；东西分界", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 42.44, 43.35 ] } },
+{ "type": "Feature", "properties": { "feature": "银脊山脉", "kind": "range", "elev_m": 6962.0, "note": "南新；铜、锂", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ -70.01, -32.65 ] } },
+{ "type": "Feature", "properties": { "feature": "南角山脉", "kind": "range", "elev_m": 2300.0, "note": "阿非利加南端；葡萄酒", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 29.5, -29.3 ] } },
+{ "type": "Feature", "properties": { "feature": "霞峰", "kind": "volcano", "elev_m": 3776.0, "note": "日升圣山；登山季 7–9 月", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 138.73, 35.36 ] } },
+{ "type": "Feature", "properties": { "feature": "卡瓦火山", "kind": "volcano", "elev_m": 2480.0, "note": "南洋珊瑚群岛；3/12 喷发 VEI 3", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 105.4, -6.1 ] } },
+{ "type": "Feature", "properties": { "feature": "高岭山口", "kind": "pass", "elev_m": 4200.0, "note": "东华—南亚唯一全年通车口岸", "layer": "peaks", "width_km": null }, "geometry": { "type": "Point", "coordinates": [ 85.9, 28.1 ] } },
+{ "type": "Feature", "properties": { "feature": "南洋海峡", "kind": "strait", "elev_m": null, "note": "大沧洋↔南沧洋；全球 28% 贸易", "layer": "chokepoints", "width_km": 2.8 }, "geometry": { "type": "Point", "coordinates": [ 103.6, 1.2 ] } },
+{ "type": "Feature", "properties": { "feature": "新月运河", "kind": "canal", "elev_m": null, "note": "西沧洋↔南沧洋；人工", "layer": "chokepoints", "width_km": 193.0 }, "geometry": { "type": "Point", "coordinates": [ 32.55, 30.5 ] } },
+{ "type": "Feature", "properties": { "feature": "新大陆地峡运河", "kind": "canal", "elev_m": null, "note": "大沧洋↔西沧洋；人工", "layer": "chokepoints", "width_km": 82.0 }, "geometry": { "type": "Point", "coordinates": [ -79.7, 9.1 ] } },
+{ "type": "Feature", "properties": { "feature": "北寒航道", "kind": "route", "elev_m": null, "note": "北寒洋沿岸；8–10 月通航", "layer": "chokepoints", "width_km": 5600.0 }, "geometry": { "type": "Point", "coordinates": [ 110.0, 74.0 ] } },
+{ "type": "Feature", "properties": { "feature": "南角航道", "kind": "route", "elev_m": null, "note": "阿非利加南端；运河替代", "layer": "chokepoints", "width_km": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 20.0, -40.0 ] } },
+{ "type": "Feature", "properties": { "feature": "珊瑚海峡", "kind": "strait", "elev_m": null, "note": "南洋海↔南沧洋；备用通道", "layer": "chokepoints", "width_km": 60.0 }, "geometry": { "type": "Point", "coordinates": [ 105.5, 8.0 ] } }
+]
+}
