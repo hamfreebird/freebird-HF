@@ -29,3 +29,8 @@
 
 __pycache__/
 *.pyc
+
+# ---- credentials (never commit) ----
+/.cdsapirc
+**/.cdsapirc
+/.hf_token
