@@ -58,7 +58,6 @@ function Log([string]$m) {
 
 # The only files this project needs, with the exact sizes the Hub publishes.
 $targets = @(
-    @{ Repo = 'tpys/fuxi-2.1';       Path = (Join-Path $ModelsDir 'fuxi-2.1\fuxi-2.1.pt2');                    Bytes = 3949938963; Include = 'fuxi-2.1.pt2';      Dest = (Join-Path $ModelsDir 'fuxi-2.1') },
     @{ Repo = 'microsoft/aurora';    Path = (Join-Path $ModelsDir 'aurora\aurora-0.25-finetuned.ckpt');        Bytes = 5038339714; Include = 'aurora-0.25-finetuned.ckpt'; Dest = (Join-Path $ModelsDir 'aurora') }
 )
 

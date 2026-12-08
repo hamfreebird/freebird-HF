@@ -48,7 +48,7 @@ GIS 工具链的失败方式很少是"打不开"，更多是：
 
 ## 3. 结果
 
-验证用的不是合成数据，而是**真实 ERA5 场**：由 `tools/wx/build_aurora_batch.py` 从 FuXi 的官方初值还原出的 2024‑09‑29 00Z 2 m 气温（721×1440，0.25°）。
+验证用的不是合成数据，而是**真实 ERA5 分析场**：`local_assets/wx_runs/init_2024092900.nc` 里的 2024‑09‑29 00Z 2 m 气温（721×1440，0.25°），由真实 ERA5 初值构建成的 Aurora `Batch`。
 
 ```text
 [qgis] versions
@@ -88,9 +88,9 @@ GIS 工具链的失败方式很少是"打不开"，更多是：
 ```powershell
 $py = "local_assets\.venv-wx\Scripts\python.exe"
 
-# 用一张真实预报场验证（先把 lat/lon 规则格点写成 NetCDF）
+# 用一张真实预报场验证（lat/lon 规则格点）
 & $py tools\wx\verify_qgis.py `
-    --field local_assets\wx_runs\fuxi\001.nc --var t2m `
+    --field local_assets\wx_runs\init_2024092900.nc --var 2t `
     --report docs\verification\qgis_verify.json `
     --png    docs\verification\qgis_render.png `
     --gui
@@ -105,11 +105,11 @@ $py = "local_assets\.venv-wx\Scripts\python.exe"
 QGIS 不是为了出图好看，而是这条链路的**落地点**：
 
 ```
-Aurora / FuXi-2.1  →  0.25° 预报场  →  world_slice.py（地点×日事实）
-                                          ↓
-                                     QGIS / GDAL
-                                          ↓
-                     影响分区图：热浪覆盖、暴雨落区、大风走廊
+Aurora  →  0.25° 预报场  →  world_slice.py（地点×日事实）
+                                ↓
+                           QGIS / GDAL
+                                ↓
+           影响分区图：热浪覆盖、暴雨落区、大风走廊
 ```
 
 `tools/wx/verify_qgis.py` 第 3 步做的正是"预报场 → 带投影的栅格"，第 4 步做的正是"在这个栅格上做空间统计"。也就是说，这次验证本身就是游戏世界地图管线的缩小版。

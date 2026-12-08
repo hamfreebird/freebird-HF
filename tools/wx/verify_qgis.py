@@ -20,7 +20,7 @@ The result is a machine-checked JSON report plus the PNG, committed under
 
 Run with the project venv (it only needs xarray/numpy to read the field):
 
-    python tools/wx/verify_qgis.py --field local_assets/wx_runs/fuxi/001.nc \\
+    python tools/wx/verify_qgis.py --field local_assets/wx_runs/init_2024092900.nc \\
         --var t2m --report docs/verification/qgis_verify.json
 """
 
@@ -151,9 +151,9 @@ def write_ascii_grid(values: np.ndarray, lats: np.ndarray, lons: np.ndarray, pat
 def load_field(path: Path, var: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Read one 2-D field, tolerating the naming of both writers in this repo.
 
-    ``run_fuxi.py``/``run_aurora.py`` write ``lat``/``lon`` with short variable
-    names (``t2m``, ``2t``); Aurora's own ``Batch.to_netcdf`` writes
-    ``latitude``/``longitude`` with ``surf_``/``atmos_`` prefixes.
+    ``run_aurora.py`` writes ``lat``/``lon`` with short variable names (``2t``,
+    ``t2m``); Aurora's own ``Batch.to_netcdf`` writes ``latitude``/``longitude``
+    with ``surf_``/``atmos_`` prefixes.
     """
     import xarray as xr
 

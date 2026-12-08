@@ -10,20 +10,21 @@
 |---|---|---|
 | Aurora 调试权重（112.8 M） | ✅ 真实 ERA5 初值跑通；2 m 气温 RMSE **2.44 K**、相关 0.993；13.2 s/步 | [`WX_MODELS.md`](WX_MODELS.md) §6.4 |
 | **Aurora 正式权重（1.3 B + LoRA）** | ✅ 真实 ERA5 初值跑通；2 m 气温 RMSE **2.38 K**、相关 0.9934；91.7 s/步、峰值 13.8 GB | [`WX_MODELS.md`](WX_MODELS.md) §6.4b |
-| 两个模型权重 | ✅ 全部逐字节校验（`fetch_all finished ok`），不入库 | [`WX_MODELS.md`](WX_MODELS.md) §3 |
+| Aurora 权重 | ✅ 逐字节校验，不入库 | [`WX_MODELS.md`](WX_MODELS.md) §3 |
 | QGIS 工具链验证 | ✅ QGIS 3.40.9 / GDAL 3.11.3 / 8 provider 668 算法；处理统计与 numpy 差 ≤3.1e‑5；离屏出图 | [`QGIS.md`](QGIS.md) |
-| 真实数据集构建 | ✅ FuXi 官方 ERA5 初值 → 完整 Aurora `Batch`（721×1440×13 层，含物理范围硬断言） | [`WX_MODELS.md`](WX_MODELS.md) §6.1 |
+| 真实数据集构建 | ✅ 真实 ERA5 初值 → 完整 Aurora `Batch`（721×1440×13 层，含物理范围硬断言），落在 `local_assets/wx_runs/init_2024092900.nc` | [`WX_MODELS.md`](WX_MODELS.md) §6.1 |
 | 模型 → 游戏的桥 | ✅ `world_slice.py` 输出「地点×日」天气事实（12 个真实站点） | [`weather_facts_sample.json`](verification/weather_facts_sample.json) |
 | 权重获取工具 | ✅ 分段并发 + sha256 + 断点续传；token 不对第三方镜像发 | [`WX_MODELS.md`](WX_MODELS.md) §3 |
 
-### 未达成
+### 范围调整（2026-12-09）
 
-- **FuXi‑2.1 推理：本机跑不动，已停止并留档。** 权重校验通过、`torch.export` 的三个 CUDA 绑定坑全部修通（设备元数据、反序列化设备校验、图内 `_assert_tensor_metadata`/`_to_copy`），模型能加载并开始前向；但全球 721×1440 网格在 CPU 上**累计 2.96 小时 CPU、0 步**，只有约 1 个核在动且权重被系统换出。子采样降网格也被归档自身的形状守卫挡住（`Guard failed: args_0.size()[3] == 721`）。详见 [`WX_MODELS.md`](WX_MODELS.md) §6.6。
-  可行路径：一块 CUDA 卡（官方 GPU 日志 0.19 s/步）、或用原始模型重新导出小网格版本。
+FuXi‑2.1 已**从本仓库移除**：它的 `.pt2` 只能吃 721×1440 全球网格（图内写死形状守卫），在本机 CPU 上单步超过 3 小时未完成，实测 2.96 小时 CPU、0 步。权重、`input.nc`、runner 与相关文档一并删除，**只保留 Aurora**。
+
+> 被删掉的 FuXi 初值 `input.nc` 曾是 Aurora 真实初值的来源；现在这条依赖已经断开——Aurora 的真实初值以构建好的 `local_assets/wx_runs/init_2024092900.nc` 形式保留，重新生成请走 `tools/wx/fetch_era5.py`（需要 CDS 的 ERA5 许可）。
 
 ### 关键结论
 
-1. **Arc A750 用不上**：没有 CUDA，两个模型都只能走 CPU；Aurora 可跑，FuXi 不可跑。
+1. **Arc A750 用不上**：没有 CUDA，Aurora 只能走 CPU（1.3 B 在 0.45° 上 91.7 s/步）。
 2. **上游样例与权重不匹配**：`aurora-0.25-small-pretrained-test-input.pickle` 是 400×800 / 4 层结量 / 无静态场，而 checkpoint 要 5 层结量 + 3 静态场。解法是用真实数据重建完整 Batch。
 3. **正式权重带 LoRA**：`aurora-0.25-finetuned.ckpt` 有 160 组适配器，必须 `use_lora=True`，否则几百行 `Unexpected key(s)`。
 4. **数据升级只差一次点击**：CDS key 已能认证，但 ERA5 数据集许可未接受（`403 required licences not accepted`）；接受后一条命令即可把游戏自己的 canonical 月份 2026‑03 接进来。key 存放在仓库外的 `~/.cdsapirc`，`.gitignore` 亦已拦截。

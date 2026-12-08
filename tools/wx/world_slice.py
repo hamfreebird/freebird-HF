@@ -17,7 +17,7 @@ percent, MJ/m2.  No silent unit mixing: every field name carries its unit.
 Usage
 -----
     python tools/wx/world_slice.py \\
-        --run local_assets/wx_runs/fuxi \\
+        --run local_assets/wx_runs/aurora_1p3b \\
         --sites tools/wx/sites.json \\
         --out local_assets/wx_runs/weather_facts.json
 """
@@ -36,8 +36,8 @@ import xarray as xr
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-#: Aurora and FuXi-2.1 name the same physical field differently; normalise on
-#: read so the aggregation code below only knows one vocabulary.
+#: Aurora's short names plus the common ERA5 aliases, so the same aggregation
+#: code can read a forecast dump, a raw ERA5 file, or anything else we add.
 NAME_MAP = {
     "2t": "t2m", "10u": "u10m", "10v": "v10m",
     "t2m": "t2m", "u10m": "u10m", "v10m": "v10m",
@@ -136,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         t = parse_time(st["valid_time"])
         for site in sites:
             iy = nearest_index(lat, site["lat"], descending)
-            # Longitudes may be 0..360 (FuXi) or -180..180.
+            # Longitudes may be 0..360 or -180..180.
             target = site["lon"] % 360.0
             ix = nearest_index(lon, target, False)
             rec = {
@@ -161,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
             if "msl" in v:
                 rec["msl_hpa"] = round(float(v["msl"][iy, ix]) / 100.0, 2)
             if "tp" in v:
-                # FuXi tp is a 6-hour accumulation in metres.
+                # tp arrives as a 6-hour accumulation in metres.
                 rec["precip_mm"] = round(float(v["tp"][iy, ix]) * 1000.0, 3)
             if "ssr" in v:
                 rec["ssr_mj_m2"] = round(float(v["ssr"][iy, ix]) / 1e6, 3)

@@ -3,9 +3,9 @@
 
 Why this exists
 ---------------
-The two model repositories this project depends on (``microsoft/aurora`` and
-``tpys/fuxi-2.1``) store their weights in Hugging Face *Xet* storage.  Measured
-on this host (2026-12-08, China Telecom uplink, 1 Gbit ceiling):
+``microsoft/aurora`` stores its weights in Hugging Face *Xet* storage, and the
+plain ``hf download`` path is unusable on this network.  Measured on this host
+(2026-12-08, China Telecom uplink, 1 Gbit ceiling):
 
     hf download (Xet client)          0 B/s      stalls on cas-server.xethub
     single HTTPS stream               52-90 KB/s
@@ -14,10 +14,14 @@ on this host (2026-12-08, China Telecom uplink, 1 Gbit ceiling):
     curl, 32 parallel byte ranges    1.23 MB/s
 
 So throughput here is dominated by per-connection throttling and barely by
-connection count past eight.  ``hf download`` would need ~2 days for FuXi; the
-fan-out below needs ~1.2 hours.  The Python ``requests`` transport, measured on
-the same host, reaches only 280 KB/s, so ``curl`` is the default transport and
-``requests`` is the fallback for hosts without curl.
+connection count past eight.  ``hf download`` would need ~2 days for the 5 GB
+checkpoint; the fan-out below needs ~2 hours.  The Python ``requests``
+transport, measured on the same host, reaches only 280 KB/s, so ``curl`` is the
+default transport and ``requests`` is the fallback for hosts without curl.
+
+Note that the mirror answers ``429`` above roughly a dozen concurrent ranges,
+which is why the default worker count is deliberately modest and the retry
+loop -- not concurrency -- supplies the resilience.
 
 What this tool guarantees
 -------------------------
@@ -31,9 +35,6 @@ Weights are large and must never enter git -- see ``.gitignore`` and
 Usage
 -----
     python tools/wx/fetch_models.py list microsoft/aurora
-    python tools/wx/fetch_models.py get tpys/fuxi-2.1 \\
-        --dest local_assets/models/fuxi-2.1 \\
-        --include "fuxi-2.1.pt2" --include "input.nc" --include "*.py"
     python tools/wx/fetch_models.py get microsoft/aurora \\
         --dest local_assets/models/aurora --include "aurora-0.25-*"
 """

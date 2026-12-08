@@ -319,8 +319,8 @@ def check_batch_compatible(model: Aurora, batch: Batch) -> None:
             f"static={tuple(sorted(batch.static_vars))} "
             f"atmos={tuple(sorted(batch.atmos_vars))}\n"
             f"  missing: {'; '.join(problems)}\n"
-            "  For real data use tools/wx/build_aurora_batch.py, which translates a "
-            "FuXi/ERA5 initial state into a complete Aurora batch."
+            "  For real data use tools/wx/fetch_era5.py, which builds a complete "
+            "Aurora batch straight from CDS ERA5 analyses."
         )
 
 
