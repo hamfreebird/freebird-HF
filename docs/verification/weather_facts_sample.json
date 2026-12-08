@@ -1,0 +1,315 @@
+{
+  "schema": "freebird-weather-facts/1",
+  "generated_from": "local_assets\\wx_runs\\aurora_small",
+  "source_model": "microsoft/aurora",
+  "init_time": "2024-09-29 00:00:00",
+  "step_hours": 6.0,
+  "grid": {
+    "nlat": 400,
+    "nlon": 800,
+    "lat_first": 90.0,
+    "lat_last": -89.55000305175781,
+    "lon_first": 0.0,
+    "lon_last": 359.54998779296875
+  },
+  "units": {
+    "t2m": "degC",
+    "ws10m": "m/s",
+    "precip": "mm/6h summed per day",
+    "rh": "percent",
+    "ssr": "MJ/m2 summed per day",
+    "msl": "hPa"
+  },
+  "impact_rules": {
+    "heat_stress": {
+      "rule": "t2m_max_degc >= 35",
+      "why": "人体热应激：日最高气温 ≥ 35 °C"
+    },
+    "freeze": {
+      "rule": "t2m_min_degc <= 0",
+      "why": "霜冻/道路结冰：日最低气温 ≤ 0 °C"
+    },
+    "gale": {
+      "rule": "ws10m_max_ms >= 10.8",
+      "why": "6 级及以上大风：10 m 风速 ≥ 10.8 m/s（蒲福 6 级下限）"
+    },
+    "heavy_rain": {
+      "rule": "precip_mm_day >= 50",
+      "why": "暴雨：24 h 累计降水 ≥ 50 mm（中国气象局暴雨量级）"
+    },
+    "humid_stress": {
+      "rule": "rh_mean_pct >= 85",
+      "why": "高湿闷热：日均相对湿度 ≥ 85 %"
+    },
+    "low_insolation": {
+      "rule": "ssr_mj_m2_day < 5",
+      "why": "寡照：日总太阳辐射 < 5 MJ/m²"
+    }
+  },
+  "sites": [
+    {
+      "id": "beijing",
+      "name": "北京",
+      "country": "CN",
+      "lat": 39.9,
+      "lon": 116.41,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 24.65,
+          "t2m_min_degc": 20.76,
+          "t2m_mean_degc": 22.7,
+          "ws10m_max_ms": 3.59,
+          "ws10m_mean_ms": 2.47,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "shanghai",
+      "name": "上海",
+      "country": "CN",
+      "lat": 31.23,
+      "lon": 121.47,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 28.7,
+          "t2m_min_degc": 25.68,
+          "t2m_mean_degc": 27.19,
+          "ws10m_max_ms": 5.21,
+          "ws10m_mean_ms": 4.43,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "tokyo",
+      "name": "东京",
+      "country": "JP",
+      "lat": 35.68,
+      "lon": 139.69,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 23.12,
+          "t2m_min_degc": 20.76,
+          "t2m_mean_degc": 21.94,
+          "ws10m_max_ms": 2.98,
+          "ws10m_mean_ms": 2.73,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "singapore",
+      "name": "新加坡",
+      "country": "SG",
+      "lat": 1.35,
+      "lon": 103.82,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 29.06,
+          "t2m_min_degc": 27.16,
+          "t2m_mean_degc": 28.11,
+          "ws10m_max_ms": 3.72,
+          "ws10m_mean_ms": 3.08,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "mumbai",
+      "name": "孟买",
+      "country": "IN",
+      "lat": 19.08,
+      "lon": 72.88,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 28.39,
+          "t2m_min_degc": 27.45,
+          "t2m_mean_degc": 27.92,
+          "ws10m_max_ms": 3.77,
+          "ws10m_mean_ms": 3.12,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "cairo",
+      "name": "开罗",
+      "country": "EG",
+      "lat": 30.04,
+      "lon": 31.24,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 33.01,
+          "t2m_min_degc": 24.45,
+          "t2m_mean_degc": 28.73,
+          "ws10m_max_ms": 4.96,
+          "ws10m_mean_ms": 3.96,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "lagos",
+      "name": "拉各斯",
+      "country": "NG",
+      "lat": 6.52,
+      "lon": 3.38,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 27.21,
+          "t2m_min_degc": 26.12,
+          "t2m_mean_degc": 26.66,
+          "ws10m_max_ms": 4.2,
+          "ws10m_mean_ms": 3.93,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "伦敦",
+      "country": "GB",
+      "lat": 51.51,
+      "lon": -0.13,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 12.98,
+          "t2m_min_degc": 9.11,
+          "t2m_mean_degc": 11.05,
+          "ws10m_max_ms": 7.49,
+          "ws10m_mean_ms": 5.93,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "moscow",
+      "name": "莫斯科",
+      "country": "RU",
+      "lat": 55.76,
+      "lon": 37.62,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 16.24,
+          "t2m_min_degc": 15.68,
+          "t2m_mean_degc": 15.96,
+          "ws10m_max_ms": 2.58,
+          "ws10m_mean_ms": 2.53,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "newyork",
+      "name": "纽约",
+      "country": "US",
+      "lat": 40.71,
+      "lon": -74.01,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 18.25,
+          "t2m_min_degc": 18.06,
+          "t2m_mean_degc": 18.15,
+          "ws10m_max_ms": 7.69,
+          "ws10m_mean_ms": 7.65,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "saopaulo",
+      "name": "圣保罗",
+      "country": "BR",
+      "lat": -23.55,
+      "lon": -46.63,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 20.63,
+          "t2m_min_degc": 14.65,
+          "t2m_mean_degc": 17.64,
+          "ws10m_max_ms": 3.6,
+          "ws10m_mean_ms": 3.05,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    },
+    {
+      "id": "sydney",
+      "name": "悉尼",
+      "country": "AU",
+      "lat": -33.87,
+      "lon": 151.21,
+      "days": [
+        {
+          "date": "2024-09-29",
+          "steps": 2,
+          "t2m_max_degc": 18.81,
+          "t2m_min_degc": 17.1,
+          "t2m_mean_degc": 17.95,
+          "ws10m_max_ms": 3.38,
+          "ws10m_mean_ms": 3.03,
+          "rh_mean_pct": null,
+          "precip_mm_day": null,
+          "ssr_mj_m2_day": null,
+          "impacts": []
+        }
+      ]
+    }
+  ]
+}

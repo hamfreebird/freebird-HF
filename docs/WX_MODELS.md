@@ -303,21 +303,20 @@ next state = out ; 本次预报 = out[:, -1]
     --sites tools\wx\sites.json --out local_assets\wx_runs\weather_facts.json
 ```
 
-产物 `weather_facts.json`（schema `freebird-weather-facts/1`）每个站点每天一条：
+产物 `weather_facts.json`（schema `freebird-weather-facts/1`）每个站点每天一条。下面这段是**真实产物**的片段（`aurora_small` 那次 2 步预报，12 个真实站点，见 [`verification/weather_facts_sample.json`](verification/weather_facts_sample.json)）：
 
 ```json
 {
-  "date": "2026-03-02",
-  "t2m_max_degc": 36.4, "t2m_min_degc": 24.1, "t2m_mean_degc": 29.8,
-  "ws10m_max_ms": 11.9, "rh_mean_pct": 87.2,
-  "precip_mm_day": 63.5, "ssr_mean_mj_m2_day": 12.4,
-  "impacts": [
-    {"id": "heat_stress", "rule": "t2m_max_degc >= 35"},
-    {"id": "gale",        "rule": "ws10m_max_ms >= 10.8"},
-    {"id": "heavy_rain",  "rule": "precip_mm_day >= 50"}
-  ]
+  "date": "2024-09-29",
+  "steps": 2,
+  "t2m_max_degc": 24.65, "t2m_min_degc": 20.76, "t2m_mean_degc": 22.7,
+  "ws10m_max_ms": 3.59, "ws10m_mean_ms": 2.47,
+  "rh_mean_pct": null, "precip_mm_day": null, "ssr_mj_m2_day": null,
+  "impacts": []
 }
 ```
+
+对应北京 2024‑09‑29。同一次运行里 12 个站点全部落在合理区间：新加坡 27.2–29.1 °C（热带、日较差小）、开罗 24.5–33.0 °C、伦敦 9.1–13.0 °C（秋）、悉尼 17.1–18.8 °C（南半球春）。这次没有触发任何影响标记——九月底的普通一天本来就该是空的；**`null` 表示该模型这次没提供这个通道**（Aurora 只给了 4 地面 + 3 层结量，没有 `tp`/`d2m`/`ssr`），而不是"算出来是 0"。FuXi 跑完才会补齐降水、湿度和辐射。
 
 设计上的两个决定：
 

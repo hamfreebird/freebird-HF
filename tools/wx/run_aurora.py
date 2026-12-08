@@ -180,7 +180,7 @@ def describe(batch: Batch) -> dict:
     }
 
 
-def save_fields(pred: Batch, path: Path) -> dict:
+def save_fields(pred: Batch, path: Path, init_time: str = "") -> dict:
     """Write a handful of 2-D fields (and their basic statistics) per step."""
     lat = pred.metadata.lat.detach().cpu().numpy()
     lon = pred.metadata.lon.detach().cpu().numpy()
@@ -189,6 +189,7 @@ def save_fields(pred: Batch, path: Path) -> dict:
         coords={"lat": ("lat", lat), "lon": ("lon", lon)},
         attrs={
             "valid_time": str(pred.metadata.time[0]),
+            "init_time": init_time,
             "rollout_step": pred.metadata.rollout_step,
             "source": "microsoft/aurora",
         },
@@ -377,12 +378,13 @@ def main(argv: Iterable[str] | None = None) -> int:
     n_params = sum(p.numel() for p in model.parameters())
     print(f"[aurora] model ready on {device} in {load_s:.1f}s, {n_params / 1e6:.1f}M params")
 
+    init_time = str(batch.metadata.time[0])
     records: list[dict] = []
     t_run = time.perf_counter()
     with torch.inference_mode():
         for i, pred in enumerate(rollout(model, batch, steps=args.steps), start=1):
             step_t = time.perf_counter()
-            stats = save_fields(pred, out / f"{i:03d}.nc")
+            stats = save_fields(pred, out / f"{i:03d}.nc", init_time)
             valid = str(pred.metadata.time[0])
             elapsed = time.perf_counter() - t_run
             print(f"[aurora] step {i}/{args.steps} valid={valid} "
