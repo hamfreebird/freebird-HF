@@ -298,11 +298,13 @@ def download_curl(
             def fetch(c: Chunk, out: Path) -> None:
                 tmp = out.with_suffix(out.suffix + ".tmp")
                 tmp.unlink(missing_ok=True)
-                # A hard wall-clock cap is the only thing that reliably breaks
-                # a range the mirror serves at a few KB/s: --speed-time does
-                # not fire while the trickle stays above the limit, and one
-                # hung range otherwise blocks the whole pass.
-                cap = max(90, min(420, int(c.length / (32 * 1024))))
+                # A hard wall-clock cap breaks a range the mirror serves at a
+                # trickle. It must be generous, though: the ranges here are
+                # ~25 MB, and at 60 KB/s that legitimately takes ~7 minutes.
+                # Capping at a few minutes made slow-but-alive ranges time out
+                # and restart from zero, which wasted more than it saved.
+                # Truly dead connections are caught by --speed-limit instead.
+                cap = max(300, min(3600, int(c.length / (8 * 1024))))
                 cmd = [
                     curl, "-sSL", "--fail",
                     # Retries are the outer pass loop's job; retrying inside
