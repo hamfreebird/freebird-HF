@@ -235,6 +235,10 @@ def infer_vars_from_checkpoint(ckpt: Path) -> dict:
     """
     state = torch.load(str(ckpt), map_location="cpu", weights_only=True)
     keys = {k[4:] if k.startswith("net.") else k for k in state}
+    # The finetuned checkpoint ships LoRA adapters for every attention block;
+    # loading it into a model built without LoRA fails with hundreds of
+    # "Unexpected key(s)" lines, so the flag is derived from the weights.
+    has_lora = any("lora_" in k for k in keys)
     surf_n = atmos_n = None
     per_var_surf: set[str] = set()
     per_var_atmos: set[str] = set()
@@ -264,7 +268,7 @@ def infer_vars_from_checkpoint(ckpt: Path) -> dict:
         if unknown:
             raise SystemExit(f"checkpoint has surface variables this runner does not know: {unknown}")
         return {"surf_vars": surf, "static_vars": static,
-                "atmos_vars": tuple(sorted(per_var_atmos))}
+                "atmos_vars": tuple(sorted(per_var_atmos)), "use_lora": has_lora}
 
     want_surf = len(default_surf) + len(default_static)
     want_atmos = len(default_atmos)
@@ -276,7 +280,8 @@ def infer_vars_from_checkpoint(ckpt: Path) -> dict:
         )
     print(f"[aurora] checkpoint layout: grouped, {surf_n} surface+static / {atmos_n} atmos channels "
           f"-> using default variable table")
-    return {"surf_vars": default_surf, "static_vars": default_static, "atmos_vars": default_atmos}
+    return {"surf_vars": default_surf, "static_vars": default_static,
+            "atmos_vars": default_atmos, "use_lora": has_lora}
 
 
 def build_model(cls: type, ckpt: Path) -> Aurora:

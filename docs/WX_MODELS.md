@@ -291,18 +291,43 @@ next state = out ; 本次预报 = out[:, -1]
 
 **代价**：0.45° 网格、112.8 M 参数下 **13.2 s/步**、峰值内存 **5.5 GB**。按这个比例，1.3 B 参数在 0.25°（4 倍格点、12 倍参数）上单步会显著更重，这也是 §5.1 默认 `--steps 1` 且提供 `--regrid` 的原因。
 
+### 6.4b 正式权重 1.3 B（finetuned）✅
+
+`aurora-0.25-finetuned.ckpt` 到位后（5.0 GB，`fetch_all.ps1` 逐字节校验通过）跑同一份真实初值：
+
+```text
+[aurora] checkpoint aurora-0.25-finetuned.ckpt (5038 MB)
+[aurora] regridded to 0.45 deg
+[aurora] checkpoint layout: grouped, 7 surface+static / 5 atmos channels -> using default variable table
+[aurora] model ready on cpu in 24.9s, 1259.2M params
+[aurora] step 1/1 valid=2024-09-29 06:00:00 t2m=280.22 K (91.7s elapsed)
+[aurora] done: 1 step(s) in 91.7s (91.7s/step), peak RSS 13817.7 MB
+```
+
+| 字段 | 偏差 | RMSE | 空间相关 | 对比调试权重 |
+|---|---:|---:|---:|---|
+| `2t` 2 m 气温 | +0.138 K | **2.379 K** | **0.99338** | 略优于 2.441 K / 0.99305 |
+| `msl` 海平面气压 | +3.413 Pa | 300.7 Pa | 0.96737 | 同量级 |
+| `z500` 位势高度 | −0.082 m²/s² | —— | 0.99728 | 同量级 |
+| `t850` 850 hPa 温度 | −0.047 K | —— | 0.99473 | 同量级 |
+
+**这个 checkpoint 带 LoRA**：`backbone.*.attn.lora_proj/lora_qkv` 有 160 组适配器，直接按默认配置构模型会报几百行 `Unexpected key(s)`。`run_aurora.py` 现在从权重里检测 `lora_` 键并自动打开 `use_lora`，所以同一套命令能同时吃调试权重和正式权重。
+
+**代价**：1259 M 参数在 0.45° 上 **91.7 s/步**、峰值内存 **13.8 GB**。本机 32 GB 里其余应用占约 10 GB，所以 1.3 B 在**原生 0.25°**（4 倍格点 + 2 帧历史）会接近或超过物理内存上限；`--regrid 0.45` 是这台机器上能跑通的分辨率，不是模型的上限。要出正式 0.25° 预报，需要一块有 CUDA 的卡或至少 64 GB 内存。
+
 ### 6.5 进度
 
 | 项 | 状态 |
 |---|---|
-| 权重下载器（`fetch_models.py` / `fetch_all.ps1`） | ✅ 已下载并 sha256 校验 ~2.4 GB |
+| 权重下载器（`fetch_models.py` / `fetch_all.ps1`） | ✅ 全部目标逐字节校验完成：`fetch_all finished ok` |
 | 真实 ERA5 → Aurora Batch | ✅ §6.1 |
 | QGIS 工具链 | ✅ §6.2 |
-| **Aurora 推理** | ✅ §6.4（调试权重，真实初值，物理检验通过） |
-| FuXi‑2.1 推理 | ⏳ 等 `fuxi-2.1.pt2`（30%，日志 `local_assets/wx_download.log`） |
-| Aurora 1.3 B（finetuned） | ⏳ 等 5.0 GB 权重 |
+| Aurora 调试权重（112.8 M） | ✅ §6.4，真实初值，物理检验通过 |
+| **Aurora 正式权重（1.3 B / LoRA）** | ✅ §6.4b，真实初值，物理检验通过 |
+| FuXi‑2.1 权重 | ✅ 3,949,938,963 字节，校验通过 |
+| FuXi‑2.1 推理 | ⏳ 已在跑（CPU、fp16、单核、权重被系统换出，已累计 2.4 h CPU，尚未出第一步） |
 
-**为什么慢**：不是脚本的问题，是线路。同一晚实测 hf-mirror 单流 563 KB/s、6 连接 826 KB/s，但 19:40 之后跌到 **3–240 KB/s**（晚高峰拥塞），偶发 429。下载器断点续传，`fetch_all.ps1` 会一直重试直到拿齐。FuXi 这一项跑完后，本节会补上**与官方 `infer_log.txt` 逐通道 min/max 的数值比对**——解析器已对 40 步 × 85 通道验证可用，de-normalisation 也与独立实现逐位一致（`max|diff| = 0`）。
+**FuXi 为什么这么慢**：3.9 GB 的 `torch.export` 归档在本机加载后 Private 7.1 GB，而 Working Set 只有 ~0.8 GB——Windows 在内存压力下把权重换到 pagefile，每次前向都要重新缺页调入。同时 fp16 的 CPU 算子基本不并行，实测只有 ~1 个核在跑。这是本机硬件条件决定的，不是脚本问题。
 
 ---
 
