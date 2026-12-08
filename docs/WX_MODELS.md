@@ -1,7 +1,7 @@
 # 真实气候基础模型接入 · Aurora + FuXi‑2.1
 
 > 日期：2026-12-08 · 机器：Windows 11 Insider / i5‑12490F / 32 GB / **Intel Arc A750（无 CUDA）**
-> 结论先行：两个模型都已在本机**下载成功并完成推理**；权重不入库，用 `tools/wx/fetch_models.py` 按需拉取。QGIS 工具链验证见 [`QGIS.md`](QGIS.md)。
+> 结论先行：两个模型的权重都**下载并校验通过**、不入库；**Aurora 已在本机跑通**（调试权重与 1.3 B 正式权重，真实 ERA5 初值，物理检验通过）；**FuXi‑2.1 在本机跑不动**——加载与前向都通了，但全球 721×1440 网格在 CPU 上单步超 3 小时未完成，已停止并留档（§6.6）。QGIS 工具链验证见 [`QGIS.md`](QGIS.md)。
 
 ---
 
@@ -186,9 +186,11 @@ $py = "local_assets\.venv-wx\Scripts\python.exe"
 ### 5.2 FuXi‑2.1
 
 ```powershell
-& $py tools\wx\run_fuxi.py --steps 1 --device cpu --dtype auto `
+& $py tools\wx\run_fuxi.py --steps 1 --device cpu --dtype keep `
     --out local_assets/wx_runs/fuxi
 ```
+
+> **本机结论**：这段命令能在本机**加载模型并启动前向**，但跑不出一步（实测 **2.96 h CPU、0 步**，见 §6.6）。在 CUDA 主机上同样的命令应当可直接使用。
 
 官方 `inference.py` 在本机跑不起来（`with torch.cuda.device(device)` 对 CPU 设备抛错，且默认 `--device cuda`）。`run_fuxi.py` 复刻同一段循环，保持模型数学不变：
 
@@ -211,6 +213,8 @@ next state = out ; 本次预报 = out[:, -1]
 另外 `variables.py` 现在不是硬依赖：缺失时回退到用 `input.nc` 里的通道名（模型真正消费的就是这个顺序），只是少了一层交叉校验。
 
 同样只落 12 个通道，而不是整步 353 MB。
+
+**但跑不完**：以上都把"能不能加载/启动"解决了，"能不能在合理时间内算完"是另一回事。实测结论见 §6.6——本机 CPU 单步 >3 小时未完成，已停止并留档。
 
 ---
 
@@ -325,9 +329,54 @@ next state = out ; 本次预报 = out[:, -1]
 | Aurora 调试权重（112.8 M） | ✅ §6.4，真实初值，物理检验通过 |
 | **Aurora 正式权重（1.3 B / LoRA）** | ✅ §6.4b，真实初值，物理检验通过 |
 | FuXi‑2.1 权重 | ✅ 3,949,938,963 字节，校验通过 |
-| FuXi‑2.1 推理 | ⏳ 已在跑（CPU、fp16、单核、权重被系统换出，已累计 2.4 h CPU，尚未出第一步） |
+| **FuXi‑2.1 推理** | ❌ **本机无法运行**，见 §6.6 |
 
-**FuXi 为什么这么慢**：3.9 GB 的 `torch.export` 归档在本机加载后 Private 7.1 GB，而 Working Set 只有 ~0.8 GB——Windows 在内存压力下把权重换到 pagefile，每次前向都要重新缺页调入。同时 fp16 的 CPU 算子基本不并行，实测只有 ~1 个核在跑。这是本机硬件条件决定的，不是脚本问题。
+### 6.6 FuXi‑2.1 在本机无法运行（已停止，结论留档）
+
+不是没试通，是试通之后发现**跑不完**。过程与证据如下。
+
+**已经解决的（否则连加载都不行）**
+
+`torch.export` 归档在本机遇到三个 CUDA 绑定的坑，`run_fuxi.py` 全部处理掉了：
+
+| 坑 | 症状 | 处理 |
+|---|---|---|
+| 归档元数据把 `cuda:0` 烧进每个张量 | 加载时 `Torch not compiled with CUDA enabled` | 重定向 `deserialize_device` |
+| 张量反序列化校验设备 | `_validate_device` 抛错 | 重定向 `default_restore_location` |
+| 计算图里内嵌 `_assert_tensor_metadata(device=cuda:0)` 与 `_to_copy(device=cuda:0)` | 前向时 `Tensor device mismatch! Expected: cuda:0, Got: cpu` | 遍历 FX 图，删设备断言、把搬运目标改成 cpu |
+
+三个都修完后，**模型确实加载成功并开始前向**（无报错，持续计算）。
+
+**跑不完的实测数据**
+
+| 指标 | 实测 |
+|---|---|
+| 权重 | 3,949,938,963 字节（sha256 校验通过） |
+| 累计 CPU 时间 | **10,655 s ≈ 2.96 小时** |
+| 完成的前向步数 | **0** |
+| 并发核数 | ≈ 1 核（fp16 CPU 算子基本不并行） |
+| 内存 | Private 7.1 GB，Working Set 只有 0.8–0.9 GB（权重被系统换出，每次前向重新缺页） |
+| 对照：同机 Aurora 1.3 B | 91.7 s/步 |
+
+按 19 亿参数 × 65,160 个 patch token 估算，单步量级是 **10 小时以上**。这是硬件条件，不是脚本问题。
+
+**降低网格这条路也堵死了**
+
+想用子采样（`--stride`）把网格降到原来的 1/64 换速度，实测被归档自身拦住：
+
+```
+AssertionError: Guard failed: args_0.size()[3] == 721
+```
+
+导出的图里既有对训练网格的**形状守卫**，也有写死的 reshape。也就是说 `.pt2` 只能吃 721×1440 的全球网格；要跑区域/降分辨率版本，必须有原始模型重新导出，而原始模型与导出流程都在需要 GPU 的环境里。
+
+**结论**：FuXi‑2.1 在这台机器上无法产出预报。三种可行路径按代价排序：
+
+1. **一块有 CUDA 的卡**（哪怕 8 GB）：仓库自带的 `infer_log.txt` 显示 GPU 上 0.19 s/步，10 天 40 步不到 10 秒。`run_fuxi.py` 在 CUDA 主机上会自动跳过全部 CPU 补丁，行为与官方 `inference.py` 一致。
+2. **重新导出小网格版本**：需要 FuXi 的原始模型定义与权重（非 `.pt2`），在能导出时以目标网格重新 `torch.export`。
+3. **等大内存机器**：需要 64 GB 以上，且单步仍需数小时——不划算。
+
+`run_fuxi.py` 保留在仓库里，它在 CUDA 主机上应当可直接工作；本机的 CPU 补丁只在 `torch.cuda.is_available()` 为假时安装，GPU 主机上一行都不生效。
 
 ---
 

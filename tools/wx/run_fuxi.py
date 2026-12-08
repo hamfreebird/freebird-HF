@@ -147,11 +147,106 @@ def denorm_channels(
     return sub
 
 
+def _force_cpu_pt2_load() -> bool:
+    """Make ``torch.export.load`` place a CUDA-stamped archive on the CPU.
+
+    ``fuxi-2.1.pt2`` records ``cuda:0`` in every tensor's metadata, and
+    ``load_pt2`` exposes no ``map_location``-style override. On a host without
+    CUDA the load therefore dies in ``_build_file_map`` with "Torch not compiled
+    with CUDA enabled" before any of our code runs.
+
+    The device shows up in two independent places, so two hooks are needed:
+    the payload metadata of the exported program, and the pickle-level
+    ``restore_location`` used when unpickling tensor storages.
+    """
+    installed = 0
+    try:
+        from torch.export.pt2_archive import _package as pkg
+
+        if not getattr(pkg, "_freebird_cpu_patch", False):
+            original_deser = pkg.deserialize_device
+
+            def deserialize_device_cpu_first(device):
+                resolved = original_deser(device)
+                return torch.device("cpu") if resolved.type == "cuda" else resolved
+
+            pkg.deserialize_device = deserialize_device_cpu_first
+            pkg._freebird_cpu_patch = True
+        installed += 1
+    except Exception:  # noqa: BLE001 - private API may move between releases
+        pass
+
+    try:
+        import torch.serialization as ser
+
+        if not getattr(ser, "_freebird_cpu_patch", False):
+            original_restore = ser.default_restore_location
+
+            def restore_cpu_first(storage, location):
+                if isinstance(location, str) and location.startswith("cuda"):
+                    location = "cpu"
+                return original_restore(storage, location)
+
+            ser.default_restore_location = restore_cpu_first
+            ser._freebird_cpu_patch = True
+        installed += 1
+    except Exception:  # noqa: BLE001
+        pass
+
+    return installed > 0
+
+
+def _rewrite_graph_to_cpu(module) -> tuple[int, int]:
+    """Strip CUDA-baked nodes from an exported graph so it can run on CPU.
+
+    ``fuxi-2.1.pt2`` was exported on a GPU, so its graph is not just *stored*
+    on cuda -- it contains, for every intermediate, an
+    ``aten._assert_tensor_metadata`` node asserting ``device=cuda:0`` plus
+    ``aten._to_copy`` nodes that move tensors there. Loading the weights on CPU
+    therefore fails later, inside the forward, with
+    "Tensor device mismatch! Expected: cuda:0, Got: cpu".
+
+    The rewrite is deliberately narrow: drop the device assertions (they check
+    nothing we still care about once the model is re-hosted) and retarget the
+    copies. Returns (assertions_removed, devices_rewritten).
+    """
+    graph = getattr(module, "graph", None)
+    if graph is None:
+        return 0, 0
+    assert_op = torch.ops.aten._assert_tensor_metadata.default
+    removed = rewritten = 0
+    for node in list(graph.nodes):
+        if node.op == "call_function" and node.target is assert_op:
+            if not node.users:
+                graph.erase_node(node)
+                removed += 1
+            continue
+        if "device" in node.kwargs:
+            dev = node.kwargs["device"]
+            if isinstance(dev, torch.device) and dev.type == "cuda":
+                node.kwargs = {**node.kwargs, "device": torch.device("cpu")}
+                rewritten += 1
+    if removed or rewritten:
+        graph.lint()
+        # Graph itself has no recompile(); the owning GraphModule regenerates
+        # its Python forward from the edited graph.
+        module.recompile()
+    return removed, rewritten
+
+
 def load_module(model_path: Path, device: torch.device, dtype: str) -> tuple:
     print(f"[fuxi] loading {model_path.name} ({model_path.stat().st_size / 1e9:.2f} GB)")
+    if device.type == "cpu" and not torch.cuda.is_available():
+        if _force_cpu_pt2_load():
+            print("[fuxi] archive is CUDA-stamped; redirecting tensor placement to CPU")
     ep = torch.export.load(str(model_path))
     module = ep.module()
     del ep
+
+    if device.type == "cpu" and not torch.cuda.is_available():
+        removed, rewritten = _rewrite_graph_to_cpu(module)
+        print(f"[fuxi] graph rehosted to CPU: {removed} device assertions dropped, "
+              f"{rewritten} copies retargeted")
 
     sig = inspect.signature(module.forward)
     names = list(sig.parameters.keys())
@@ -233,6 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     lats = ds["input"].coords["lat"].values
     lons = ds["input"].coords["lon"].values
     channels = [str(c) for c in ds["input"].coords["channel"].values]
+
     if C85_CHANNEL_NAMES is not None and list(channels) != list(C85_CHANNEL_NAMES):
         raise SystemExit("input channel order does not match variables.py C85 table")
     missing = [c for c in KEEP_CHANNELS if c not in channels]
