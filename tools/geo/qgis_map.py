@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--width", type=int, default=2000)
     ap.add_argument("--height", type=int, default=1000)
+    ap.add_argument("--mode", choices=["network", "climate"], default="network")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
@@ -79,6 +80,24 @@ def main(argv: list[str] | None = None) -> int:
 
         layers.append(nations)
 
+        if args.mode == "climate":
+            climate = add("climate", "climate")
+            palette = {
+                "热带雨林": "#1b7f3b", "热带季风": "#4fa84f", "干旱/沙漠": "#d8c07a",
+                "地中海式": "#b7a34a", "亚热带季风": "#7fb069", "温带海洋性": "#5b9bd5",
+                "温带大陆性": "#9aa7b5", "亚寒带/极地": "#dfe7ee",
+            }
+            ccats = []
+            for name in climate.uniqueValues(climate.fields().indexOf("name")):
+                sym = QgsFillSymbol.createSimple({
+                    "color": palette.get(str(name), "#888888"),
+                    "outline_color": "#30343a", "outline_width": "0.05", "style": "solid",
+                })
+                sym.setOpacity(0.85)
+                ccats.append(QgsRendererCategory(name, sym, str(name)))
+            climate.setRenderer(QgsCategorizedSymbolRenderer("name", ccats))
+            layers.append(climate)
+
         # hf paths -- graduated by modelled service probability
         paths = add("hf_paths", "hf paths")
         lo, hi = 0.0, 100.0
@@ -90,7 +109,8 @@ def main(argv: list[str] | None = None) -> int:
             sym.setOpacity(0.75)
             rngs.append(QgsRendererRange(a, b, sym, f"{a}-{b}%"))
         paths.setRenderer(QgsGraduatedSymbolRenderer("best_prob_pct", rngs))
-        layers.append(paths)
+        if args.mode == "network":
+            layers.append(paths)
 
         # cities and stations
         cities = add("cities", "cities")

@@ -89,7 +89,7 @@ def build_nations(ne: dict) -> gpd.GeoDataFrame:
     if missing:
         log(f"WARNING: no polygon for {sorted(missing)}")
     log(f"nations: {len(g)} polities, {g['nation_id'].nunique()} ids, "
-        f"area={g.to_crs(6933).area.sum() / 1e6:.1f} M km2")
+        f"area={g.to_crs(6933).area.sum() / 1e12:.1f} M km2")
     return g
 
 

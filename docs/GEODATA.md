@@ -1,7 +1,7 @@
 # 世界地理矢量数据与短波传播
 
-> 日期：2026-12-09 · 工具：QGIS 3.40.9 / GDAL 3.11.3 / PROJ 9.6.2 / pyproj / dvoacap
-> 结论先行：按 [`assets/world/`](../assets/world/readme.md) 十四分册生成了 **10 个矢量图层**（11 个政体、1420 块陆地、1428 段海岸线、48 座城市、40 个台站、9 处地形、6 条咽喉、18 段河流、2 个湖泊）与 **400 条短波电路**的传播计算；出图见 [`verification/world_map.png`](verification/world_map.png)。
+> 日期：2026-12-09 · 工具：QGIS 3.40.9 / GDAL 3.11.3 / PROJ 9.6.2 / pyproj / dvoacap / kgcpy
+> 结论先行：按 [`assets/world/`](../assets/world/readme.md) 十四分册生成了 **11 个矢量图层**（11 个政体、1420 块陆地、1428 段海岸线、**8 个气候带（2787 块）**、48 座城市、40 个台站、9 处地形、6 条咽喉、18 段河流、2 个湖泊）与 **400 条短波电路**的传播计算；出图见 [`verification/world_map.png`](verification/world_map.png) 与 [`verification/world_climate.png`](verification/world_climate.png)。
 
 ---
 
@@ -29,6 +29,7 @@
 | 用途 | 数据 | 许可 |
 |---|---|---|
 | 陆地、海岸线、河流、湖泊、国界 | [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/)（physical + cultural） | Public domain（无需署名） |
+| 气候带 | [Köppen-Geiger 分类图](https://doi.org/10.6084/m9.figshare.6396959)（Beck et al. 2018；经 `kgcpy` 打包的 Rubel et al. 2016 版本，100 角秒） | CC BY 4.0 |
 | 城市 / 台站 / 山峰 / 咽喉 | [`assets/world/07_cities.md`](../assets/world/07_cities.md)、[`11_stations.md`](../assets/world/11_stations.md)、[`01_geography.md`](../assets/world/01_geography.md) | 本项目原创 |
 | 时区、人口、SFI | 同上 | 同上 |
 
@@ -51,6 +52,7 @@
 | `chokepoints` | 6 | Point | `feature` `kind` `width_km` `note` |
 | `rivers` | 18 | MultiLineString | `world_name` `real_name` |
 | `lakes` | 2 | Polygon | `world_name` `real_name` |
+| `climate` | 2787 | Polygon | `clim` `zone` `name` `area_mkm2` |
 | `hf_paths` | 400 | LineString | `callsign` `dest_nation` `distance_km` `bearing_deg` `best_utc` `best_khz` `best_snr_db` `best_prob_pct` |
 
 **十一个政体**（由 Natural Earth 的国家按大洲/次区域归并）：
@@ -71,6 +73,21 @@
 
 陆地总面积 146.7 M km²（等积投影 EPSG:6933 计），与真实地球陆地面积一致——这是归并正确的一个旁证。
 
+**八个气候带**：`01_geography.md` §5.1 给了八类气候与分布，这里不手绘方框，而是用 **Köppen-Geiger** 真实分类图（30 个 Köppen 类）归并成这八类，再用 GDAL 矢量化，最后按陆地裁切。
+
+| 气候带（文档名） | Köppen 类 | 面积 |
+|---|---|---:|
+| 干旱/沙漠 | BWh BWk BSh BSk | 43.2 M km² |
+| 亚寒带/极地 | Dfc Dfd Dsc Dsd Dwc Dwd ET EF | 40.8 M km² |
+| 热带季风 | Aw As | 17.6 M km² |
+| 亚热带季风 | Cfa Cwa Cwb | 12.6 M km² |
+| 温带大陆性 | Dfa Dfb Dsa Dsb Dwa Dwb | 12.5 M km² |
+| 热带雨林 | Af Am | 10.9 M km² |
+| 温带海洋性 | Cfb Cfc | 4.5 M km² |
+| 地中海式 | Csa Csb Csc | 3.5 M km² |
+
+合计 145.6 M km²，与陆地总面积吻合（差值来自 0.5° 采样与海岸线裁切）。比例也与现实相符：干旱区约占陆地 30%、寒带与极地约占 28%。两个未归并的类（`Cwc`、`Ocean`）在 0.5° 网格上未出现，脚本会显式告警而不是静默丢弃。
+
 **入库的精简版**（化简 0.05°，均在 2 MB 仓库上限以内）：
 
 | 文件 | 大小 | 内容 |
@@ -80,6 +97,7 @@
 | [`world_coastline.geojson`](../assets/data/geo/world_coastline.geojson) | 1.06 MB | 海岸线 |
 | [`world_cities.geojson`](../assets/data/geo/world_cities.geojson) | 0.04 MB | 48 城市 + 40 台站 |
 | [`world_hydro.geojson`](../assets/data/geo/world_hydro.geojson) | 0.04 MB | 13 条河流 + 2 个湖泊 |
+| [`world_climate.geojson`](../assets/data/geo/world_climate.geojson) | 1.55 MB | 8 个气候带（按陆地裁切） |
 | [`world_relief.geojson`](../assets/data/geo/world_relief.geojson) | <0.01 MB | 9 处地形 + 6 条咽喉 |
 | [`hf_paths.geojson`](../assets/data/geo/hf_paths.geojson) | 1.19 MB | 400 条电路（按可用概率着色） |
 | [`hf_availability.json`](../assets/data/geo/hf_availability.json) | 0.50 MB | 40 台 × 10 目的地 × 24 小时 |
@@ -93,9 +111,10 @@
 | 库 | 用途 |
 |---|---|
 | **pyproj** | 大圆测地线（`Geod.inv` / `Geod.npts`，WGS84 椭球）；距离与方位角 |
-| **shapely / geopandas** | 归并政体（`dissolve`）、化简、图层构建 |
+| **shapely / geopandas** | 归并政体（`dissolve`）、裁切气候带到陆地、化简、图层构建 |
+| **kgcpy** | Köppen-Geiger 分类（Rubel et al. 2016 的 100 角秒全球图）|
 | **pyogrio** | 读写 GeoPackage / GeoJSON |
-| **QGIS / GDAL / PROJ** | 校验、渲染、格式互转 |
+| **QGIS / GDAL / PROJ** | 校验、渲染、格式互转；气候带用 `gdal:polygonize` 做**栅格→矢量** |
 
 `hf_paths` 的每条线都是 **WGS84 椭球上的测地线**（64 点加密），不是平面直线。
 
@@ -148,23 +167,36 @@ $py = "local_assets\.venv-wx\Scripts\python.exe"
 # 2) 建矢量图层
 & $py tools\geo\build_vectors.py --tolerance 0.05
 
-# 3) 算短波传播
+# 3) 气候带（Köppen → 八类 → GDAL 栅格转矢量 → 裁切到陆地）
+& $py tools\geo\build_climate.py --res 0.5
+
+# 4) 算短波传播
 & $py tools\geo\hf_propagation.py
 
-# 4) 用 QGIS 出图（验证）
+# 5) 用 QGIS 出图（验证）
 & "H:\Program Files\QGIS 3.40.9\bin\python-qgis-ltr.bat" tools\geo\qgis_map.py `
     --gpkg local_assets\geo\world.gpkg --out docs\verification\world_map.png --json
+& "H:\Program Files\QGIS 3.40.9\bin\python-qgis-ltr.bat" tools\geo\qgis_map.py `
+    --gpkg local_assets\geo\world.gpkg --out docs\verification\world_climate.png --mode climate
 ```
 
-依赖：`geopandas pyogrio shapely pyproj dvoacap`（装进 `local_assets/.venv-wx`）。
+依赖：`geopandas pyogrio shapely pyproj dvoacap kgcpy`（装进 `local_assets/.venv-wx`）。
 
 ---
 
 ## 5. 出图
 
+**台站网络与短波电路**（`--mode network`）：
+
 ![世界矢量与短波电路](verification/world_map.png)
 
 由 `tools/geo/qgis_map.py` 用 PyQGIS 离屏渲染：政体分类着色、电路按服务概率分级着色（红→绿）、城市白点、台站三角、咽喉方块。海岸线、岛链、极区都与真实地球一致——因为几何就是真实的。
+
+**气候带**（`--mode climate`）：
+
+![八个气候带](verification/world_climate.png)
+
+同一套渲染器的另一种模式：Köppen 归并出的八带铺在政体上。亚马逊/刚果/南洋的雨林、撒哈拉与阿拉伯的干旱、地中海沿岸的橄榄色、北美与西伯利亚的寒带，位置都是对的——因为这不是手画的，是从真实分类图矢量化出来的。
 
 ---
 
