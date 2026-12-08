@@ -112,7 +112,19 @@ python tools/wx/fetch_models.py get microsoft/aurora `
 python tools/wx/fetch_models.py get tpys/fuxi-2.1 --dest local_assets/models/fuxi-2.1 --workers 8
 ```
 
-### 3.4 实际取了哪些体积件
+### 3.4 无人值守：`tools/wx/fetch_all.ps1`
+
+这条线路会长时间掉到几 KB/s，不能用单次调用去赌。`fetch_all.ps1` 把"We 需要的全部体积件 + 精确字节数"写死，循环重调 `fetch_models.py` 直到每个文件大小与 Hub 公布值**逐字节相等**；`fetch_models.py` 从磁盘上的分片续跑，所以每轮都不会白费。
+
+```powershell
+# 脱shell运行（会话关了也在下），日志写到 local_assets/wx_download.log
+pwsh -NoProfile -File tools/wx/fetch_all.ps1 -Detach
+Get-Content local_assets/wx_download.log -Tail 20 -Wait
+```
+
+2026‑12‑08 夜间实测：20:00 起单连接跌到 30 KB/s，`fuxi-2.1.pt2` 停在 27%；同一时段偶发短暂回升到 ~800 KB/s。**这是线路问题，不是脚本问题**，续传日志留在 `local_assets/wx_download.log`。
+
+### 3.5 实际取了哪些体积件
 
 Aurora 仓库 25.8 GB，但一个月切片用不到全部：
 
