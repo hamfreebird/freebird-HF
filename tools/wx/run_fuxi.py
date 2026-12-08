@@ -13,6 +13,17 @@ CUDA), so this runner reimplements the ~90 line loop against the same
     out   = module(state, step, hour, doy)   -> (1, 2, 85, 721, 1440)
     next state = out; prediction = out[:, -1]
 
+Three properties of ``torch.export`` modules that the official code does not
+have to deal with and this runner does:
+
+* ``.eval()`` raises ``NotImplementedError`` -- an exported graph is already
+  inference-only, so calling it is both unnecessary and fatal;
+* ``.to(dtype)`` *does* work, which is what makes a CPU run in float32
+  possible even though the checkpoint is float16;
+* float16 also executes natively on CPU (verified with a tiny exported model),
+  which halves the memory of a ~2 B-parameter graph and is the escape hatch
+  when float32 does not fit.
+
 Everything else here exists for this project:
 
 * only a dozen of the 85 channels are written per step (a full step is
@@ -160,14 +171,22 @@ def load_module(model_path: Path, device: torch.device, dtype: str) -> tuple:
         try:
             module = module.to(torch.float32)
             print("[fuxi] upcast checkpoint to float32 for CPU")
-        except Exception as exc:  # noqa: BLE001 - exported graphs may refuse
-            print(f"[fuxi] WARNING: cannot upcast ({exc}); running in {model_dtype}")
+        except Exception as exc:  # noqa: BLE001 - exported graphs refuse most mutation
+            print(f"[fuxi] WARNING: cannot upcast ({type(exc).__name__}: {exc}); "
+                  f"running in {model_dtype}")
             dtype = "keep"
     elif dtype == "float16":
         module = module.to(torch.float16)
 
-    module.eval()
-    module = module.to(device)
+    # An ExportedProgram's module is inference-only and refuses layout/device
+    # mutation: both `.eval()` and `.to(device)` raise NotImplementedError. The
+    # graph is already in eval mode, so only move it when a move is real.
+    try:
+        module = module.to(device)
+    except NotImplementedError:
+        print(f"[fuxi] module refuses .to({device}); running where the graph was exported")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[fuxi] WARNING: .to({device}) failed ({type(exc).__name__}: {exc})")
     return module, names
 
 
@@ -198,16 +217,27 @@ def main(argv: list[str] | None = None) -> int:
 
     # The repository's own helper modules (variables.py) are part of the model
     # drop; import them from there so the channel table stays single-sourced.
+    # If the directory does not carry it (a re-packaged or reduced drop), fall
+    # back to the channels named in input.nc -- that is the ordering the model
+    # actually consumes, so the run stays valid.
     sys.path.insert(0, str(model_dir))
-    from variables import C85_CHANNEL_NAMES  # type: ignore
+    try:
+        from variables import C85_CHANNEL_NAMES  # type: ignore
+    except ImportError:
+        C85_CHANNEL_NAMES = None
+        print(f"[fuxi] WARNING: {model_dir.name}/variables.py not found; "
+              f"channel table taken from input.nc instead")
 
     ds = xr.open_dataset(inp)
     state_np = ds["input"].values
     lats = ds["input"].coords["lat"].values
     lons = ds["input"].coords["lon"].values
     channels = [str(c) for c in ds["input"].coords["channel"].values]
-    if list(channels) != list(C85_CHANNEL_NAMES):
+    if C85_CHANNEL_NAMES is not None and list(channels) != list(C85_CHANNEL_NAMES):
         raise SystemExit("input channel order does not match variables.py C85 table")
+    missing = [c for c in KEEP_CHANNELS if c not in channels]
+    if missing:
+        print(f"[fuxi] WARNING: input has no channels {missing}; they will be omitted")
 
     mean = xr.open_dataarray(model_dir / "mean.nc").values
     std = xr.open_dataarray(model_dir / "std.nc").values

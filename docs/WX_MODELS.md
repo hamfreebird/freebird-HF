@@ -198,6 +198,18 @@ out   = module(state, step, hour, doy) # (1, 2, 85, 721, 1440)
 next state = out ; 本次预报 = out[:, -1]
 ```
 
+**`torch.export` 归档的三个坑**（官方 CUDA 代码碰不到，CPU 移植必踩）：
+
+| 行为 | 结果 |
+|---|---|
+| `module.eval()` | **抛 `NotImplementedError`**——导出图本身就是推理态，调它反而崩 |
+| `module.to(torch.float32)` | **可用**，所以 fp16 checkpoint 能在 CPU 上以 fp32 跑 |
+| fp16 原生执行 | **可用**（用 tiny 导出模型验证过），省一半内存 |
+
+这条对 3.9 GB 的归档很关键：权重约 19 亿参数，fp32 要 ~7.8 GB，而本机空闲内存只有 ~11.7 GB。所以 `--dtype keep` 是内存不够时的退路，不是将就。
+
+另外 `variables.py` 现在不是硬依赖：缺失时回退到用 `input.nc` 里的通道名（模型真正消费的就是这个顺序），只是少了一层交叉校验。
+
 同样只落 12 个通道，而不是整步 353 MB。
 
 ---
