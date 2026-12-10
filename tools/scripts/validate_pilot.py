@@ -83,7 +83,8 @@ def split_meta(text: str) -> tuple[dict | None, str]:
         return None, text[m.end() :]
 
 
-def check_one(path: pathlib.Path, canon: dict, banned: list[str]) -> Result:
+def check_one(path: pathlib.Path, canon: dict, banned: list[str],
+              spoken_only: bool = False) -> Result:
     r = Result(path)
     raw = path.read_text(encoding="utf-8")
     meta, body = split_meta(raw)
@@ -154,7 +155,11 @@ def check_one(path: pathlib.Path, canon: dict, banned: list[str]) -> Result:
         r.issues.append(Issue("P0", "ratio", f"talk_ratio out of 0.5-1.0: {ratio}"))
 
     unit = str(meta.get("unit", ""))
-    n = count_units(body, unit)
+    unit_body = body
+    if spoken_only:
+        unit_body = body.split("## Script", 1)[-1].split("## Review", 1)[0]
+        unit_body = re.sub(r"^@@.*$", "", unit_body, flags=re.M)
+    n = count_units(unit_body, unit)
     expected = dur * 60 * rate * ratio
     if expected > 0:
         err = abs(n - expected) / expected
@@ -217,6 +222,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glob", default="**/*.md")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--spoken-only", action="store_true",
+                    help="count units on the ## Script section only (exclude rundown/review tables)")
     args = ap.parse_args()
 
     canon = load_canon()
@@ -226,7 +233,7 @@ def main() -> int:
         print("no scripts found", file=sys.stderr)
         return 2
 
-    results = [check_one(p, canon, banned) for p in files]
+    results = [check_one(p, canon, banned, spoken_only=args.spoken_only) for p in files]
     p0 = sum(len(r.p0) for r in results)
     p1 = sum(len(r.p1) for r in results)
     warn = sum(1 for r in results for i in r.issues if i.level == "WARN")

@@ -1,4 +1,12 @@
-# 项目状态 · 2026-12-08（真实气候世界起步；M6.5 代码完成，内容 P5 并行）
+# 项目状态 · 2026-12-11（5 分钟新闻 pilot 通过；M6.5 代码完成，内容 P5 并行）
+
+## 5 分钟新闻 pilot（2026-12-11）
+
+- 10 条 FB-201，2026-03-01–10，单语轮换（zh/en/ja/ru），**pilot 门禁全部通过**（旧校验器仍有 6 条 `P1 words`，见 [复核报告](verification/pilot5_review.md)）。
+- 关键改动：台标/收台模板化；逐段事实卡；`validate_pilot.py --spoken-only` 只统计口播正文；译名/数字/语种/禁用词门禁；失败项只进 quarantine，不污染语料。
+- 产物：`assets/scripts/p5auto/news5/`；代码：`tools/local_batch/pilot5_runner.py`、`pilot5_report.py`、`glossary5.py`、`make_news5_briefs.py`。
+- 已知缺口：英文/俄文 182–228 词（P3 约 338 词），中文 294–450 字、日文 430–481 单位；**没有母语审校、TTS 和游戏排期**（FB-201 目前无 5 分钟槽位）。
+- 批次 01 已标为草稿，批次 02 已隔离；详见 [`P5_LOCAL_BATCH.md`](P5_LOCAL_BATCH.md)。
 
 ## 真实气候世界 · 模型与工具链（2026-12-08）
 
