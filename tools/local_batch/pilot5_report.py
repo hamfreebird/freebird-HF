@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -109,9 +110,36 @@ def main() -> None:
             seen.add(r.get("lang"))
             queue.append(r["path"])
     lines += [
+        "## 文风与门禁（v2）",
+        "",
+        "- 文风规则取自 `assets/world/13_style.md` §6/§7：倒金字塔、句长混合、连接词、句内归属、禁止口号/模板句。",
+        "- 英文母稿：SYSTEM 内嵌文风规则；不达标时 fix_prompt 带逐条改法重写（每段最多 3 次）。",
+        "- 译文：仅剩文风问题时由 coding 模型 polish；polish 后重跑全部门禁，事实不过则保留原译。",
+        "- 整篇重复句检查：同一句出现在多个段落 → 记 style note。",
+        "- **残留 style notes 不阻断事实门禁，进入人工复核队列。**",
+        "",
+    ]
+    style_rows = [r for r in rows if r.get("style_notes")]
+    if style_rows:
+        for r in style_rows:
+            lines.append(f"### {r.get('id')} · {r.get('lang')}")
+            for note in r.get("style_notes", []):
+                lines.append(f"- {note}")
+            lines.append("")
+    else:
+        lines.append("本次没有残留 style note。")
+        lines.append("")
+    p1n = 0
+    for r in rows:
+        m = re.search(r"P1=(\d+)", r.get("validator", "") or "")
+        if m and int(m.group(1)) > 0:
+            p1n += 1
+    lines += [
         "## 机器检查口径",
         "",
-        "- 逐段字数：英文至少 4 词/事实条、最多 1.8×目标；译文 0.45–1.80×目标单位；",
+        "- 逐段字数：英文至少 4–5 词/事实条、最多 1.8×目标（headlines/weather/id/signoff 为 2.2×）；"
+        "译文 0.45–2.00×目标单位；",
+        "- 文风：`style5.py` 检查清单体、连接词、句长、句首重复、套话、转折主题匹配与整篇重复句；",
         "- 数字：英文事实卡里的数字必须出现；英文不得出现事实卡之外的新数字；译文必须保留英文里的数字；",
         "- 专名：事实卡里出现的专名必须用 `12_names.md` 的译名；禁用词按语种正则扫描；",
         "- 语种：英文无 CJK/西里尔；中文少假名/无西里尔；日文有足够假名；俄文有足够西里尔；",
@@ -124,8 +152,8 @@ def main() -> None:
         "## 已知限制",
         "",
         "- 只有机器校验，**没有母语审校**；`review` 字段不代表人类签收。",
-        "- `validate_pilot.py` 仍会对 6/10 条报 `P1 words`（口播量低于 `talk_ratio=0.5` 的预期，ru 最明显）；"
-        "本 pilot 把这条当已知密度缺口，P0 全过。",
+        f"- `validate_pilot.py` 仍会对 {p1n}/{len(rows)} 条报 `P1 words`（口播量低于 "
+        "`talk_ratio=0.5` 的预期）；本 pilot 把这条当已知密度缺口，P0 全过。",
         "- 本批口播量低于 P3（见上），原因是事实卡条数不足；要补密度应加事实，不是放宽校验。",
         "- 还没有接入游戏排期；FB-201 目前没有 5 分钟槽位。",
         "- 俄语 TTS 未解决；本 pilot 只交文本。",

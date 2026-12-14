@@ -26,6 +26,7 @@
 | [`docs/DESIGN.md`](docs/DESIGN.md) | 完整设计基线：玩法、世界、2D 场景、DSP、内容、UI、架构、风险 | DSP/传播/内容参考；旧规则冲突以 GAME_LOGIC 为准 |
 | [`docs/SIGNAL_MODEL.md`](docs/SIGNAL_MODEL.md) | 信号/传播/噪声/解调的数学与参数标定 | 实现 DSP 的人 |
 | [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md) | 音乐、新闻、TTS、QSO、CW 的生产流程与版权边界 | 做内容的人 |
+| [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) | **本地 AI 内容工作流 v2**：事实卡 → 英文母稿 → 文风/事实门禁 → 翻译 → polish → 复核；含已知限制 | 做广播稿、扩量或接 TTS 的人 |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | M0–M8 里程碑、任务、验收、预估 | 排期与执行 |
 | [`docs/CI.md`](docs/CI.md) | GitHub Actions 流水线、分支保护、发布流程 | 提交/发布的人 |
 | [`docs/TOOLS.md`](docs/TOOLS.md) | 本机工具链验证报告（含证据与缺口） | 想知道"能不能开工"的人 |

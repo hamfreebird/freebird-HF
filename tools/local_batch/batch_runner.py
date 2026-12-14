@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, r"D:\freebird_app\freebird-ai\freebird-ai-studio\sdk")
 from freebird import FreeBird  # noqa: E402
+from canon_glossary import glossary_for  # noqa: E402
+import gates  # noqa: E402
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
 KANA = re.compile(r"[\u3040-\u30ff]")
@@ -65,7 +67,8 @@ def trim_words(text: str, maxw: int) -> str:
 
 
 def en_prompt(b: dict, idx: int) -> str:
-    base = f"Brief: {b['synopsis']}\nStation: {b['station']} {b['station_name']}, {b['frequency']}. Date: {b['date']} {b['start_utc']} UTC. 15 minutes."
+    facts = "\n".join(f"- {x}" for x in b.get("facts", []))
+    base = f"Brief: {b['synopsis']}\nFacts (keep exact numbers and dates):\n{facts}\nStation: {b['station']} {b['station_name']}, {b['frequency']}. Date: {b['date']} {b['start_utc']} UTC. 15 minutes."
     if idx == 0:
         return base + "\nWrite the station ID, about 25 words, with UTC and frequency."
     if idx == 1:
@@ -184,6 +187,10 @@ def write_and_check(b: dict, lang: str, texts: list[str], path: Path):
     ratio = fit(lang, n)
     path.write_text(meta(b, lang, ratio) + "\n\n" + bd + "\n", encoding="utf-8")
     ok, issues = validate(path)
+    g = gates.check(path, b.get("facts", []), lang)
+    if g:
+        ok = False
+        issues += ["GATE " + x for x in g[:6]]
     if not ok and any("words" in x for x in issues):
         ratio = fit(lang, n + 1)
         path.write_text(meta(b, lang, ratio) + "\n\n" + bd + "\n", encoding="utf-8")
@@ -229,7 +236,7 @@ def main() -> int:
                 texts = []
                 for i, (_, _, _, maxw) in enumerate(SEGS):
                     r = fb.coding.ask(en_prompt(b, i), system=SYSTEM, max_tokens=520,
-                                      temperature=0.5, timeout=600)
+                                      temperature=0.2, timeout=600)
                     texts.append(trim_words(r.text, maxw))
                 texts = sanitize_en(texts, b)
                 ok, n, ratio, issues = write_and_check(b, "en", texts, p)
@@ -258,7 +265,7 @@ def main() -> int:
                         print(f"{lang} {b['id']} exists ok", flush=True)
                         continue
                     print(f"{lang} {b['id']} existing invalid, regenerating", flush=True)
-                texts = [fb.translate.text(x, source="en", target=code, timeout=600).text for x in src]
+                texts = [fb.translate.text(x, source="en", target=code, glossary=glossary_for(lang), timeout=600).text for x in src]
                 texts = sanitize_target(texts, lang)
                 if "UTC" not in texts[0]:
                     texts[0] += " UTC."

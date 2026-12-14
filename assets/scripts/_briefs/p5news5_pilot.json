@@ -27,57 +27,60 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1200 UTC, Sunday, 1 March 2026",
           "This is the Chinese service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "The A season begins today",
           "The South New drought report says rainfall is 35 percent of normal",
           "The Lanjing International Film Festival opens tonight"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 56,
         "facts": [
           "The A season runs from today until 31 October",
           "At night, the 49- and 41-metre bands are usually stronger",
           "In daylight, the 19- and 16-metre bands work better",
           "The IBC Chinese service stays on 12,095 kHz",
-          "Listeners should retune; A-season schedules are available at post offices",
+          "Listeners should retune",
+          "A-season schedules are available from this station and at post offices",
           "This station has relay points in Nordport, Westport and Silver Bay",
-          "If a signal fades, try moving the antenna or listen again on the hour"
-        ]
+          "The relays cover Inglia, western Europa and the North Cang Sea",
+          "If a signal fades, try moving the antenna slightly or listen again on the hour"
+        ],
+        "words": 81
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 64,
         "facts": [
-          "Rainfall in the Silver Plains over the past 90 days is 35 percent of normal",
+          "The drought report says rainfall in the Silver Plains over the past 90 days is 35 percent of normal",
+          "The agriculture ministry gave the forecast",
           "Soil moisture is poor",
           "Soybean output could fall by a quarter",
           "Corn output could fall by nearly a fifth",
           "Importers in Silverport are buying more grain",
           "Soybeans are 420 orbis units a tonne",
           "Corn is 198 orbis units a tonne",
+          "The government will prioritise drinking water and livestock, then irrigation",
           "Analysts say prices could rise if April rain is weak"
-        ]
+        ],
+        "words": 90
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 56,
         "facts": [
           "The Lanjing International Film Festival opens tonight at the Lanjing Grand Theatre",
           "The opening film is Between Mountains and Sea",
@@ -86,33 +89,34 @@
           "Twelve cinemas in Lanjing offer reduced-price tickets",
           "The Lantern Festival is on 3 March",
           "The lantern fair at Bell Tower Square runs until 5 March"
-        ]
+        ],
+        "words": 63
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Light rain in eastern Eastland; a high of 12 degrees in Lanjing",
           "Strong wind in western Europa",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1200 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 288
+    "target_words": 343
   },
   {
     "id": "news5-002",
@@ -140,84 +144,90 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1300 UTC, Monday, 2 March 2026",
           "This is the English service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "The UNO releases a drought assessment for the South New mainland",
           "Eastland's manufacturing index was 51.2 in February",
           "Heat reaches 36 degrees in Mahapur"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 40,
         "facts": [
           "The UNO has released a drought assessment for the South New mainland",
           "The assessment reviews rainfall, soil moisture and harvest prospects",
-          "The South New government says it will prioritise drinking water and livestock",
-          "Irrigation will follow",
+          "The programme says the first shipments will go to affected farmers, pregnant women and children",
+          "The South New government says it will help with distribution",
+          "The government will prioritise drinking water and livestock, then irrigation",
           "The government will keep monitoring April rain"
-        ]
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 40,
         "facts": [
           "Eastland's manufacturing purchasing managers' index was 51.2 in February",
-          "A reading above 50 means expansion",
+          "The reading means the manufacturing sector is expanding",
           "New orders and production are expanding",
           "Input prices are also rising",
+          "Analysts point to the post-holiday restart and export orders",
+          "The central bank says it will keep liquidity ample and support the real economy",
           "The Lanjing 300 index closed up 0.6 percent"
-        ]
+        ],
+        "words": 63
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 32,
         "facts": [
           "Mahapur reached 36 degrees today",
           "The power utility says air-conditioning demand has risen",
+          "Some city districts saw short periods of tight supply",
           "The meteorological service advises older people, children and outdoor workers to avoid the afternoon sun",
-          "It also advises people to drink water"
-        ]
+          "It also advises people to drink water",
+          "Hospital emergency visits have risen, mainly from dehydration and heat exhaustion",
+          "The city has opened cooling centres"
+        ],
+        "words": 63
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Cloudy in Nordport, with a high of 12 degrees; sunny in Lanjing, with a high of 13",
           "Mahapur is at 36 degrees",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1300 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 224
+    "target_words": 289
   },
   {
     "id": "news5-003",
@@ -240,83 +250,84 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1400 UTC, Tuesday, 3 March 2026",
           "This is the Japanese service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "The Eastland Federal Parliament opens in Lanjing",
           "Premier Ye Chengxi delivers the government work report",
           "The Lantern Festival and the Lanjing film festival continue"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 32,
         "facts": [
           "The Eastland Federal Parliament opened in Lanjing today",
           "Premier Ye Chengxi delivered the government work report",
           "The report reviews the past year and sets targets for this year",
+          "The work report sets budget and policy priorities",
           "The government sets a GDP growth target of 4.5 to 5.0 percent"
-        ]
+        ],
+        "words": 45
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 40,
         "facts": [
           "Today is the Lantern Festival",
           "The lantern fair at Bell Tower Square is in its second day",
           "The fair runs until 5 March",
           "The Lanjing International Film Festival continues until 7 March",
           "Thirty films are screening in four sections"
-        ]
+        ],
+        "words": 45
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 32,
         "facts": [
           "Lanjing is 12 degrees and clear today",
-          "The parliament session continues",
-          "The government work report sets budget and policy priorities",
-          "The Lantern Festival ends on 5 March; the film festival ends on 7 March"
-        ]
+          "The parliament session continues with debate on the report",
+          "The lantern fair closes on 5 March",
+          "The film festival closes on 7 March"
+        ],
+        "words": 36
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Lanjing is 12 degrees and clear",
           "Cloudy in Nordport",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1400 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 216
+    "target_words": 235
   },
   {
     "id": "news5-004",
@@ -340,79 +351,82 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1500 UTC, Wednesday, 4 March 2026",
           "This is the Russian service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "The finance ministry presents a budget with a deficit of 3.8 percent of output",
           "Public service and rescue spending rises by 5.2 percent",
           "Eastland beats Nanya 2-1 in a World Cup qualifier"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 32,
         "facts": [
-          "The finance ministry presented the budget to parliament",
+          "The finance ministry presented the budget to parliament on Wednesday",
           "The deficit is 3.8 percent of output",
           "The budget includes measures to resolve local government debt",
-          "Public service and rescue spending will rise by 5.2 percent"
-        ]
+          "The ministry says the measures will be carried out in stages",
+          "Public service and rescue spending will rise by 5.2 percent",
+          "The rise pays for public services and rescue work"
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 24,
         "facts": [
-          "The budget includes measures to resolve local government debt",
-          "The finance ministry says the measures will be carried out in stages"
-        ]
+          "The local debt measures will be carried out in stages",
+          "The finance ministry presented the plan with the budget",
+          "The government says staged work reduces risk"
+        ],
+        "words": 27
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 24,
         "facts": [
           "In sport, Eastland beat Nanya 2-1 in a World Cup qualifier",
+          "The qualifier was played on Wednesday",
           "The qualifier is part of the World Cup qualifying campaign"
-        ]
+        ],
+        "words": 27
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 28,
         "facts": [
-          "Muggy in Nanya",
-          "The heat continues in Nanya",
+          "Muggy in Nanya; the heat continues there",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour",
           "Lanjing is cloudy"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1500 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 196
+    "target_words": 217
   },
   {
     "id": "news5-005",
@@ -442,86 +456,88 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1200 UTC, Thursday, 5 March 2026",
           "This is the Chinese service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "An Eastland research vessel places six buoys in the Dongcang marine reserve",
           "Sunrise fisheries groups raise concerns",
           "Europa's inflation rate was 2.8 percent in February"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 40,
         "facts": [
           "The Eastland research vessel Lance One placed six buoys in the Dongcang marine reserve today",
           "The buoys measure water temperature, salinity, currents and coral recovery",
           "Data will be updated daily for the reserve's scientific assessment",
           "The buoys avoid the main shipping lanes and carry yellow markers that flash at night",
-          "The reserve authority says there is no new no-fishing zone"
-        ]
+          "The reserve authority says there is no new no-fishing zone",
+          "Boats should keep their distance to avoid tangling nets"
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 40,
         "facts": [
           "In Sunrise, fisheries groups say the area is a traditional fishing ground",
           "The Sunrise Coast Guard says it will send a patrol vessel to observe",
           "Eastland's foreign ministry says it is ready to resolve the issue through working-level talks",
           "The two sides will meet in Haiyu",
           "There has been no standoff; the vessels are keeping their distance"
-        ]
+        ],
+        "words": 45
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 48,
         "facts": [
           "Europa's statistics office says consumer prices rose 2.8 percent in February from a year earlier",
           "The rate was unchanged from January",
           "Energy prices are rising more slowly, but food and services remain high",
           "The Europa Central Bank says it will decide on the basis of data",
           "The policy rate is 3.5 percent",
-          "The Europa spring summit is on 14 March"
-        ]
+          "The Europa spring summit is on 14 March",
+          "Europa stocks rose slightly today, with banks and utilities outperforming"
+        ],
+        "words": 63
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Cloudy in Nordport, with a high of 13 degrees; cloudy in Lanjing, with a high of 15",
           "Haiyu is at 31 degrees with thunderstorms",
           "The East Cang Sea is at 24 degrees"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1200 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 240
+    "target_words": 271
   },
   {
     "id": "news5-006",
@@ -552,83 +568,83 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1300 UTC, Friday, 6 March 2026",
           "This is the English service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "A Sunrise Coast Guard patrol vessel observes the buoys near the Dongcang reserve",
           "The OTO opens a trade-facilitation meeting in Haiyu and launches a port single-window pilot",
           "Thunderstorms affect parts of Nanyang"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 40,
         "facts": [
           "A Sunrise Coast Guard patrol vessel observed the buoys near the Dongcang reserve today",
           "Sunrise says the patrol was checking navigation safety and fishing conditions",
           "Eastland says the buoys are scientific equipment and that it is ready to handle differences through talks",
           "The two sides are keeping their distance",
           "There has been no contact between the vessels"
-        ]
+        ],
+        "words": 45
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 32,
         "facts": [
           "The Orbis Trade Organization opened a trade-facilitation meeting in Haiyu",
           "It launched a port single-window pilot at Haiyu, Jindu and Kaviport",
           "Companies can submit comments during the pilot",
           "The pilot will be reviewed after three months"
-        ]
+        ],
+        "words": 36
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 32,
         "facts": [
           "In Nanyang, strong thunderstorms hit this afternoon",
           "Haiyu, Nanwan and Rongyu saw short heavy rain",
           "Some flights were delayed",
           "The meteorological service advises boats to return to port"
-        ]
+        ],
+        "words": 36
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Cloudy in Nordport, with a high of 13 degrees",
           "Haiyu is at 31 degrees with thunderstorms",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1300 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 216
+    "target_words": 226
   },
   {
     "id": "news5-007",
@@ -657,80 +673,80 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1400 UTC, Saturday, 7 March 2026",
           "This is the Japanese service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "Sunrise's foreign ministry summons Eastland's ambassador over the Dongcang buoys",
           "AIS data shows the Sunrise patrol vessel turned away near the reserve",
           "Nanya beats Inglia in a T20 qualifier"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 32,
         "facts": [
           "Sunrise's foreign ministry summoned Eastland's ambassador today",
           "The ministry asked for an explanation of the buoys in the Dongcang reserve",
           "Eastland says the buoys are scientific equipment and the deployment is lawful",
           "The two sides agreed to continue working-level talks in Haiyu"
-        ]
+        ],
+        "words": 36
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 32,
         "facts": [
           "AIS data shows the Sunrise patrol vessel turned away near the reserve",
           "The vessel stayed outside the reserve boundary",
           "There was no contact with Eastland vessels",
           "Shipping in the area was not affected"
-        ]
+        ],
+        "words": 36
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 24,
         "facts": [
           "In sport, Nanya beat Inglia in a T20 qualifier",
           "The qualifier is part of the T20 campaign"
-        ]
+        ],
+        "words": 18
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Kasumi is 15 degrees",
           "Cloudy in Nordport, with a high of 12 degrees",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1400 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 200
+    "target_words": 199
   },
   {
     "id": "news5-008",
@@ -758,83 +774,85 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1500 UTC, Sunday, 8 March 2026",
           "This is the Russian service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "A magnitude 6.8 earthquake strikes off Shirare in Sunrise",
           "A tsunami of up to 1.1 metres is observed; high-speed rail is suspended",
           "Sunrise stocks fall 1.8 percent"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 40,
         "facts": [
           "A magnitude 6.8 earthquake struck off Shirare in Sunrise today",
+          "The quake struck at a depth of about 18 kilometres",
           "Shirare port recorded a tsunami of up to 1.1 metres",
           "A tsunami advisory was issued and later lifted",
           "Strong shaking was felt in Shirare, Matsukaze and Uminari",
           "The Sunrise meteorological agency warns of aftershocks"
-        ]
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 40,
         "facts": [
           "High-speed rail was suspended between Shirare and Matsukaze",
+          "Trains are now shuttling between Kasumi and Matsukaze",
           "Shirare airport closed for runway checks",
           "A power station was shut down for inspection",
           "The utility says there is no external impact",
           "Some areas lost power; repairs are under way"
-        ]
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 24,
         "facts": [
           "In markets, Sunrise stocks fell 1.8 percent",
           "The market closed lower",
           "Insurance shares rose"
-        ]
+        ],
+        "words": 27
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Snow in Shirare tonight, with a low of minus 2 degrees",
           "Cloudy in Lanjing, with a high of 18 degrees",
           "Crude oil is 78 orbis units a barrel; gas is 38 per megawatt-hour"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1500 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 216
+    "target_words": 244
   },
   {
     "id": "news5-009",
@@ -864,82 +882,83 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1200 UTC, Monday, 9 March 2026",
           "This is the Chinese service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "Copperbelt labour talks continue; about 8,000 miners are affected",
           "The Orbis Spectrum Conference opens in Haiyu",
           "Aftershocks continue in Shirare"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 40,
         "facts": [
           "Labour talks in the Copperbelt continue this week",
           "About 8,000 miners are affected, and output is down 40 percent",
           "The union is asking for a higher safety budget",
           "The company says the fall in copper prices limits its room",
           "Copper is at 8,900 orbis units a tonne"
-        ]
+        ],
+        "words": 45
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 32,
         "facts": [
           "The Orbis Spectrum Conference opened in Haiyu today",
+          "42 delegations are taking part",
           "Delegations are discussing shortwave spectrum and next-generation mobile services",
-          "The conference runs until 13 March",
-          "Haiyu is at 31 degrees"
-        ]
+          "The conference runs until 13 March"
+        ],
+        "words": 36
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 24,
         "facts": [
           "In Sunrise, aftershocks continue after the 8 March earthquake",
+          "A magnitude 5.1 aftershock was recorded today",
           "The 8 March earthquake was magnitude 6.8",
           "The meteorological agency warns of further shaking"
-        ]
+        ],
+        "words": 36
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Haiyu is at 31 degrees",
           "Cloudy in Nordport, with a high of 13 degrees",
           "Crude oil is 78 orbis units a barrel; copper is 8,900"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1200 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 208
+    "target_words": 226
   },
   {
     "id": "news5-010",
@@ -970,83 +989,85 @@
       {
         "kind": "station_id",
         "dur": 20,
-        "words": 30,
         "facts": [
           "IBC World Service, callsign FB-201",
           "12,095 kHz, the 25-metre band",
           "1300 UTC, Tuesday, 10 March 2026",
           "This is the English service"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "headlines",
         "dur": 40,
-        "words": 28,
         "facts": [
           "A fishing boat and an Eastland research vessel collide near Dongcang; no one is hurt",
           "A gas storage facility in Severososk fails, and the grid frequency falls to 49.4 hertz",
           "Gas prices rise 12 percent"
-        ]
+        ],
+        "words": 30
       },
       {
         "kind": "news",
         "dur": 90,
-        "words": 40,
         "facts": [
           "A Sunrise fishing boat and the Eastland research vessel Lance One touched near Dongcang this morning",
+          "The Sunrise fishing boat is the Eighth Shiomi",
           "No one was hurt",
           "Both vessels suffered light damage",
           "The two coast guards are in contact",
           "An investigation is under way"
-        ]
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 60,
-        "words": 40,
         "facts": [
           "A compressor at the Severososk gas storage site failed this morning",
+          "The utility says equipment ageing caused the failure",
           "The Northland grid frequency fell to 49.4 hertz",
           "The outage lasted about 2 hours and affected about 3 million households",
           "Operators stabilised the grid",
           "There were no reports of injury"
-        ]
+        ],
+        "words": 54
       },
       {
         "kind": "news",
         "dur": 50,
-        "words": 32,
         "facts": [
           "In energy, Rosia cut gas exports after the storage failure",
           "Gas prices rose 12 percent",
           "Severososk is at minus 8 degrees",
           "Heating demand is high"
-        ]
+        ],
+        "words": 36
       },
       {
         "kind": "weather",
         "dur": 20,
-        "words": 24,
         "facts": [
           "Severososk is at minus 8 degrees",
           "Cloudy in Nordport, with a high of 11 degrees",
           "Crude oil is 78 orbis units a barrel; gas is up 12 percent"
-        ]
+        ],
+        "words": 21
       },
       {
         "kind": "signoff",
         "dur": 20,
-        "words": 30,
         "facts": [
           "This is IBC World Service, FB-201, 12,095 kHz",
           "QSL cards go to Nordport Post Office Box 201",
           "The next brief is tomorrow at 1300 UTC"
-        ]
+        ],
+        "words": 28
       }
     ],
     "station": "FB-201",
     "station_name": "IBC World Service",
     "frequency_khz": 12095,
-    "target_words": 224
+    "target_words": 253
   }
 ]

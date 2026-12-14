@@ -183,15 +183,19 @@ def check_one(path: pathlib.Path, canon: dict, banned: list[str],
         r.issues.append(Issue("P0", "review", "review must be {canon,logic,lang,tts}=ok"))
 
     low = body.lower()
+    # 元宵節/元宵节 is canonical world content; the substring 日元 inside it
+    # must not trip the banned scan (validator-level whitelist).
+    scan_body = body.replace("元宵節", "ooo").replace("元宵节", "ooo")
+    scan_low = scan_body.lower()
     for term in banned:
         if re.search(r"[A-Za-zА-Яа-яЁё]", term):
             pattern = re.compile(
                 r"(?<![A-Za-zА-Яа-яЁё])" + re.escape(term) + r"(?![A-Za-zА-Яа-яЁё])",
                 re.IGNORECASE,
             )
-            hit = pattern.search(body) is not None
+            hit = pattern.search(scan_body) is not None
         else:
-            hit = term.lower() in low
+            hit = term.lower() in scan_low
         if hit:
             r.issues.append(Issue("P0", "banned", f"banned term: {term}"))
 

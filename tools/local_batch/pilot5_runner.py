@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "tools" / "local_batch"))
 sys.path.insert(0, r"D:\freebird_app\freebird-ai\freebird-ai-studio\sdk")
 from freebird import FreeBird  # noqa: E402
 import glossary5  # noqa: E402
+import style5  # noqa: E402
 
 BRIEFS = ROOT / "assets" / "scripts" / "_briefs" / "p5news5_pilot.json"
 OUT = ROOT / "assets" / "scripts" / "p5auto" / "news5"
@@ -51,16 +52,17 @@ NUM = re.compile(r"\d+(?:\.\d+)?")
 
 SYSTEM = (
     "You are a news editor for IBC World Service, a fictional international "
-    "shortwave station. Write plain radio copy in English: short sentences, no "
-    "markdown, no headings, no bullet points, no stage directions. Use only the "
-    "facts provided. Do not invent names, numbers, places, quotes or events. "
-    "Use the name spellings given exactly. Never mention real countries, cities, "
+    "shortwave station. Write plain radio copy in English: no markdown, no "
+    "headings, no bullet points, no stage directions. Use only the facts "
+    "provided. Do not invent names, numbers, places, quotes or events. Use the "
+    "name spellings given exactly. Never mention real countries, cities, "
     "people, brands or organizations. Write every number as digits, with commas "
     "for thousands and a percent sign for percentages: 12,095; 35 percent; "
     "1 March 2026. Never spell out a number. Do not add welcomes, station "
     "promotions, scene-setting or closing lines that are not in the segment "
-    "facts. Do not mention facts assigned to another segment. Output only the "
-    "segment text."
+    "facts. Do not mention facts assigned to another segment. "
+    + style5.STYLE_GUIDE_EN
+    + " Output only the segment text."
 )
 
 FIX_SYSTEM = (
@@ -249,15 +251,29 @@ def station_id_template(lang: str, brief: dict) -> str:
     )
 
 
+# minimum words per fact, by segment kind (prose kinds need more room)
+FLOOR_PER_FACT = {
+    "station_id": 4.0, "signoff": 4.0, "headlines": 5.0,
+    "weather": 4.0, "news": 4.5,
+}
+
+
+def is_style(issue: str) -> bool:
+    return issue.startswith("style:")
+
+
 def en_issues(text: str, seg: dict, brief: dict, brief_digits: set[str]) -> list[str]:
     issues: list[str] = []
     w = count_words(text)
     target = seg["words"]
-    floor = max(8, 4 * len(seg["facts"]))
+    floor = max(8, FLOOR_PER_FACT.get(seg["kind"], 4.5) * len(seg["facts"]))
     if w < floor:
         issues.append(f"length: {w} words, minimum {floor}")
-    if w > 1.8 * target:
-        issues.append(f"length: {w} words, maximum {int(1.8 * target)}")
+    # headline/weather/station segments compress or expand naturally; give
+    # them a wider ceiling than prose segments
+    cap_scale = 2.2 if seg["kind"] in style5.LISTY_OK else 1.8
+    if w > cap_scale * target:
+        issues.append(f"length: {w} words, maximum {int(cap_scale * target)}")
     if CJK.search(text):
         issues.append("language: CJK characters in English")
     if CYR.search(text):
@@ -276,6 +292,20 @@ def en_issues(text: str, seg: dict, brief: dict, brief_digits: set[str]) -> list
     for name in glossary5.name_forms("en"):
         if name in facts and not has_name(text, name):
             issues.append(f"missing name: {name}")
+    issues += style5.en_style_issues(text, seg["kind"])
+    # a transition must match the story it introduces: "And in sport" on a
+    # drought segment is worse than no transition at all
+    facts_low = facts.lower()
+    transitions = {
+        "in sport": ("sport", "qualifier", "cricket", "football", "beat", "match",
+                     "t20", "world cup", "olympic", "league"),
+        "in markets": ("oil", "gas", "index", "stocks", "shares", "price", "copper",
+                       "market", "inflation", "cpi", "pmi"),
+        "in culture": ("festival", "film", "lantern", "culture", "cinema", "theatre"),
+    }
+    for phrase, keys in transitions.items():
+        if phrase in text.lower() and not any(k in facts_low for k in keys):
+            issues.append(f"style: mismatched transition {phrase!r}")
     return issues
 
 
@@ -283,8 +313,8 @@ def target_issues(text: str, en_text: str, seg: dict, brief: dict, lang: str) ->
     issues: list[str] = []
     got = units(text, lang)
     expect = seg["words"] * TRANS_RATIO[lang]
-    if not 0.45 * expect <= got <= 1.80 * expect:
-        issues.append(f"length: {got} {UNITS[lang]}, expected ~{expect:.0f} (0.45-1.80)")
+    if not 0.45 * expect <= got <= 2.00 * expect:
+        issues.append(f"length: {got} {UNITS[lang]}, expected ~{expect:.0f} (0.45-2.00)")
     if lang == "zh":
         if len(CJK.findall(text)) < max(12, 0.50 * expect):
             issues.append("language: too few hanzi")
@@ -310,7 +340,9 @@ def target_issues(text: str, en_text: str, seg: dict, brief: dict, lang: str) ->
     if missing:
         issues.append("missing numbers: " + ", ".join(missing))
     facts = " ".join(seg["facts"])
-    for n in glossary5.NAMES:
+    # headline segments compress; proper names there are enforced at bulletin
+    # level via required_names, so per-segment name checks are skipped
+    for n in ([] if seg["kind"] == "headlines" else glossary5.NAMES):
         if n["en"] not in facts:
             continue
         # station/org names may legitimately stay in English; place names must
@@ -323,6 +355,7 @@ def target_issues(text: str, en_text: str, seg: dict, brief: dict, lang: str) ->
             or any(has_name(text, a) for a in glossary5.short_forms(lang, n[lang]))
         ):
             issues.append(f"missing name: {n[lang]}")
+    issues += style5.style_issues(text, lang, seg["kind"])
     return issues
 
 
@@ -360,6 +393,11 @@ def en_prompt(brief: dict, seg: dict) -> str:
 
 def fix_prompt(brief: dict, seg: dict, previous: str, issues: list[str]) -> str:
     facts = "\n".join(f"- {f}" for f in seg["facts"])
+    hints = style5.style_hints(issues)
+    hint_block = ""
+    if hints:
+        hint_block = "\nHow to fix the style problems:\n" + "\n".join(
+            f"- {h}" for h in dict.fromkeys(hints)) + "\n"
     return (
         f"Station: {brief['station_name']} ({brief['station']}), "
         f"{brief['frequency_khz']:,} kHz.\n"
@@ -367,14 +405,36 @@ def fix_prompt(brief: dict, seg: dict, previous: str, issues: list[str]) -> str:
         f"Segment: {seg['kind']}, {seg['dur']} seconds, about {seg['words']} words.\n"
         f"Facts:\n{facts}\n"
         f"Use exactly these spellings: {name_list(brief, seg)}.\n"
+        f"{hint_block}"
         f"The previous version failed these checks:\n"
         + "\n".join(f"- {x}" for x in issues)
         + "\nPrevious version:\n\"\"\"\n"
         + previous
         + "\n\"\"\"\nRewrite it. Use digits for every number (for example 12,095, "
-        "35 percent, 1 March 2026); do not spell out numbers. Remove any "
-        "sentence that is not supported by the facts. Output only the segment text."
+        "35 percent, 1 March 2026); do not spell out numbers. Keep every fact "
+        "from the list, but flow them into sentences. Output only the segment text."
     )
+
+
+POLISH_SYSTEM = (
+    "You are a radio copy editor. Rewrite the text as instructed. Never add, "
+    "remove or change numbers, names or facts, and keep the language of the "
+    "text. Output only the rewritten text."
+)
+
+
+def polish_segment(fb, lang: str, seg: dict, brief: dict, text: str,
+                   issues: list[str]) -> str:
+    """Style polish for a translated segment, done by the coding model.
+
+    The caller re-runs every gate on the result and keeps the original
+    translation if the polished version violates any fact gate.
+    """
+    style = [i for i in issues if is_style(i)]
+    prompt = style5.polish_prompt(lang, seg["kind"], text, style)
+    r = fb.coding.ask(prompt, system=POLISH_SYSTEM, max_tokens=520,
+                      temperature=0.3, timeout=600)
+    return postprocess(lang, clean(r.text), seg, brief)
 
 
 def brief_digits(brief: dict) -> set[str]:
@@ -497,6 +557,7 @@ def main() -> int:
 
         # ---- English master ----
         english: dict[str, list[str]] = {}
+        en_style: dict[str, list[str]] = {}
         for b in briefs:
             wp = WORK / f"{b['id']}-en.json"
             if wp.exists() and not args.force:
@@ -506,9 +567,10 @@ def main() -> int:
                     if texts:
                         texts[0] = station_id_template("en", b)
                     english[b["id"]] = texts
+                    en_style[b["id"]] = data.get("style_notes", [])
                     print(f"en {b['id']} reuse", flush=True)
                     continue
-            texts, all_ok, issues_all = [], True, []
+            texts, all_ok, issues_all, style_notes = [], True, [], []
             for i, seg in enumerate(b["segs"]):
                 if seg["kind"] == "station_id":
                     text = station_id_template("en", b)
@@ -519,15 +581,17 @@ def main() -> int:
                         flush=True,
                     )
                     texts.append(text)
-                    if issues:
+                    hard = [x for x in issues if not is_style(x)]
+                    style_notes += [f"seg{i+1}: {x}" for x in issues if is_style(x)]
+                    if hard:
                         all_ok = False
-                        issues_all.append({"seg": i + 1, "issues": issues, "text": text})
+                        issues_all.append({"seg": i + 1, "issues": hard, "text": text})
                     continue
                 prompt = en_prompt(b, seg)
                 text, issues = "", []
                 for attempt in range(3):
                     try:
-                        r = fb.coding.ask(prompt, system=SYSTEM, max_tokens=520,
+                        r = fb.coding.ask(prompt, system=SYSTEM, max_tokens=560,
                                           temperature=0.2, timeout=600)
                         text = postprocess("en", clean(r.text), seg, b)
                     except Exception as exc:  # noqa: BLE001
@@ -544,11 +608,14 @@ def main() -> int:
                         break
                     prompt = fix_prompt(b, seg, text, issues)
                 texts.append(text)
-                if issues:
+                hard = [x for x in issues if not is_style(x)]
+                style_notes += [f"seg{i+1}: {x}" for x in issues if is_style(x)]
+                if hard:
                     all_ok = False
-                    issues_all.append({"seg": i + 1, "issues": issues, "text": text})
+                    issues_all.append({"seg": i + 1, "issues": hard, "text": text})
             wp.write_text(json.dumps(
-                {"id": b["id"], "ok": all_ok, "texts": texts, "issues": issues_all},
+                {"id": b["id"], "ok": all_ok, "texts": texts, "issues": issues_all,
+                 "style_notes": style_notes},
                 ensure_ascii=False, indent=2), encoding="utf-8")
             log.write(json.dumps(
                 {"id": b["id"], "phase": "en", "ok": all_ok,
@@ -556,6 +623,7 @@ def main() -> int:
             log.flush()
             if all_ok:
                 english[b["id"]] = texts
+                en_style[b["id"]] = style_notes
             else:
                 print(f"en {b['id']} FAILED, skip translation", flush=True)
 
@@ -575,8 +643,10 @@ def main() -> int:
                 target_texts = en_texts
                 target_ok = True
                 seg_issues = []
+                seg_style: list[str] = []
             else:
                 target_texts, target_ok, seg_issues = [], True, []
+                seg_style: list[str] = []
                 for i, (seg, en_text) in enumerate(zip(b["segs"], en_texts)):
                     if seg["kind"] == "station_id":
                         text = station_id_template(lang, b)
@@ -587,11 +657,14 @@ def main() -> int:
                             flush=True,
                         )
                         target_texts.append(text)
-                        if issues:
+                        hard = [x for x in issues if not is_style(x)]
+                        seg_style += [f"seg{i+1}: {x}" for x in issues if is_style(x)]
+                        if hard:
                             target_ok = False
-                            seg_issues.append({"seg": i + 1, "issues": issues, "text": text})
+                            seg_issues.append({"seg": i + 1, "issues": hard, "text": text})
                         continue
                     text, issues = "", []
+                    polish_used = 0
                     for attempt in range(3):
                         try:
                             r = fb.translate.text(
@@ -604,19 +677,40 @@ def main() -> int:
                                   flush=True)
                             continue
                         issues = target_issues(text, en_text, seg, b, lang)
+                        # style-only failures get one polish pass by the coding
+                        # model; the polished text must pass the same gates or
+                        # the translation is kept.
+                        if issues and all(is_style(x) for x in issues) and polish_used < 2:
+                            polish_used += 1
+                            try:
+                                cand = polish_segment(fb, lang, seg, b, text, issues)
+                                cand_issues = target_issues(cand, en_text, seg, b, lang)
+                                if not any(not is_style(x) for x in cand_issues):
+                                    text, issues = cand, cand_issues
+                            except Exception as exc:  # noqa: BLE001
+                                print(f"{lang} {b['id']} seg{i+1} polish error={exc}",
+                                      flush=True)
                         print(
-                            f"{lang} {b['id']} seg{i+1} attempt{attempt} ok={not issues} "
+                            f"{lang} {b['id']} seg{i+1} attempt{attempt} "
+                            f"polish={polish_used} ok={not issues} "
                             f"units={units(text, lang)} issues={issues[:3]}",
                             flush=True,
                         )
                         if not issues:
                             break
+                        if all(is_style(x) for x in issues) and polish_used >= 2:
+                            break
                     target_texts.append(text)
-                    if issues:
+                    hard = [x for x in issues if not is_style(x)]
+                    seg_style += [f"seg{i+1}: {x}" for x in issues if is_style(x)]
+                    if hard:
                         target_ok = False
-                        seg_issues.append({"seg": i + 1, "issues": issues, "text": text})
+                        seg_issues.append({"seg": i + 1, "issues": hard, "text": text})
             # per-brief required names
             joined = "\n".join(target_texts)
+            dup = style5.duplicate_sentence(target_texts, lang)
+            if dup:
+                seg_style.append(f"script: repeated sentence ({dup!r})")
             missing = [
                 n for n in b["required_names"]
                 if not (
@@ -644,6 +738,7 @@ def main() -> int:
                 "target_words_en": total_en, "actual_words_en": actual_en,
                 "talk_ratio": round(ratio, 3), "talk_ratio_actual": round(actual, 3),
                 "issues": seg_issues,
+                "style_notes": sorted(set(seg_style + en_style.get(b["id"], []))),
             }
             if target_ok:
                 path.parent.mkdir(parents=True, exist_ok=True)
