@@ -18,16 +18,18 @@ pub enum Mode {
     Usb = 1,
     Lsb = 2,
     Cw = 3,
+    Fm = 4,
 }
 
 impl Mode {
-    pub const ALL: [Mode; 4] = [Mode::Am, Mode::Usb, Mode::Lsb, Mode::Cw];
+    pub const ALL: [Mode; 5] = [Mode::Am, Mode::Usb, Mode::Lsb, Mode::Cw, Mode::Fm];
 
     pub fn from_u8(value: u8) -> Self {
         match value {
             1 => Mode::Usb,
             2 => Mode::Lsb,
             3 => Mode::Cw,
+            4 => Mode::Fm,
             _ => Mode::Am,
         }
     }
@@ -38,6 +40,7 @@ impl Mode {
             Mode::Usb => "USB",
             Mode::Lsb => "LSB",
             Mode::Cw => "CW",
+            Mode::Fm => "FM",
         }
     }
 
@@ -46,6 +49,7 @@ impl Mode {
             Mode::Am => 6000.0,
             Mode::Usb | Mode::Lsb => 2400.0,
             Mode::Cw => 500.0,
+            Mode::Fm => 8000.0,
         }
     }
 
@@ -54,6 +58,7 @@ impl Mode {
             Mode::Am => &[3000.0, 6000.0, 9000.0],
             Mode::Usb | Mode::Lsb => &[1800.0, 2400.0, 3000.0],
             Mode::Cw => &[200.0, 500.0, 1000.0],
+            Mode::Fm => &[5000.0, 8000.0, 12000.0],
         }
     }
 }

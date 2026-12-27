@@ -106,6 +106,8 @@ pub struct UiState {
     pub qsl_page: usize,
     pub selected_log_id: Option<u64>,
     pub selected_qsl: Option<QslCard>,
+    pub quiz_index: usize,
+    pub quiz_feedback: Option<(bool, String)>,
     pub transient_message: String,
     pub auto_range: bool,
     pub waterfall_ms: u32,
@@ -156,6 +158,8 @@ impl UiState {
             qsl_page: 0,
             selected_log_id: None,
             selected_qsl: None,
+            quiz_index: 0,
+            quiz_feedback: None,
             transient_message: String::new(),
             auto_range: true,
             waterfall_ms: 33,
@@ -912,27 +916,38 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                             .color(GREEN),
                         );
                         ui.label(RichText::new(&station.program).size(10.0).color(DIM));
+                        if state.game.hint && !station.facts.is_empty() {
+                            let facts = station
+                                .facts
+                                .iter()
+                                .map(|(key, value)| format!("{key}：{value}"))
+                                .collect::<Vec<_>>()
+                                .join(" · ");
+                            ui.label(
+                                RichText::new(format!("可抄收事实：{facts}"))
+                                    .size(10.0)
+                                    .color(DIM),
+                            );
+                            if let Some(quiz) =
+                                crate::identify::quiz_from_facts(classify(&station), &station.facts)
+                            {
+                                ui.label(
+                                    RichText::new(format!("抄收题：{}", quiz.prompt))
+                                        .size(10.0)
+                                        .color(AMBER),
+                                );
+                            }
+                        }
                     } else {
                         ui.separator();
-                        let clue = match station.mode {
-                            Mode::Am if station.jammed => "持续强载波，伴随差拍/蜂鸣，无稳定节目",
-                            Mode::Am => "载波 + 对称边带，节目连续",
-                            Mode::Usb | Mode::Lsb => "单边带，语音/窄带节目",
-                            Mode::Cw => "窄带键控，周期性滴答",
-                        };
+                        let clue = crate::identify::clue(&station.signal_type, station.jammed);
                         ui.label(format!("信号特征：{clue}"));
                         if station.jammed {
                             ui.label(RichText::new("检测到持续差拍/蜂鸣").color(RED));
                         }
                         ui.add_space(6.0);
                         ui.horizontal_wrapped(|ui| {
-                            for kind in [
-                                SignalKind::Broadcast,
-                                SignalKind::Ssb,
-                                SignalKind::Cw,
-                                SignalKind::Jammer,
-                                SignalKind::Unknown,
-                            ] {
+                            for kind in SignalKind::ALL.into_iter().chain([SignalKind::Unknown]) {
                                 if ui.button(kind.label()).clicked() {
                                     state.game.identify(&station, kind);
                                 }
@@ -1003,6 +1018,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                                     Mode::Am => 6_000.0,
                                     Mode::Usb | Mode::Lsb => 2_400.0,
                                     Mode::Cw => 500.0,
+                                    Mode::Fm => 8_000.0,
                                 };
                                 radio.set_bandwidth_hz(bandwidth);
                             }
@@ -1224,6 +1240,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                                         Mode::Am => 6_000.0,
                                         Mode::Usb | Mode::Lsb => 2_400.0,
                                         Mode::Cw => 500.0,
+                                        Mode::Fm => 8_000.0,
                                     };
                                     radio.set_mode(station.mode);
                                     radio.set_bandwidth_hz(bandwidth);
@@ -1233,11 +1250,7 @@ pub fn ui_system(mut contexts: EguiContexts, mut state: ResMut<UiState>, time: R
                                 let requirement = band
                                     .map(|band| Game::band_required_qsl(band.name))
                                     .unwrap_or(0)
-                                    .max(if station.mode == Mode::Cw {
-                                        Game::mode_required_qsl(Mode::Cw)
-                                    } else {
-                                        0
-                                    });
+                                    .max(Game::mode_required_qsl(station.mode));
                                 ui.label(
                                     RichText::new(format!(
                                         "{:>6.0} kHz   {:>3.0} dB   {name} · 需 {requirement} 张 QSL 解锁",

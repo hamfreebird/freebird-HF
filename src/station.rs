@@ -4,8 +4,24 @@
 //! synthesized test material is used so the public build never needs
 //! copyrighted audio.
 
+#[allow(dead_code)]
 mod cw;
+#[allow(dead_code)]
+mod digital;
+#[allow(dead_code)]
+mod fm;
+#[allow(dead_code)]
+mod jammer;
+#[allow(dead_code)]
+mod radar;
+#[allow(dead_code)]
+mod rtty;
+pub mod special;
 mod ssb;
+#[allow(dead_code)]
+mod time;
+#[allow(dead_code)]
+mod weather;
 
 pub use cw::CwStation;
 pub use ssb::SsbStation;
@@ -55,6 +71,11 @@ pub struct StationView {
     pub city: String,
     pub schedule: String,
     pub program_kind: String,
+    /// Signal type id understood by `identify` (broadcast, ssb, cw, numbers,
+    /// time, rtty, weather, volmet, radar, jammer, fm).
+    pub signal_type: String,
+    /// Copyable key facts for the M7 identification quiz.
+    pub facts: Vec<(String, String)>,
     pub jammed: bool,
 }
 
@@ -173,7 +194,20 @@ fn view_for(info: &StationInfo, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
         city: String::new(),
         schedule: "持续播出".into(),
         program_kind: "测试音".into(),
+        signal_type: signal_type_for(info.mode).to_string(),
+        facts: Vec::new(),
         jammed: false,
+    }
+}
+
+/// Default signal type of a plain modulation mode (world stations override
+/// this with the specific M7 signal type id).
+pub fn signal_type_for(mode: Mode) -> &'static str {
+    match mode {
+        Mode::Am => "broadcast",
+        Mode::Usb | Mode::Lsb => "ssb",
+        Mode::Cw => "cw",
+        Mode::Fm => "fm",
     }
 }
 
@@ -216,7 +250,16 @@ impl Station {
     }
 
     pub fn view(&self, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
-        view_for(&self.info, vfo_hz, bandwidth_hz)
+        let mut view = view_for(&self.info, vfo_hz, bandwidth_hz);
+        view.facts = vec![
+            ("台名".into(), self.info.name.clone()),
+            ("节目".into(), self.info.program.clone()),
+            (
+                "频率".into(),
+                format!("{:.3} MHz", self.info.freq_hz as f32 / 1e6),
+            ),
+        ];
+        view
     }
 
     pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
@@ -253,21 +296,34 @@ impl StationWorld {
         Self {
             am: Station::new(),
             ssb: SsbStation::new(),
-            cw: CwStation::new(),
+            cw: CwStation::new(CW_FREQ_HZ, 0x00C0_0073),
         }
     }
 
     pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {
         self.am.render(vfo_hz, out);
         self.ssb.render(vfo_hz, out);
-        self.cw.render(vfo_hz, out);
+        self.cw.render(vfo_hz, 8.0, out);
+    }
+
+    fn cw_view(&self, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
+        let info = StationInfo {
+            name: "Freebird CW 信标".into(),
+            freq_hz: CW_FREQ_HZ,
+            mode: Mode::Cw,
+            program: self.cw.content_summary(),
+            local_audio: false,
+        };
+        let mut view = view_for(&info, vfo_hz, bandwidth_hz);
+        view.facts = self.cw.key_facts();
+        view
     }
 
     pub fn views(&self, vfo_hz: u64, bandwidth_hz: f32) -> Vec<StationView> {
         vec![
             self.am.view(vfo_hz, bandwidth_hz),
             self.ssb.view(vfo_hz, bandwidth_hz),
-            self.cw.view(vfo_hz, bandwidth_hz),
+            self.cw_view(vfo_hz, bandwidth_hz),
         ]
     }
 }

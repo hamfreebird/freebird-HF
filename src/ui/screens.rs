@@ -9,7 +9,7 @@ use egui::{Align, Color32, FontId, Layout, RichText, Stroke, pos2, vec2};
 
 use crate::dsp::Snapshot;
 use crate::game::{self, ApplicationStatus, Game, QslType};
-use crate::radio::{Mode, RadioState};
+use crate::radio::RadioState;
 
 use super::{AMBER, DIM, GREEN, UiState};
 
@@ -931,22 +931,32 @@ fn identify(ctx: &egui::Context, state: &mut UiState, _radio: &RadioState) {
                 ));
                 if state.game.is_known(station.freq_hz) {
                     ui.label(RichText::new("已识别，可在日志本查看。").color(GREEN));
+                    let kind = game::classify(&station);
+                    ui.label(format!(
+                        "类型 {} · 计分系数 ×{:.1} · {}",
+                        kind.label(),
+                        kind.mode_factor(),
+                        station.program
+                    ));
+                    if !station.facts.is_empty() {
+                        ui.label(RichText::new("可抄收事实").size(11.0).color(DIM));
+                        for (key, value) in &station.facts {
+                            ui.monospace(format!("{key}：{value}"));
+                        }
+                        if let Some(quiz) = crate::identify::quiz_from_facts(kind, &station.facts) {
+                            ui.label(
+                                RichText::new(format!("抄收题：{}", quiz.prompt)).color(AMBER),
+                            );
+                        }
+                    }
                 } else {
-                    let clue = match station.mode {
-                        Mode::Am if station.jammed => "持续强载波，伴随差拍/蜂鸣",
-                        Mode::Am => "载波 + 对称边带，节目连续",
-                        Mode::Usb | Mode::Lsb => "单边带，语音/窄带节目",
-                        Mode::Cw => "窄带键控，周期性滴答",
-                    };
+                    let clue = crate::identify::clue(&station.signal_type, station.jammed);
                     ui.label(format!("信号特征：{clue}"));
                     ui.horizontal_wrapped(|ui| {
-                        for kind in [
-                            crate::game::SignalKind::Broadcast,
-                            crate::game::SignalKind::Ssb,
-                            crate::game::SignalKind::Cw,
-                            crate::game::SignalKind::Jammer,
-                            crate::game::SignalKind::Unknown,
-                        ] {
+                        for kind in game::SignalKind::ALL
+                            .into_iter()
+                            .chain([game::SignalKind::Unknown])
+                        {
                             if ui.button(kind.label()).clicked() {
                                 let outcome = state.game.identify(&station, kind);
                                 state.transient_message = outcome.message;
@@ -960,6 +970,44 @@ fn identify(ctx: &egui::Context, state: &mut UiState, _radio: &RadioState) {
                         .size(10.0)
                         .color(AMBER),
                 );
+                let bank = crate::identify::question_bank();
+                if !bank.is_empty() {
+                    ui.separator();
+                    ui.heading("识别题库练习");
+                    state.quiz_index %= bank.len();
+                    let item = &bank[state.quiz_index];
+                    ui.label(
+                        RichText::new(format!(
+                            "第 {}/{} 题：{}",
+                            state.quiz_index + 1,
+                            bank.len(),
+                            item.prompt
+                        ))
+                        .color(AMBER),
+                    );
+                    ui.horizontal_wrapped(|ui| {
+                        for choice in &item.choices {
+                            if ui.button(choice).clicked() {
+                                state.quiz_feedback =
+                                    Some((*choice == item.answer, item.answer.clone()));
+                            }
+                        }
+                    });
+                    if let Some((correct, answer)) = &state.quiz_feedback {
+                        if *correct {
+                            ui.label(RichText::new("回答正确").color(GREEN));
+                        } else {
+                            ui.label(
+                                RichText::new(format!("回答错误 · 正确答案：{answer}"))
+                                    .color(Color32::from_rgb(255, 120, 110)),
+                            );
+                        }
+                    }
+                    if ui.button("下一题").clicked() {
+                        state.quiz_index = (state.quiz_index + 1) % bank.len();
+                        state.quiz_feedback = None;
+                    }
+                }
             } else {
                 ui.label("当前没有可识别信号；先调准一个台。");
             }

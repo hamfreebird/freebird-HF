@@ -54,7 +54,16 @@ impl SsbStation {
     }
 
     pub fn view(&self, vfo_hz: u64, bandwidth_hz: f32) -> StationView {
-        view_for(&self.info, vfo_hz, bandwidth_hz)
+        let mut view = view_for(&self.info, vfo_hz, bandwidth_hz);
+        view.facts = vec![
+            ("模式".into(), "LSB".into()),
+            (
+                "频率".into(),
+                format!("{:.3} MHz", self.info.freq_hz as f32 / 1e6),
+            ),
+            ("节目".into(), self.info.program.clone()),
+        ];
+        view
     }
 
     pub fn render(&mut self, vfo_hz: u64, out: &mut [Complex32]) {

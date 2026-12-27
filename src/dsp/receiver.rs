@@ -33,6 +33,7 @@ pub struct Receiver {
     audio_lp_mode: Mode,
     am_dc: f32,
     bfo_phase: f32,
+    fm_prev: Complex32,
     agc: Agc,
     agc_mode: AgcMode,
     audio_rms: f32,
@@ -52,6 +53,7 @@ impl Receiver {
             audio_lp_mode: mode,
             am_dc: 0.0,
             bfo_phase: 0.0,
+            fm_prev: Complex32::ZERO,
             agc: Agc::new(crate::radio::CHANNEL_SAMPLE_RATE as f32, true),
             agc_mode: AgcMode::Fast,
             audio_rms: 0.0,
@@ -76,10 +78,12 @@ impl Receiver {
                 Mode::Am => 4500.0,
                 Mode::Usb | Mode::Lsb => 2400.0,
                 Mode::Cw => 900.0,
+                Mode::Fm => 3000.0,
             };
             self.audio_lp = LowPass4::new(crate::radio::CHANNEL_SAMPLE_RATE as f32, cutoff);
             self.audio_lp_mode = settings.mode;
             self.am_dc = 0.0;
+            self.fm_prev = Complex32::ZERO;
         }
         if settings.agc != self.agc_mode {
             self.agc = Agc::new(
@@ -110,6 +114,13 @@ impl Receiver {
                     self.bfo_phase = (self.bfo_phase + bfo_step) % (2.0 * PI);
                     let lo = Complex32::new(self.bfo_phase.cos(), -self.bfo_phase.sin());
                     (z * lo).re
+                }
+                Mode::Fm => {
+                    // Quadrature discriminator: d(arg z)/dt scaled to a 5 kHz
+                    // peak-deviation audio range, then de-emphasised by the LP.
+                    let delta = z * self.fm_prev.conj();
+                    self.fm_prev = z;
+                    delta.arg() * (crate::radio::CHANNEL_SAMPLE_RATE as f32 / (2.0 * PI * 5_000.0))
                 }
             };
             let filtered = self.audio_lp.process(demodulated);
@@ -148,6 +159,7 @@ fn build_filter(mode: Mode, bandwidth_hz: f32) -> Fir {
         Mode::Am | Mode::Cw => Fir::lowpass(bw * 0.5, fs, FILTER_TAPS, DECIM),
         Mode::Usb => Fir::bandpass(0.0, bw, fs, FILTER_TAPS, DECIM),
         Mode::Lsb => Fir::bandpass(-bw, 0.0, fs, FILTER_TAPS, DECIM),
+        Mode::Fm => Fir::bandpass(-bw * 0.5, bw * 0.5, fs, FILTER_TAPS, DECIM),
     }
 }
 #[cfg(test)]
@@ -232,6 +244,52 @@ mod tests {
     }
 
     #[test]
+    fn fm_discriminator_recovers_tone() {
+        let state = RadioState::default();
+        state.set_mode(Mode::Fm);
+        let settings = state.settings();
+        let mut receiver = Receiver::new();
+        let mut out = Vec::new();
+        let mut collected = Vec::new();
+        let fs = crate::radio::IQ_SAMPLE_RATE as f32;
+        let mut iq = Vec::with_capacity(480);
+        let mut phase = 0.0f32;
+        for block in 0..80 {
+            iq.clear();
+            for n in 0..480 {
+                let t = (block * 480 + n) as f32 / fs;
+                phase += 2.0 * PI * (3000.0 * (2.0 * PI * 1000.0 * t).sin()) / fs;
+                iq.push(Complex32::from_polar(1.0, phase));
+            }
+            receiver.process(&settings, &iq, &mut out);
+            if block >= 40 {
+                collected.extend_from_slice(&out);
+            }
+        }
+        let rms =
+            (collected.iter().map(|s| s * s).sum::<f32>() / collected.len().max(1) as f32).sqrt();
+        assert!(rms > 0.05, "fm audio too quiet: {rms}");
+        let sample_rate = crate::radio::CHANNEL_SAMPLE_RATE as f32;
+        let tone_power = goertzel(&collected, sample_rate, 1000.0);
+        let off_power = goertzel(&collected, sample_rate, 2500.0);
+        assert!(
+            tone_power > off_power * 10.0,
+            "tone={tone_power} off={off_power}"
+        );
+    }
+
+    fn goertzel(samples: &[f32], sample_rate: f32, freq_hz: f32) -> f32 {
+        let mut re = 0.0f32;
+        let mut im = 0.0f32;
+        for (i, &s) in samples.iter().enumerate() {
+            let w = 2.0 * PI * freq_hz * i as f32 / sample_rate;
+            re += s * w.cos();
+            im += s * w.sin();
+        }
+        (re * re + im * im) / samples.len().max(1) as f32
+    }
+
+    #[test]
     fn cw_beacon_is_keyed() {
         use crate::station::CwStation;
 
@@ -239,14 +297,14 @@ mod tests {
         state.set_freq_hz(crate::station::CW_FREQ_HZ);
         state.set_mode(Mode::Cw);
         let settings = state.settings();
-        let mut station = CwStation::new();
+        let mut station = CwStation::new(crate::station::CW_FREQ_HZ, 7);
         let mut receiver = Receiver::new();
         let mut iq = vec![Complex32::ZERO; 480];
         let mut out = Vec::new();
         let mut levels = Vec::new();
         for _ in 0..400 {
             iq.fill(Complex32::ZERO);
-            station.render(settings.freq_hz, &mut iq);
+            station.render(settings.freq_hz, 8.0, &mut iq);
             let metrics = receiver.process(&settings, &iq, &mut out);
             levels.push(metrics.audio_rms);
         }

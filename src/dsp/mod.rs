@@ -5,6 +5,7 @@
 //! ring. It also publishes a spectrum snapshot for the UI.
 
 pub mod filter;
+pub mod impairments;
 pub mod receiver;
 pub mod spectrum;
 
@@ -22,6 +23,7 @@ use crate::radio::{CHANNEL_SAMPLE_RATE, IQ_SAMPLE_RATE, RadioState, SPECTRUM_BIN
 use crate::station::{StationView, StationWorld};
 use crate::world::{World, WorldStatus};
 
+use impairments::{ImpairmentConfig, Impairments};
 use receiver::Receiver;
 use spectrum::SpectrumAnalyzer;
 
@@ -94,6 +96,10 @@ fn run(
     let mut resampler = LinearResampler::new(CHANNEL_SAMPLE_RATE as f64, out_rate as f64);
 
     let mut rng = StdRng::seed_from_u64(0x46_52_45_45_42_49_52_44); // "FREEBIRD"
+    // M7 receiver impairments: I/Q image leak, third-order intermod, adjacent
+    // splatter and pulse static, all off unless the config enables them.
+    let mut impairments = Impairments::new(0x4D37_0001);
+    let impairment_config = ImpairmentConfig::default();
     let mut iq = vec![Complex32::ZERO; BLOCK_SAMPLES];
     let mut audio12: Vec<f32> = Vec::with_capacity(BLOCK_SAMPLES / 8);
     let mut audio_out: Vec<f32> = Vec::with_capacity(512);
@@ -162,6 +168,14 @@ fn run(
 
             stations.render(settings.freq_hz, &mut iq);
             world.render(settings.freq_hz, &mut iq);
+            let tones = world.strong_tones(settings.freq_hz);
+            impairments.apply(
+                &mut iq,
+                settings.freq_hz as f64,
+                iq_rate,
+                &tones,
+                &impairment_config,
+            );
             let metrics = receiver.process(&settings, &iq, &mut audio12);
             resampler.push(&audio12, &mut audio_out);
             for sample in &mut audio_out {

@@ -1,4 +1,12 @@
-# 项目状态 · 2026-12-14（本地 AI 内容工作流 v2：文风门禁 + 事实卡加密；M6.5 代码完成，内容 P5 并行）
+# 项目状态 · 2026-12-28（M7 信号多样性代码完成；气候内容与气候演算并行推进中）
+
+## M7 信号多样性（已实现）✅
+
+- 10 项任务全部落地：CW 完整化（手键抖动/chirp/QSB/解码器）、数字电台（整点报头/5 位数字组/男女声）、授时台（10 MHz 秒脉冲/整分长脉冲/语音报时）、OTH 雷达（斜线 chirp 扫频）、Jammer（噪声/音乐/扫频）、RTTY（45.45 Bd / 170 Hz + Baudot 编解码与音频解码器）、FM/CB（新增 `Mode::Fm` 正交鉴频；10m 中继 29.600 MHz、27 MHz CB）、气象/VOLMET（中英模板 + 程序化语音）、干扰全集（镜像 28 dB / 三阶互调 / 邻道溅射 / 泊松脉冲，接入 DSP 线程）、识别题库扩展（11 种 `SignalKind` + 16 题静态题库 + `key_facts` 抄收题 + 识别页练习）。
+- 40m 展示集群（7002.5–7048.5 kHz + 固定 CW/SSB）在 7040 kHz 一个 96 kHz 窗口内同时呈现 **9 种信号形态**；世界 11 种 `signal_type` 全覆盖。
+- 证据：`src/identify.rs`、`src/station/{cw,digital,time,radar,jammer,rtty,weather,fm,special}.rs`、`src/dsp/impairments.rs`、`src/world.rs`（`special_stations`/`strong_tones`）；`cargo test --all-features --all-targets --locked` **112 passed**，clippy `-D warnings`、fmt、`check_docs_links.py`、`check_repo_assets.py --strict` 全过。
+- 边界：CW/RTTY 解码器为库级 API（未接实时音频字幕）；语音为程序化合成（零外部素材）；详见 [`M7_SIGNALS.md`](M7_SIGNALS.md)。
+- 下一步：M7 收尾评审后进入 M8（性能压测 / 听觉 QA / 打包发布）；气候侧真实切片演算与内容生产继续并行。
 
 ## 5 分钟新闻 pilot（2026-12-11，文风/门禁 v2 2026-12-14）
 

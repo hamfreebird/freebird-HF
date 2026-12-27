@@ -18,6 +18,8 @@ use crate::calendar;
 use crate::content::ContentLibrary;
 use crate::radio::{BANDS, IQ_SAMPLE_RATE, Mode, band_for_freq};
 use crate::station::StationView;
+use crate::station::signal_type_for;
+use crate::station::special::{JammerKind, SignalGen};
 
 const PROGRAM_RATE: f32 = 12_000.0;
 const STEP: f32 = PROGRAM_RATE / IQ_SAMPLE_RATE as f32;
@@ -201,6 +203,7 @@ struct WorldStation {
     schedule: Schedule,
     program_kind: ProgramKind,
     band: String,
+    signal_type: String,
     jammed: bool,
     day: Option<u8>,
     qso_seed: u64,
@@ -260,6 +263,7 @@ impl WorldStation {
             schedule,
             program_kind,
             band,
+            signal_type: signal_type_for(mode).to_string(),
             jammed,
             day,
             qso_seed,
@@ -391,13 +395,343 @@ impl WorldStation {
             city: self.city.clone(),
             schedule: self.schedule.label(),
             program_kind: self.program_kind.id().to_string(),
+            signal_type: self.signal_type.clone(),
+            facts: vec![
+                ("台名".into(), self.name.clone()),
+                (
+                    "频率".into(),
+                    format!("{:.1} kHz", self.frequency_hz as f32 / 1000.0),
+                ),
+                ("节目".into(), self.program_title.clone()),
+            ],
             jammed: self.jammed,
         })
     }
 }
 
+/// Fixed-frequency M7 showcase stations (numbers, time, RTTY, weather/VOLMET,
+/// OTH radar, jammers, FM/CB and an AM music station). Always on air so the
+/// 40m cluster and the utility spots are visible at any UTC minute.
+struct SpecialStation {
+    name: String,
+    country: String,
+    city: String,
+    lat: f32,
+    lon: f32,
+    language: String,
+    frequency_hz: u64,
+    mode: Mode,
+    power_kw: f32,
+    signal_type: &'static str,
+    program_kind: &'static str,
+    generator: SignalGen,
+    fade_phase: f32,
+    fade_rate: f32,
+    fade_depth: f32,
+    distance_km: f32,
+    base_snr: f32,
+    level: f32,
+}
+
+impl SpecialStation {
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        name: &str,
+        country: &str,
+        city: &str,
+        lat: f32,
+        lon: f32,
+        language: &str,
+        frequency_hz: u64,
+        mode: Mode,
+        power_kw: f32,
+        signal_type: &'static str,
+        program_kind: &'static str,
+        seed: u32,
+        generator: SignalGen,
+    ) -> Self {
+        debug_assert_eq!(signal_type, generator.signal_type());
+        Self {
+            name: name.to_string(),
+            country: country.to_string(),
+            city: city.to_string(),
+            lat,
+            lon,
+            language: language.to_string(),
+            frequency_hz,
+            mode,
+            power_kw,
+            signal_type,
+            program_kind,
+            generator,
+            fade_phase: (seed as f32 * 0.137) % TAU,
+            fade_rate: 0.05 + (seed % 5) as f32 * 0.011,
+            fade_depth: 0.12 + (seed % 4) as f32 * 0.04,
+            distance_km: haversine(RECEIVER_LAT, RECEIVER_LON, lat, lon),
+            base_snr: 0.0,
+            level: 0.0,
+        }
+    }
+
+    fn on_air(&self) -> bool {
+        true
+    }
+
+    fn update(&mut self, minute: u16, sfi: f32) {
+        self.base_snr = estimate_snr(
+            self.frequency_hz,
+            self.power_kw,
+            self.distance_km,
+            self.lat,
+            self.lon,
+            sfi,
+            utc_minutes_to_now(minute),
+        );
+        let noise = noise_amplitude(self.frequency_hz as f32);
+        self.level = (0.028 * noise * 10.0f32.powf(self.base_snr / 20.0)).clamp(0.01, 3.2);
+    }
+
+    fn fade_gain(&self) -> f32 {
+        let fade = 1.0
+            + self.fade_depth
+                * (self.fade_phase.sin() + 0.45 * (self.fade_phase * 2.3 + 0.7).sin());
+        fade.clamp(0.35, 1.6)
+    }
+
+    fn render(&mut self, vfo_hz: u64, minute: u16, sfi: f32, out: &mut [Complex32]) {
+        self.update(minute, sfi);
+        self.generator.set_minute(minute);
+        let gain = self.level * self.fade_gain();
+        self.generator.render(vfo_hz, gain, out);
+        self.fade_phase = (self.fade_phase
+            + TAU * self.fade_rate * out.len() as f32 / IQ_SAMPLE_RATE as f32)
+            % TAU;
+    }
+
+    fn view(&self, vfo_hz: u64, bandwidth_hz: f32, day: u8) -> StationView {
+        let offset = self.frequency_hz as f32 - vfo_hz as f32;
+        let snr = self.base_snr + 20.0 * self.fade_gain().log10();
+        StationView {
+            name: self.name.clone(),
+            date: calendar::date_label(day),
+            freq_hz: self.frequency_hz,
+            mode: self.mode,
+            program: self.generator.content_summary(),
+            offset_hz: offset,
+            active: offset.abs() <= bandwidth_hz * 0.5,
+            local_audio: false,
+            on_air: true,
+            snr_db: snr,
+            power_kw: self.power_kw,
+            distance_km: self.distance_km,
+            language: self.language.clone(),
+            country: self.country.clone(),
+            city: self.city.clone(),
+            schedule: "全天".into(),
+            program_kind: self.program_kind.to_string(),
+            signal_type: self.signal_type.to_string(),
+            facts: self.generator.key_facts(),
+            jammed: false,
+        }
+    }
+}
+
+/// The M7 showcase roster: a 40m cluster (7002.5–7048.5 kHz) that puts nine
+/// distinct signal forms in one 96 kHz waterfall view, plus utility spots
+/// (10 MHz time station, 27 MHz CB, 29.6 MHz 10m FM repeater).
+fn special_stations() -> Vec<SpecialStation> {
+    let mut stations = vec![
+        SpecialStation::new(
+            "雾湾之声音乐台",
+            "雾湾",
+            "白潮",
+            14.2,
+            35.4,
+            "共通语",
+            7_002_500,
+            Mode::Am,
+            80.0,
+            "broadcast",
+            "music",
+            0x4D37_0001,
+            SignalGen::am_music(7_002_500, 0x4D37_0001),
+        ),
+        SpecialStation::new(
+            "雾湾数字电台",
+            "雾湾",
+            "白潮",
+            14.4,
+            36.8,
+            "共通语",
+            7_006_500,
+            Mode::Am,
+            60.0,
+            "numbers",
+            "numbers",
+            0x4D37_0002,
+            SignalGen::numbers(7_006_500, 0x4D37_0002),
+        ),
+        SpecialStation::new(
+            "压制干扰源（噪声）",
+            "雾湾",
+            "白潮",
+            13.4,
+            33.2,
+            "共通语",
+            7_010_500,
+            Mode::Am,
+            50.0,
+            "jammer",
+            "jammer",
+            0x4D37_0003,
+            SignalGen::jammer(7_010_500, JammerKind::Noise, 0x4D37_0003),
+        ),
+        SpecialStation::new(
+            "雾湾气象广播",
+            "雾湾",
+            "白潮",
+            14.9,
+            38.1,
+            "中文",
+            7_014_500,
+            Mode::Am,
+            70.0,
+            "weather",
+            "weather",
+            0x4D37_0004,
+            SignalGen::weather(7_014_500, 0x4D37_0004),
+        ),
+        SpecialStation::new(
+            "雾湾 VOLMET",
+            "雾湾",
+            "白潮",
+            14.6,
+            37.3,
+            "English",
+            7_018_500,
+            Mode::Am,
+            65.0,
+            "volmet",
+            "volmet",
+            0x4D37_0005,
+            SignalGen::weather(7_018_500, 0x4D37_0005),
+        ),
+        SpecialStation::new(
+            "雾湾 RTTY 台",
+            "雾湾",
+            "白潮",
+            14.1,
+            36.0,
+            "English",
+            7_022_500,
+            Mode::Usb,
+            55.0,
+            "rtty",
+            "rtty",
+            0x4D37_0006,
+            SignalGen::rtty(7_022_500, 0x4D37_0006),
+        ),
+        SpecialStation::new(
+            "雾湾 OTH 雷达",
+            "雾湾",
+            "白潮",
+            14.3,
+            36.4,
+            "共通语",
+            7_040_500,
+            Mode::Am,
+            90.0,
+            "radar",
+            "radar",
+            0x4D37_0007,
+            SignalGen::radar(7_040_500, 0x4D37_0007),
+        ),
+        SpecialStation::new(
+            "压制干扰源（音乐）",
+            "雾湾",
+            "白潮",
+            13.7,
+            34.1,
+            "共通语",
+            7_044_500,
+            Mode::Am,
+            45.0,
+            "jammer",
+            "jammer",
+            0x4D37_0008,
+            SignalGen::jammer(7_044_500, JammerKind::Music, 0x4D37_0008),
+        ),
+        SpecialStation::new(
+            "压制干扰源（扫频）",
+            "雾湾",
+            "白潮",
+            13.9,
+            34.8,
+            "共通语",
+            7_048_500,
+            Mode::Am,
+            45.0,
+            "jammer",
+            "jammer",
+            0x4D37_0009,
+            SignalGen::jammer(7_048_500, JammerKind::Sweep, 0x4D37_0009),
+        ),
+        SpecialStation::new(
+            "契约授时台",
+            "雾湾",
+            "白潮",
+            14.0,
+            35.0,
+            "共通语",
+            10_000_000,
+            Mode::Am,
+            500.0,
+            "time",
+            "time",
+            0x4D37_000A,
+            SignalGen::time(10_000_000, 0x4D37_000A),
+        ),
+        SpecialStation::new(
+            "雾湾 CB 台",
+            "雾湾",
+            "白潮",
+            13.2,
+            35.6,
+            "共通语",
+            27_065_000,
+            Mode::Fm,
+            40.0,
+            "fm",
+            "fm",
+            0x4D37_000B,
+            SignalGen::fm(27_065_000, 0x4D37_000B),
+        ),
+        SpecialStation::new(
+            "雾湾 10m 中继",
+            "雾湾",
+            "白潮",
+            13.8,
+            35.2,
+            "共通语",
+            29_600_000,
+            Mode::Fm,
+            40.0,
+            "fm",
+            "fm",
+            0x4D37_000C,
+            SignalGen::fm(29_600_000, 0x4D37_000C),
+        ),
+    ];
+    let minute = utc_minutes_now();
+    for station in &mut stations {
+        station.generator.set_minute(minute);
+    }
+    stations
+}
+
 pub struct World {
     stations: Vec<WorldStation>,
+    specials: Vec<SpecialStation>,
     sfi: f32,
     kp: f32,
     day: u8,
@@ -415,6 +749,7 @@ impl World {
         let kp = 1.0 + 2.0 * ((now.ordinal() as f32 * 0.37).sin().abs());
         Self {
             stations,
+            specials: special_stations(),
             sfi,
             kp,
             day: 1,
@@ -442,14 +777,57 @@ impl World {
                 station.render(vfo_hz, day, minute, out);
             }
         }
+        for station in &mut self.specials {
+            if station.on_air() {
+                station.render(vfo_hz, minute, sfi, out);
+            }
+        }
     }
 
     pub fn views(&self, vfo_hz: u64, bandwidth_hz: f32) -> Vec<StationView> {
         let minute = utc_minutes_now();
-        self.stations
+        let mut views: Vec<StationView> = self
+            .stations
             .iter()
             .filter_map(|station| station.view(vfo_hz, bandwidth_hz, self.day, minute))
-            .collect()
+            .collect();
+        views.extend(
+            self.specials
+                .iter()
+                .filter(|station| station.on_air())
+                .map(|station| station.view(vfo_hz, bandwidth_hz, self.day)),
+        );
+        views
+    }
+
+    /// Amplitudes of strong stations near `vfo_hz`, feeding the M7 receiver
+    /// impairment models (third-order intermod and adjacent-channel splatter).
+    /// Call after `render` so the propagation levels are current.
+    pub fn strong_tones(&self, vfo_hz: u64) -> Vec<(f64, f32)> {
+        let limit = IQ_SAMPLE_RATE as f32 * 0.5;
+        let mut tones = Vec::new();
+        for station in &self.stations {
+            if !station.on_air(self.day, utc_minutes_now()) {
+                continue;
+            }
+            if (station.frequency_hz as f32 - vfo_hz as f32).abs() >= limit {
+                continue;
+            }
+            let amplitude = station.level * station.fade_gain();
+            if amplitude > 0.35 {
+                tones.push((station.frequency_hz as f64, amplitude));
+            }
+        }
+        for station in &self.specials {
+            if (station.frequency_hz as f32 - vfo_hz as f32).abs() >= limit {
+                continue;
+            }
+            let amplitude = station.level * station.fade_gain();
+            if amplitude > 0.35 {
+                tones.push((station.frequency_hz as f64, amplitude));
+            }
+        }
+        tones
     }
 
     pub fn status(&self, vfo_hz: u64) -> WorldStatus {
@@ -463,7 +841,12 @@ impl World {
                 .stations
                 .iter()
                 .filter(|station| station.on_air(self.day, minute))
-                .count(),
+                .count()
+                + self
+                    .specials
+                    .iter()
+                    .filter(|station| station.on_air())
+                    .count(),
             utc_hhmm: minute,
             noise_dbfs: noise_dbfs(vfo_hz as f32),
             receiver: "雾湾".into(),
@@ -980,5 +1363,90 @@ mod tests {
         world.render(freq, &mut iq);
         let power = iq.iter().map(|sample| sample.norm_sqr()).sum::<f32>() / iq.len() as f32;
         assert!(power > 0.0, "power={power}");
+    }
+
+    #[test]
+    fn m7_cluster_shows_eight_distinct_forms_in_one_window() {
+        let world = World::new();
+        let vfo = 7_040_000u64;
+        let half_span = IQ_SAMPLE_RATE as f32 * 0.5;
+        let mut kinds = std::collections::BTreeSet::new();
+        for station in &world.specials {
+            if (station.frequency_hz as f32 - vfo as f32).abs() < half_span {
+                kinds.insert(station.signal_type.to_string());
+            }
+        }
+        let stations = crate::station::StationWorld::new();
+        for view in stations.views(vfo, 6000.0) {
+            if view.offset_hz.abs() < half_span {
+                kinds.insert(view.signal_type);
+            }
+        }
+        assert!(kinds.len() >= 8, "kind count={} {kinds:?}", kinds.len());
+        for expected in [
+            "broadcast",
+            "numbers",
+            "jammer",
+            "weather",
+            "volmet",
+            "rtty",
+            "radar",
+            "cw",
+            "ssb",
+        ] {
+            assert!(kinds.contains(expected), "missing {expected} in {kinds:?}");
+        }
+    }
+
+    #[test]
+    fn m7_world_covers_all_signal_types() {
+        let world = World::new();
+        let mut types: std::collections::BTreeSet<String> = world
+            .specials
+            .iter()
+            .map(|station| station.signal_type.to_string())
+            .collect();
+        let stations = crate::station::StationWorld::new();
+        for view in stations.views(7_000_000, 6000.0) {
+            types.insert(view.signal_type);
+        }
+        for id in crate::identify::SIGNAL_TYPES {
+            assert!(types.contains(*id), "missing signal type {id}: {types:?}");
+        }
+    }
+
+    #[test]
+    fn m7_specials_render_audio_and_expose_facts() {
+        let mut world = World::new();
+        for freq in [7_010_500u64, 10_000_000, 27_065_000, 29_600_000] {
+            let mut iq = vec![Complex32::ZERO; 480];
+            for _ in 0..8 {
+                iq.fill(Complex32::ZERO);
+                world.render(freq, &mut iq);
+            }
+            let power = iq.iter().map(|s| s.norm_sqr()).sum::<f32>() / iq.len() as f32;
+            assert!(power > 0.01, "freq {freq} power={power}");
+        }
+        for station in &world.specials {
+            let view = station.view(7_040_000, 6000.0, 1);
+            assert!(!view.facts.is_empty(), "{} has no key facts", view.name);
+            assert!(!view.program.is_empty(), "{} has no summary", view.name);
+            let kind = crate::identify::classify(&view.signal_type, view.jammed);
+            assert_ne!(kind, crate::identify::SignalKind::Unknown);
+            if let Some(quiz) = crate::identify::quiz_from_facts(kind, &view.facts) {
+                assert!(quiz.choices.contains(&quiz.answer));
+                assert_eq!(quiz.kind, kind);
+            }
+        }
+    }
+
+    #[test]
+    fn m7_strong_tones_collect_nearby_stations() {
+        let mut world = World::new();
+        let mut iq = vec![Complex32::ZERO; 480];
+        world.render(7_040_500, &mut iq);
+        let tones = world.strong_tones(7_040_500);
+        assert!(tones.len() >= 8, "tones={tones:?}");
+        assert!(tones.iter().any(|(f, _)| (*f - 7_040_500.0).abs() < 1.0));
     }
 }

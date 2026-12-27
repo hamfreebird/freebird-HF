@@ -8,6 +8,7 @@ mod calendar;
 mod content;
 mod dsp;
 mod game;
+mod identify;
 mod radio;
 mod station;
 mod ui;
@@ -91,6 +92,7 @@ fn apply_cli(state: &radio::RadioState) {
                         "usb" => Some(radio::Mode::Usb),
                         "lsb" => Some(radio::Mode::Lsb),
                         "cw" => Some(radio::Mode::Cw),
+                        "fm" => Some(radio::Mode::Fm),
                         _ => None,
                     };
                     if let Some(mode) = mode {

@@ -35,59 +35,20 @@ pub const BAND_UNLOCKS: &[(&str, u32)] = &[
     ("80m", 40),
     ("160m", 45),
 ];
-pub const MODE_UNLOCKS: &[(Mode, u32)] =
-    &[(Mode::Am, 0), (Mode::Usb, 0), (Mode::Lsb, 0), (Mode::Cw, 1)];
+pub const MODE_UNLOCKS: &[(Mode, u32)] = &[
+    (Mode::Am, 0),
+    (Mode::Usb, 0),
+    (Mode::Lsb, 0),
+    (Mode::Cw, 1),
+    (Mode::Fm, 35),
+];
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum SignalKind {
-    Broadcast,
-    Ssb,
-    Cw,
-    Jammer,
-    Unknown,
-}
+pub use crate::identify::SignalKind;
 
-impl SignalKind {
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Broadcast => "广播",
-            Self::Ssb => "SSB 通联",
-            Self::Cw => "CW",
-            Self::Jammer => "干扰",
-            Self::Unknown => "未知",
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Self::Broadcast => "broadcast",
-            Self::Ssb => "ssb",
-            Self::Cw => "cw",
-            Self::Jammer => "jammer",
-            Self::Unknown => "unknown",
-        }
-    }
-
-    pub fn parse(value: &str) -> Self {
-        match value {
-            "broadcast" => Self::Broadcast,
-            "ssb" => Self::Ssb,
-            "cw" => Self::Cw,
-            "jammer" => Self::Jammer,
-            _ => Self::Unknown,
-        }
-    }
-}
-
+/// Signal type of a world station, widened by M7 (numbers, time, RTTY,
+/// weather/VOLMET, OTH radar, FM/CB and jammers).
 pub fn classify(station: &StationView) -> SignalKind {
-    if station.jammed {
-        return SignalKind::Jammer;
-    }
-    match station.mode {
-        Mode::Am => SignalKind::Broadcast,
-        Mode::Usb | Mode::Lsb => SignalKind::Ssb,
-        Mode::Cw => SignalKind::Cw,
-    }
+    crate::identify::classify(&station.signal_type, station.jammed)
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -468,11 +429,7 @@ impl Game {
         }
 
         let snr_factor = (1.6 - station.snr_db / 30.0).clamp(0.6, 2.0);
-        let mode_factor = match station.mode {
-            Mode::Am => 1.0,
-            Mode::Usb | Mode::Lsb => 1.3,
-            Mode::Cw => 1.6,
-        };
+        let mode_factor = truth.mode_factor();
         let streak_factor = 1.0 + 0.1 * self.streak.min(10) as f32;
         let assist = self.difficulty.factor() * if self.hint { 0.8 } else { 1.0 };
         let xp_gain = (100.0 * snr_factor * mode_factor * streak_factor * assist).round() as u32;
@@ -527,8 +484,8 @@ impl Game {
             .iter()
             .filter(|entry| !entry.qsl_card)
             .filter(|entry| match kind {
-                QslType::Broadcast => entry.kind == SignalKind::Broadcast,
-                QslType::Qso => matches!(entry.kind, SignalKind::Ssb | SignalKind::Cw),
+                QslType::Broadcast => entry.kind.is_broadcast(),
+                QslType::Qso => entry.kind.is_qso(),
             })
             .filter(|entry| {
                 !self
@@ -548,8 +505,8 @@ impl Game {
     pub fn preview_probability(&self, log_id: u64, kind: QslType) -> Option<f32> {
         let entry = self.log.iter().find(|entry| entry.id == log_id)?;
         let type_ok = match kind {
-            QslType::Broadcast => entry.kind == SignalKind::Broadcast,
-            QslType::Qso => matches!(entry.kind, SignalKind::Ssb | SignalKind::Cw),
+            QslType::Broadcast => entry.kind.is_broadcast(),
+            QslType::Qso => entry.kind.is_qso(),
         };
         type_ok.then(|| self.review_probability(entry, kind))
     }
@@ -583,8 +540,8 @@ impl Game {
             return invalid("这张 QSL 已在邮路中");
         }
         let type_ok = match kind {
-            QslType::Broadcast => entry.kind == SignalKind::Broadcast,
-            QslType::Qso => matches!(entry.kind, SignalKind::Ssb | SignalKind::Cw),
+            QslType::Broadcast => entry.kind.is_broadcast(),
+            QslType::Qso => entry.kind.is_qso(),
         };
         if !type_ok {
             return invalid("申请类型与日志信号类型不符");
@@ -1316,6 +1273,7 @@ fn mode_key(mode: Mode) -> &'static str {
         Mode::Usb => "usb",
         Mode::Lsb => "lsb",
         Mode::Cw => "cw",
+        Mode::Fm => "fm",
     }
 }
 
@@ -1324,6 +1282,7 @@ fn parse_mode(value: &str) -> Mode {
         "usb" => Mode::Usb,
         "lsb" => Mode::Lsb,
         "cw" => Mode::Cw,
+        "fm" => Mode::Fm,
         _ => Mode::Am,
     }
 }
@@ -1364,6 +1323,8 @@ mod tests {
             city: "雾湾".into(),
             schedule: "全天".into(),
             program_kind: "news".into(),
+            signal_type: "broadcast".into(),
+            facts: Vec::new(),
             jammed: false,
         }
     }
@@ -1383,6 +1344,7 @@ mod tests {
         assert!(game.mode_unlocked(Mode::Usb));
         assert!(game.mode_unlocked(Mode::Lsb));
         assert!(!game.mode_unlocked(Mode::Cw));
+        assert!(!game.mode_unlocked(Mode::Fm));
     }
 
     #[test]
@@ -1524,5 +1486,56 @@ mod tests {
         assert!(loaded.band_unlocked("40m"));
         assert!(!loaded.band_unlocked("49m"));
         let _ = std::fs::remove_file(path);
+    }
+
+    fn m7_station(view: StationView, signal_type: &str, mode: Mode) -> StationView {
+        StationView {
+            signal_type: signal_type.into(),
+            mode,
+            ..view
+        }
+    }
+
+    #[test]
+    fn m7_signal_kinds_identify_and_qsl_mapping() {
+        let mut game = Game::new();
+        let numbers = m7_station(station(7_006_000, "雾湾数字台"), "numbers", Mode::Am);
+        assert_eq!(classify(&numbers), SignalKind::Numbers);
+        let outcome = game.identify(&numbers, SignalKind::Numbers);
+        assert!(outcome.correct, "{}", outcome.message);
+        assert!(outcome.xp_delta > 0);
+        assert_eq!(game.log[0].kind, SignalKind::Numbers);
+        let numbers_id = game.log[0].id;
+        assert!(
+            game.preview_probability(numbers_id, QslType::Broadcast)
+                .is_none()
+        );
+        assert!(game.preview_probability(numbers_id, QslType::Qso).is_none());
+
+        let rtty = m7_station(station(7_022_000, "雾湾 RTTY 台"), "rtty", Mode::Usb);
+        assert!(game.identify(&rtty, SignalKind::Rtty).correct);
+        let rtty_id = game.log[1].id;
+        assert!(game.preview_probability(rtty_id, QslType::Qso).is_some());
+
+        let weather = m7_station(station(7_014_000, "雾湾气象台"), "weather", Mode::Am);
+        assert!(game.identify(&weather, SignalKind::Weather).correct);
+        let weather_id = game.log[2].id;
+        assert!(
+            game.preview_probability(weather_id, QslType::Broadcast)
+                .is_some()
+        );
+
+        let mut jammed = m7_station(station(7_002_000, "受扰广播台"), "broadcast", Mode::Am);
+        jammed.jammed = true;
+        assert_eq!(classify(&jammed), SignalKind::Jammer);
+
+        let fm = m7_station(station(29_600_000, "雾湾中继"), "fm", Mode::Fm);
+        assert_eq!(classify(&fm), SignalKind::Fm);
+        assert!(game.identify(&fm, SignalKind::Fm).correct);
+        assert_eq!(game.log[3].kind, SignalKind::Fm);
+
+        assert!(SignalKind::Numbers.mode_factor() > SignalKind::Broadcast.mode_factor());
+        assert!(SignalKind::Jammer.mode_factor() > SignalKind::Broadcast.mode_factor());
+        assert!(!crate::identify::question_bank().is_empty());
     }
 }
