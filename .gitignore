@@ -11,11 +11,13 @@
 /docs/verification/*.wav
 /docs/verification/*.mp3
 
-# ---- model weights and derived weather data (never commit) ----
-# The Aurora and FuXi-2.1 checkpoints are gigabytes each and are fetched on
-# demand by tools/wx/fetch_models.py; see docs/WX_MODELS.md. These patterns are
-# belt-and-braces on top of /local_assets/ so a stray copy anywhere in the tree
-# still cannot be staged.
+# ---- model weights and local weather rollout outputs (never commit) ----
+# The Aurora checkpoints are gigabytes each and are fetched on demand by
+# tools/wx/fetch_models.py; see docs/WX_MODELS.md. Raw 6-hourly rollout NetCDF
+# files (~1.1 GB) and the virtual initial Batch also live under /local_assets/.
+# Only the aggregated fact JSON (assets/data/wx/) and fact doc (assets/world/)
+# are committed. These patterns are belt-and-braces on top of /local_assets/
+# so a stray weight copy anywhere in the tree still cannot be staged.
 *.ckpt
 *.pt2
 *.pth
