@@ -84,7 +84,7 @@ def split_meta(text: str) -> tuple[dict | None, str]:
 
 
 def check_one(path: pathlib.Path, canon: dict, banned: list[str],
-              spoken_only: bool = False) -> Result:
+              spoken_only: bool = False, allow_pending: bool = False) -> Result:
     r = Result(path)
     raw = path.read_text(encoding="utf-8")
     meta, body = split_meta(raw)
@@ -179,8 +179,13 @@ def check_one(path: pathlib.Path, canon: dict, banned: list[str],
             r.issues.append(Issue("P1", "segments", f"segment dur sum {total}s vs {target}s"))
 
     review = meta.get("review")
-    if not isinstance(review, dict) or any(review.get(k) != "ok" for k in ("canon", "logic", "lang", "tts")):
-        r.issues.append(Issue("P0", "review", "review must be {canon,logic,lang,tts}=ok"))
+    review_keys = ("canon", "logic", "lang", "tts")
+    allowed_review = {"ok", "pending"} if allow_pending else {"ok"}
+    if not isinstance(review, dict) or any(review.get(k) not in allowed_review for k in review_keys):
+        detail = "ok or pending" if allow_pending else "ok"
+        r.issues.append(Issue("P0", "review", f"review must be {{canon,logic,lang,tts}}={detail}"))
+    elif allow_pending and any(review.get(k) == "pending" for k in review_keys):
+        r.issues.append(Issue("WARN", "review", "pending (未经人工审校)"))
 
     low = body.lower()
     # 元宵節/元宵节 is canonical world content; the substring 日元 inside it
@@ -228,6 +233,8 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--spoken-only", action="store_true",
                     help="count units on the ## Script section only (exclude rundown/review tables)")
+    ap.add_argument("--allow-pending", action="store_true",
+                    help="accept review=<field>:pending as WARN for hand-written unreviewed drafts")
     args = ap.parse_args()
 
     canon = load_canon()
@@ -237,7 +244,8 @@ def main() -> int:
         print("no scripts found", file=sys.stderr)
         return 2
 
-    results = [check_one(p, canon, banned, spoken_only=args.spoken_only) for p in files]
+    results = [check_one(p, canon, banned, spoken_only=args.spoken_only,
+                         allow_pending=args.allow_pending) for p in files]
     p0 = sum(len(r.p0) for r in results)
     p1 = sum(len(r.p1) for r in results)
     warn = sum(1 for r in results for i in r.issues if i.level == "WARN")

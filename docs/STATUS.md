@@ -1,4 +1,13 @@
-# 项目状态 · 2026-12-28（M7 信号多样性完成；M3 接收机控件补全；2026-03 全球天气事实入库）
+# 项目状态 · 2026-12-28（2026-03 中文手写首批 20 篇；M7 信号多样性完成；M3 接收机控件补全；2026-03 全球天气事实入库）
+
+## 2026-03 中文手写广播稿 · 首批 b01 20 篇（2026-12-28）✅ 待人工审校
+
+- **计划与队列**：新增 [`HANDWRITTEN_ZH_PLAN.md`](HANDWRITTEN_ZH_PLAN.md)、`tools/scripts/build_handwritten_backlog.py` 与 `assets/scripts/_meta/handwritten_zh_backlog.json`；全量 1,520 槽位（news 650 / cult 300 / life 300 / rel 120 / serv 150，不含语言教学 500），首批 b01 为五类各 4 篇、覆盖多档时长；已刷新为 `written: 20, queued: 1500`。
+- **新闻 4 篇（MainAgent 逐字手写）**：`news/2026-03/zh/` 下 FB-101 3/2 0600（15 分钟，A 季换频、PMI、南新干旱、电影节）、FB-401 3/8 1200（30 分钟，白岭地震与海啸）、FB-201 3/12 1300（45 分钟，卡瓦火山与海峡关闭）、FB-102 3/17 0600（60 分钟，高岭镜错冰湖溃决、山口公路中断、海峡全面恢复、渔业备忘录与海上热线）。
+- **文化 / 生活 / 信仰 / 实用各 4 篇（子代理手写，主编校对）**：`cult/2026-03/` FB-103 3/4 1400、FB-101 3/10 1100、FB-201 3/14 1400、FB-301 3/21 1400；`life/2026-03/` FB-103 3/6 1000、FB-105 3/11 2200、FB-801 3/20 1100、FB-201 3/26 1600；`rel/2026-03/` FB-711 3/6 0500、3/13 1200、3/29 0500，FB-714 3/20 0900；`serv/2026-03/` FB-882 3/13 0900、FB-881 3/18 0600、FB-884 3/20 1000、FB-885 3/25 2100。
+- **写作口径**：全部中文、逐字手写（不使用本地 LLM 或模板拼接），符合 `assets/world/` 设定且不影射现实地缘；每篇按所属台站写出台呼、A 季频率、UTC、开收台与 QSL 信箱；`author` 分别记 `main` / `handwriter-cult` / `handwriter-life` / `handwriter-rel` / `handwriter-serv`，`editor` 与 `review` 四项均诚实标 `pending`。
+- **校验**：`validate_pilot.py` 新增 `--allow-pending`（仅把未审校记为 WARN，其余 P0/P1 规则不变）；20 篇逐篇运行 `--allow-pending` 均为 **P0=0、P1=0、WARN=1（pending）**。`check_docs_links.py` 与 `check_repo_assets.py --strict` 见提交前复核。
+- **未做**：人工审校（canon/logic/lang/tts 四项）、TTS 与游戏内排期；语言教学 500 篇与其余 1,500 槽位仍在队列中。
 
 ## 2026-03 全球天气事实 · 虚拟切片 + Aurora 整月演算（2026-12-28）✅
 
