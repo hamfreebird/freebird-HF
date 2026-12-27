@@ -9,6 +9,7 @@ mod content;
 mod dsp;
 mod game;
 mod identify;
+mod keymap;
 mod radio;
 mod station;
 mod ui;

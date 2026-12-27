@@ -8,6 +8,7 @@ pub mod filter;
 pub mod impairments;
 pub mod receiver;
 pub mod spectrum;
+pub mod squelch;
 
 use std::f32::consts::PI;
 use std::sync::{Arc, Mutex};
@@ -26,6 +27,7 @@ use crate::world::{World, WorldStatus};
 use impairments::{ImpairmentConfig, Impairments};
 use receiver::Receiver;
 use spectrum::SpectrumAnalyzer;
+use squelch::Squelch;
 
 const BLOCK_SAMPLES: usize = 480; // 5 ms at 96 kHz
 const DEBUG_TONE_HZ: f32 = 6_031_500.0;
@@ -46,6 +48,8 @@ pub struct Snapshot {
     pub out_rate: u32,
     pub stations: Vec<StationView>,
     pub world: WorldStatus,
+    /// Squelch gate state (true = audio passes).
+    pub squelch_open: bool,
 }
 
 impl Default for Snapshot {
@@ -65,6 +69,7 @@ impl Default for Snapshot {
             out_rate: 48_000,
             stations: Vec::new(),
             world: WorldStatus::default(),
+            squelch_open: true,
         }
     }
 }
@@ -92,6 +97,7 @@ fn run(
     mut world: World,
 ) {
     let mut receiver = Receiver::new();
+    let mut squelch = Squelch::new();
     let mut spectrum = SpectrumAnalyzer::new();
     let mut resampler = LinearResampler::new(CHANNEL_SAMPLE_RATE as f64, out_rate as f64);
 
@@ -176,7 +182,14 @@ fn run(
                 &tones,
                 &impairment_config,
             );
+            apply_front_end(&mut iq, &settings);
             let metrics = receiver.process(&settings, &iq, &mut audio12);
+            let squelch_open = squelch.process(
+                metrics.s_dbm,
+                settings.squelch_dbm,
+                settings.squelch_on,
+                &mut audio12,
+            );
             resampler.push(&audio12, &mut audio_out);
             for sample in &mut audio_out {
                 *sample = (*sample * settings.volume).clamp(-1.0, 1.0);
@@ -206,6 +219,7 @@ fn run(
                 snap.frames = frames;
                 snap.iq_rate = IQ_SAMPLE_RATE;
                 snap.out_rate = out_rate;
+                snap.squelch_open = squelch_open;
                 let mut views = stations.views(settings.freq_hz, settings.bandwidth_hz);
                 views.extend(world.views(settings.freq_hz, settings.bandwidth_hz));
                 snap.stations = views;
@@ -248,9 +262,102 @@ impl LinearResampler {
     }
 }
 
+/// Apply the front-end ATT/PRE gain (in dB) to the whole IQ block before the
+/// channel filter, so the S-meter, squelch and waterfall all see it.
+fn apply_front_end(iq: &mut [Complex32], settings: &crate::radio::Settings) {
+    if settings.front_end_gain_db() == 0.0 {
+        return;
+    }
+    let gain = settings.front_end_linear_gain();
+    for sample in iq.iter_mut() {
+        *sample *= gain;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn front_end_gain_scales_iq_power() {
+        let state = RadioState::default();
+        let mut settings = state.settings();
+        let mut iq = vec![Complex32::new(0.5, -0.25); 8];
+        let before: f32 = iq.iter().map(|z| z.norm_sqr()).sum();
+        settings.att_db = 20;
+        apply_front_end(&mut iq, &settings);
+        let att: f32 = iq.iter().map(|z| z.norm_sqr()).sum();
+        assert!(
+            (att / before - 0.01).abs() < 1e-4,
+            "att ratio {}",
+            att / before
+        );
+
+        let mut iq = vec![Complex32::new(0.5, 0.0); 8];
+        settings.att_db = 0;
+        settings.pre_db = 10;
+        apply_front_end(&mut iq, &settings);
+        let pre: f32 = iq.iter().map(|z| z.norm_sqr()).sum();
+        assert!(
+            (pre / (8.0 * 0.25) - 10.0).abs() < 1e-3,
+            "pre ratio {}",
+            pre / 2.0
+        );
+
+        let mut iq = vec![Complex32::new(0.5, 0.0); 8];
+        settings.pre_db = 0;
+        apply_front_end(&mut iq, &settings);
+        assert_eq!(iq[0], Complex32::new(0.5, 0.0));
+    }
+
+    fn s_meter_with_front_end(att_db: u8, pre_db: u8) -> (f32, f32) {
+        let state = RadioState::default();
+        let mut settings = state.settings();
+        settings.att_db = att_db;
+        settings.pre_db = pre_db;
+        let mut receiver = Receiver::new();
+        let mut iq = Vec::with_capacity(BLOCK_SAMPLES);
+        let mut out = Vec::new();
+        let mut metrics = receiver::Metrics::default();
+        let fs = IQ_SAMPLE_RATE as f32;
+        for block in 0..40 {
+            iq.clear();
+            for n in 0..BLOCK_SAMPLES {
+                let t = (block * BLOCK_SAMPLES + n) as f32 / fs;
+                let carrier = 2.0 * PI * 2000.0 * t;
+                let envelope = 1.0 + 0.5 * (2.0 * PI * 1000.0 * t).sin();
+                iq.push(Complex32::new(envelope * carrier.cos(), envelope * carrier.sin()) * 4.0);
+            }
+            apply_front_end(&mut iq, &settings);
+            metrics = receiver.process(&settings, &iq, &mut out);
+        }
+        (metrics.s_dbm, metrics.s_units)
+    }
+
+    #[test]
+    fn att_and_pre_shift_s_meter_by_their_db() {
+        let (base_dbm, base_s) = s_meter_with_front_end(0, 0);
+        let (att_dbm, att_s) = s_meter_with_front_end(20, 0);
+        let (pre_dbm, pre_s) = s_meter_with_front_end(0, 20);
+        assert!(
+            ((base_dbm - att_dbm) - 20.0).abs() < 0.5,
+            "ATT 20 dB shifted S-meter by {} dB",
+            base_dbm - att_dbm
+        );
+        assert!(
+            ((pre_dbm - base_dbm) - 20.0).abs() < 0.5,
+            "PRE 20 dB shifted S-meter by {} dB",
+            pre_dbm - base_dbm
+        );
+        assert!(
+            base_s - att_s >= 3.0,
+            "ATT should drop at least 3 S units: {base_s} -> {att_s}"
+        );
+        assert!(
+            pre_s - base_s >= 3.0,
+            "PRE should raise at least 3 S units: {base_s} -> {pre_s}"
+        );
+    }
 
     #[test]
     fn resampler_48k_produces_four_samples_per_input() {

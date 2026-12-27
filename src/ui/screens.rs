@@ -9,6 +9,7 @@ use egui::{Align, Color32, FontId, Layout, RichText, Stroke, pos2, vec2};
 
 use crate::dsp::Snapshot;
 use crate::game::{self, ApplicationStatus, Game, QslType};
+use crate::keymap::Action;
 use crate::radio::RadioState;
 
 use super::{AMBER, DIM, GREEN, UiState};
@@ -233,6 +234,48 @@ fn pause_menu(ctx: &egui::Context, state: &mut UiState) {
     });
 }
 
+fn is_modifier_key(key: egui::Key) -> bool {
+    matches!(
+        key,
+        egui::Key::ShiftLeft
+            | egui::Key::ShiftRight
+            | egui::Key::ControlLeft
+            | egui::Key::ControlRight
+            | egui::Key::AltLeft
+            | egui::Key::AltRight
+            | egui::Key::SuperLeft
+            | egui::Key::SuperRight
+    )
+}
+
+/// While the settings page is waiting for a new key for `keymap_listening`,
+/// consume the next non-modifier key press and rebind it (Esc cancels).
+fn capture_keymap_key(ctx: &egui::Context, state: &mut UiState) {
+    let Some(action) = state.keymap_listening else {
+        return;
+    };
+    let pressed = ctx.input(|i| {
+        i.events.iter().find_map(|event| match event {
+            egui::Event::Key {
+                key,
+                pressed: true,
+                repeat: false,
+                ..
+            } => Some(*key),
+            _ => None,
+        })
+    });
+    if let Some(key) = pressed {
+        if key == egui::Key::Escape {
+            state.keymap_listening = None;
+        } else if !is_modifier_key(key) {
+            state.keymap.rebind(action, key);
+            state.keymap.save_default();
+            state.keymap_listening = None;
+        }
+    }
+}
+
 fn settings(ctx: &egui::Context, state: &mut UiState, radio: &RadioState) {
     let back = state.settings_return;
     page_frame(
@@ -243,6 +286,7 @@ fn settings(ctx: &egui::Context, state: &mut UiState, radio: &RadioState) {
         move |state| state.screen = back,
         state,
         |ui, state| {
+            capture_keymap_key(ui.ctx(), state);
             ui.heading("音频");
             let mut audio_on = state.game.audio_enabled();
             if ui.checkbox(&mut audio_on, "接收机音频输出").changed() {
@@ -307,6 +351,52 @@ fn settings(ctx: &egui::Context, state: &mut UiState, radio: &RadioState) {
                 .size(10.0)
                 .color(DIM),
             );
+            ui.separator();
+            ui.heading("快捷键");
+            ui.label(
+                RichText::new(
+                    "点击按键后按下新按键；与其它动作冲突时自动互换；Esc 取消。修改即时生效并保存到存档目录 keymap.conf。",
+                )
+                .size(10.0)
+                .color(DIM),
+            );
+            egui::ScrollArea::vertical()
+                .max_height(300.0)
+                .id_salt("keymap-list")
+                .show(ui, |ui| {
+                    egui::Grid::new("keymap-grid")
+                        .num_columns(2)
+                        .spacing([8.0, 4.0])
+                        .striped(true)
+                        .show(ui, |ui| {
+                            for action in Action::ALL {
+                                ui.label(action.label());
+                                let listening = state.keymap_listening == Some(action);
+                                let label = if listening {
+                                    "按下新键…（Esc 取消）".to_string()
+                                } else {
+                                    format!("{} · 改键", state.keymap.key_for(action).name())
+                                };
+                                if ui.selectable_label(listening, label).clicked() {
+                                    state.keymap_listening =
+                                        if listening { None } else { Some(action) };
+                                }
+                                ui.end_row();
+                            }
+                        });
+                });
+            ui.horizontal(|ui| {
+                if ui.button("恢复默认快捷键").clicked() {
+                    state.keymap.reset();
+                    state.keymap_listening = None;
+                    state.keymap.save_default();
+                }
+                ui.label(
+                    RichText::new("保存在存档目录 keymap.conf")
+                        .size(9.0)
+                        .color(DIM),
+                );
+            });
         },
     );
 }

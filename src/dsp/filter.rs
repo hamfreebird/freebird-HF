@@ -167,6 +167,24 @@ impl Biquad {
         }
     }
 
+    /// RBJ band-stop (notch) biquad; Q controls the width of the null.
+    pub fn notch(sample_rate: f32, center_hz: f32, q: f32) -> Self {
+        let center = center_hz.clamp(10.0, sample_rate * 0.49);
+        let w0 = 2.0 * PI * center / sample_rate;
+        let cos_w0 = w0.cos();
+        let alpha = w0.sin() / (2.0 * q.max(0.01));
+        let a0 = 1.0 + alpha;
+        Self {
+            b0: 1.0 / a0,
+            b1: (-2.0 * cos_w0) / a0,
+            b2: 1.0 / a0,
+            a1: (-2.0 * cos_w0) / a0,
+            a2: (1.0 - alpha) / a0,
+            z1: 0.0,
+            z2: 0.0,
+        }
+    }
+
     pub fn process(&mut self, x: f32) -> f32 {
         let y = self.b0 * x + self.z1;
         self.z1 = self.b1 * x - self.a1 * y + self.z2;
@@ -264,5 +282,32 @@ mod tests {
             acc = lp.process(x);
         }
         assert!(acc.is_finite());
+    }
+
+    fn notch_gain_db(freq_hz: f32) -> f32 {
+        let fs = 12_000.0f32;
+        let mut notch = Biquad::notch(fs, 1000.0, 30.0);
+        let mut in_power = 0.0f32;
+        let mut out_power = 0.0f32;
+        for i in 0..12_000 {
+            let x = (2.0 * PI * freq_hz * i as f32 / fs).sin();
+            let y = notch.process(x);
+            if i >= 4_000 {
+                in_power += x * x;
+                out_power += y * y;
+            }
+        }
+        10.0 * (out_power / in_power.max(1e-12)).max(1e-12).log10()
+    }
+
+    #[test]
+    fn notch_kills_center_tone_and_passes_other() {
+        let at_center = notch_gain_db(1000.0);
+        let off_center = notch_gain_db(400.0);
+        assert!(at_center < -20.0, "notch at 1 kHz only {at_center:.1} dB");
+        assert!(
+            off_center > -0.5,
+            "notch too wide at 400 Hz: {off_center:.2} dB"
+        );
     }
 }

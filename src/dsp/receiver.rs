@@ -8,12 +8,14 @@ use std::f32::consts::PI;
 
 use num_complex::Complex32;
 
-use crate::radio::{AgcMode, Mode, Settings};
+use crate::radio::{AgcMode, Mode, NOTCH_DEFAULT_HZ, Settings};
 
-use super::filter::{Agc, Fir, LowPass4};
+use super::filter::{Agc, Biquad, Fir, LowPass4};
 
 const DECIM: usize = 8;
 const FILTER_TAPS: usize = 129;
+/// Audio notch sharpness (DESIGN §4.8: Q = 30).
+const NOTCH_Q: f32 = 30.0;
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Metrics {
@@ -31,6 +33,9 @@ pub struct Receiver {
     filtered: Vec<Complex32>,
     audio_lp: LowPass4,
     audio_lp_mode: Mode,
+    notch: Biquad,
+    notch_hz: f32,
+    notch_on: bool,
     am_dc: f32,
     bfo_phase: f32,
     fm_prev: Complex32,
@@ -51,6 +56,13 @@ impl Receiver {
             filtered: Vec::with_capacity(64),
             audio_lp: LowPass4::new(crate::radio::CHANNEL_SAMPLE_RATE as f32, 4500.0),
             audio_lp_mode: mode,
+            notch: Biquad::notch(
+                crate::radio::CHANNEL_SAMPLE_RATE as f32,
+                NOTCH_DEFAULT_HZ,
+                NOTCH_Q,
+            ),
+            notch_hz: NOTCH_DEFAULT_HZ,
+            notch_on: false,
             am_dc: 0.0,
             bfo_phase: 0.0,
             fm_prev: Complex32::ZERO,
@@ -92,6 +104,19 @@ impl Receiver {
             );
             self.agc_mode = settings.agc;
         }
+        if settings.notch_on {
+            if !self.notch_on || (settings.notch_hz - self.notch_hz).abs() > 1.0 {
+                self.notch = Biquad::notch(
+                    crate::radio::CHANNEL_SAMPLE_RATE as f32,
+                    settings.notch_hz,
+                    NOTCH_Q,
+                );
+                self.notch_hz = settings.notch_hz;
+            }
+            self.notch_on = true;
+        } else {
+            self.notch_on = false;
+        }
 
         self.filter.process(iq, &mut self.filtered);
         out.clear();
@@ -124,6 +149,11 @@ impl Receiver {
                 }
             };
             let filtered = self.audio_lp.process(demodulated);
+            let filtered = if self.notch_on {
+                self.notch.process(filtered)
+            } else {
+                filtered
+            };
             let with_agc = if settings.agc == AgcMode::Off {
                 filtered
             } else {
@@ -276,6 +306,55 @@ mod tests {
             tone_power > off_power * 10.0,
             "tone={tone_power} off={off_power}"
         );
+    }
+
+    fn am_two_tone_powers(notch_on: bool) -> (f32, f32) {
+        let state = RadioState::default();
+        state.set_agc(AgcMode::Off);
+        state.set_notch_on(notch_on);
+        state.set_notch_hz(1000.0);
+        let settings = state.settings();
+        let mut receiver = Receiver::new();
+        let fs = crate::radio::IQ_SAMPLE_RATE as f32;
+        let mut iq = Vec::with_capacity(480);
+        let mut out = Vec::new();
+        let mut collected = Vec::new();
+        for block in 0..80 {
+            iq.clear();
+            for n in 0..480 {
+                let t = (block * 480 + n) as f32 / fs;
+                let carrier = 2.0 * PI * 2000.0 * t;
+                let envelope =
+                    1.0 + 0.3 * (2.0 * PI * 400.0 * t).sin() + 0.3 * (2.0 * PI * 1000.0 * t).sin();
+                iq.push(Complex32::new(
+                    envelope * carrier.cos(),
+                    envelope * carrier.sin(),
+                ));
+            }
+            receiver.process(&settings, &iq, &mut out);
+            if block >= 40 {
+                collected.extend_from_slice(&out);
+            }
+        }
+        let sample_rate = crate::radio::CHANNEL_SAMPLE_RATE as f32;
+        (
+            goertzel(&collected, sample_rate, 400.0),
+            goertzel(&collected, sample_rate, 1000.0),
+        )
+    }
+
+    #[test]
+    fn notch_removes_audio_whistle() {
+        let (off400, off1000) = am_two_tone_powers(false);
+        let (on400, on1000) = am_two_tone_powers(true);
+        assert!(
+            off400 > 1e-4 && off1000 > 1e-4,
+            "off 400={off400} 1000={off1000}"
+        );
+        let kill_db = 10.0 * (on1000 / off1000).max(1e-12).log10();
+        assert!(kill_db < -20.0, "notch only {kill_db:.1} dB");
+        let pass_db = 10.0 * (on400 / off400).max(1e-12).log10();
+        assert!(pass_db.abs() < 1.0, "400 Hz affected {pass_db:.2} dB");
     }
 
     fn goertzel(samples: &[f32], sample_rate: f32, freq_hz: f32) -> f32 {
